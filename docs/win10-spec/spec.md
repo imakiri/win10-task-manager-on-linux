@@ -189,7 +189,7 @@ Text placement rule: `cap top` values below; for a 12 px font the cap top is ≈
   extend 2 px left and right over the neighbours (first tab: left border at x 1; Details measured
   −1/+2), label cap top y 60.
 - Our tabs: Processes, Performance, Details, Services (in this order) → natural boundaries
-  3, 65, 145, 192, 244.
+  3, 65, 145, 192, 244. Memory (own) follows them.
 - Activation (own design, after the Win32 tab control; not measured): a tab is selected on the
   primary button press, not on release, and the same frame shows the new page with the strip
   already repainted. Presses on an open menu or dialog above the strip do not switch.
@@ -669,6 +669,26 @@ typefaces, grid and one-pixel paint helpers; the following geometry is our own a
   is verified (own design). The inverse Go to service action is available on linked process/group
   rows; selection and reveal use the service identity and current rows, not a saved position.
 - Stop/Restart confirmation (own design): all destructive service controls show the exact unit and scope, a non-exhaustive dependency warning, and Cancel or an explicit action. Empty/unavailable inspection is still a warning. Escape, Enter and the close button cancel, a click beside the dialog does nothing; no default destructive action.
+
+## Memory tab (own design, not measured)
+Reasons: `docs/decisions/2026-12-31-memory-tab.md`. Sizes: `metrics::BLOCKS_*`,
+`metrics::MEMORY_TAB_*`.
+- One scrolled column with 20 px margins; blocks side by side are 24 px apart. Order: title with the
+  size of RAM and four statistics; composition bar with a legend; histogram of free memory by block
+  size | table of zones and three facts; history of free memory by block size | history of its
+  available share; graphs of waits for compaction | for freed memory; time spent waiting | swap traffic.
+- Available share for a request: free memory in blocks of its size or more / all free memory. Shares
+  between 99 % and 100 % read ">99%", between 0 % and 1 % "<1%".
+- Block size classes: below 64 KiB, to 1 MiB, to 2 MiB, 2 MiB and larger; `palette::FREE_BLOCKS`
+  from pale to dark (in the dark theme from dark to bright). Occupied parts keep the memory fill.
+- Shares are coloured with the heat colours of the Processes tab, the less is
+  available, the warmer: steps at 100, 95, 80, 50 and 20 %; no red, as a low share alone is no failure.
+- Values of the facts stand in one column, 12 px after the longest label (closer only where the
+  block is too narrow).
+- In a narrow window the legend drops its title and the map its note before anything is cut.
+- Histories have one column per sample, the newest at the right; an unknown sample is a gap.
+- In graphs with two series the first is solid and filled, the second dashed. The caption ends with
+  the current value and the top of the scale.
 
 ## Palette
 | role | hex |

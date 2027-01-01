@@ -27,7 +27,7 @@ use magpie_types::battery::{Battery, HistoryPoint};
 use magpie_types::disks::{Disk, DiskKind, PartitionInfo, SmartInterface};
 use magpie_types::fan::{Fan, HwmonChip, TemperatureSensor};
 use magpie_types::gpus::{ApiVersion, Gpu};
-use magpie_types::memory::{Memory, MemoryDevice, SwapDevice, ZramStats};
+use magpie_types::memory::{Memory, MemoryDevice, MemoryEvents, MemoryZone, SwapDevice, ZramStats};
 use magpie_types::network::{Connection, ConnectionKind, ConnectionState, WirelessConnection};
 use magpie_types::processes::{Process, ProcessUsageStats};
 
@@ -36,6 +36,60 @@ use crate::{App, Readings, Service};
 fn wave(step: usize, period: f32, phase: f32, lo: f32, hi: f32) -> f32 {
     let t = step as f32 / period * std::f32::consts::TAU + phase;
     lo + (hi - lo) * (0.5 + 0.5 * t.sin())
+}
+
+/// Free memory that falls apart into small blocks and is put together again.
+fn synthetic_zones(step: usize, free: u64) -> Vec<MemoryZone> {
+    let broken = wave(step, 24., 0., 0., 1.);
+    let zone = |name: &str, bytes: u64, broken: f32| {
+        let weights: Vec<f32> = (0..11)
+            .map(|order| {
+                let small = (-((order as f32 - 3.) / 2.).powi(2)).exp();
+                let large = (order as f32 / 10.).powi(6) * 4.;
+                small * broken + large * (1. - broken)
+            })
+            .collect();
+        let sum: f32 = weights.iter().sum();
+        MemoryZone {
+            node: 0,
+            name: name.into(),
+            free_blocks: weights
+                .iter()
+                .enumerate()
+                .map(|(order, weight)| (bytes as f32 * weight / sum) as u64 / (4096 << order))
+                .collect(),
+        }
+    };
+    vec![
+        zone("DMA", 15 << 20, 0.),
+        zone("DMA32", 2 << 30, 0.3 * broken),
+        zone(
+            "Normal",
+            free.saturating_sub((2 << 30) + (15 << 20)),
+            broken,
+        ),
+    ]
+}
+
+/// Counters since boot that grow in bursts, one second per step.
+fn synthetic_memory_events(step: usize) -> MemoryEvents {
+    let sum = |period: f32, phase: f32, top: f32| {
+        (0..=step)
+            .map(|s| wave(s, period, phase, -top, top).max(0.) as u64)
+            .sum()
+    };
+    MemoryEvents {
+        sampled_us: step as u64 * 1_000_000,
+        compact_stall: Some(sum(24., 0., 40.)),
+        compact_success: Some(sum(24., 0., 12.)),
+        compact_fail: Some(sum(24., 0., 28.)),
+        allocstall: Some(sum(17., 1., 90.)),
+        thp_fault_fallback: Some(sum(24., 0., 30.)),
+        pswpin: Some(sum(13., 2., 900.)),
+        pswpout: Some(sum(17., 1., 2500.)),
+        pressure_some_us: Some(sum(17., 1., 120_000.)),
+        pressure_full_us: Some(sum(17., 1., 50_000.)),
+    }
 }
 
 /// `process_count` controls the size of the process tree (for table benchmarks).
@@ -110,6 +164,11 @@ pub fn synthetic_readings(step: usize, process_count: usize) -> Readings {
         zram_compr_size: 224 * mib,
         zram_mem_used: 256 * mib,
         zswap_enabled: Some(false),
+        page_size: Some(4096),
+        hugepagesize: 2 * mib,
+        zones: synthetic_zones(step, 32 * gib - used - buffers - cache),
+        events: Some(synthetic_memory_events(step)),
+        compaction_proactiveness: Some(20),
         max_devices: 4,
         ..Default::default()
     };

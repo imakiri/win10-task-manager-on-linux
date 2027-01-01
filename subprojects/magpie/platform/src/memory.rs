@@ -28,6 +28,8 @@ pub type Memory = types::memory::Memory;
 pub type MemoryDevice = types::memory::MemoryDevice;
 pub type SwapDevice = types::memory::SwapDevice;
 pub type ZramStats = types::memory::ZramStats;
+pub type MemoryZone = types::memory::MemoryZone;
+pub type MemoryEvents = types::memory::MemoryEvents;
 
 pub type MemoryInfo = types::memory::memory_response::MemoryInfo;
 pub type MemoryRequestKind = types::memory::memory_request::Kind;

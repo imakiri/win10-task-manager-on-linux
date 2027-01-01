@@ -141,6 +141,12 @@ pub const BATTERY: DeviceColors = DeviceColors {
     fill: rgb(0xf0f7f1),
 };
 
+/// Own: free memory by the size of its blocks, from too small to large.
+pub const FREE_BLOCKS: [Color32; 4] = [rgb(0xe3f4f3), rgb(0xb2dedc), rgb(0x6dbdba), rgb(0x008b88)];
+pub const FREE_BLOCKS_LINE: Color32 = rgb(0x3f9c99);
+/// Text on the darkest shade
+pub const FREE_BLOCKS_INK: Color32 = rgb(0xfefefe);
+
 /// Own battery overview series, [Light, Dark]. Cards use these exact inks as their legend.
 pub const BATTERY_SERIES: [[Color32; 2]; 8] = [
     [BATTERY.line, rgb(0x74bd86)],
@@ -205,6 +211,15 @@ pub fn dark(color: Color32) -> Color32 {
         c if c == FAN.line => rgb(0xb67bcc),
         c if c == BATTERY.line => rgb(0x74bd86),
         COOLING_HIGH => rgb(0xe3a33d),
+        FREE_BLOCKS_LINE => rgb(0x56c3bf),
+        FREE_BLOCKS_INK => rgb(0x101010),
+        _ if FREE_BLOCKS.contains(&color) => {
+            let index = FREE_BLOCKS
+                .iter()
+                .position(|value| *value == color)
+                .unwrap_or(0);
+            [rgb(0x243534), rgb(0x2c5452), rgb(0x3a827f), rgb(0x56c3bf)][index]
+        }
         _ if HEAT_LEVELS.contains(&color) => {
             let index = HEAT_LEVELS
                 .iter()

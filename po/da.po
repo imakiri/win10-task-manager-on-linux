@@ -162,8 +162,8 @@ msgid "Driver-reported allocation; not a resident-memory total"
 msgstr ""
 
 #: crates/mc-core/src/i18n.rs:640 crates/mc-core/src/i18n.rs:645
-#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2529
-#: crates/mc-ui/src/app.rs:2537 crates/mc-ui/src/cx.rs:66
+#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2550
+#: crates/mc-ui/src/app.rs:2558 crates/mc-ui/src/cx.rs:70
 #: crates/mc-ui/src/perf/cpu.rs:569 crates/mc-ui/src/table.rs:211
 msgid "Processes"
 msgstr "Processer"
@@ -245,7 +245,8 @@ msgstr ""
 #: crates/mc-ui/src/perf/network.rs:342 crates/mc-ui/src/smart.rs:140
 #: crates/mc-ui/src/smart.rs:380 crates/mc-ui/src/table.rs:225
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
-#: crates/mc-ui/src/win10/details.rs:133
+#: crates/mc-ui/src/win10/details.rs:133 crates/mc-ui/src/win10/memory.rs:151
+#: crates/mc-ui/src/win10/memory.rs:232
 msgid "Unknown"
 msgstr "Ukendt"
 
@@ -273,316 +274,316 @@ msgstr "Services"
 msgid "System Services"
 msgstr "Services"
 
-#: crates/mc-ui/src/app.rs:475
+#: crates/mc-ui/src/app.rs:483
 msgid "Launch shortcuts saved in the desktop settings."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:688
+#: crates/mc-ui/src/app.rs:704
 msgid "Hardware access enabled."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:691
+#: crates/mc-ui/src/app.rs:707
 msgid "Local monitoring stopped; permanent access revoked."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1052
+#: crates/mc-ui/src/app.rs:1068
 msgid "Cancelling the pending operation before revoking access…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1074
+#: crates/mc-ui/src/app.rs:1090
 msgid "Cancellation requested; waiting for the authorized operation to finish."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1129
+#: crates/mc-ui/src/app.rs:1145
 msgid "The hardware request could not be queued. Try again."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1146
+#: crates/mc-ui/src/app.rs:1162
 msgid "Waiting for hardware authorization…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1148
+#: crates/mc-ui/src/app.rs:1164
 msgid "Disabling hardware access…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1150
+#: crates/mc-ui/src/app.rs:1166
 msgid "Waiting for service installation authorization…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1152 crates/mc-ui/src/perf/mem_slots.rs:426
+#: crates/mc-ui/src/app.rs:1168 crates/mc-ui/src/perf/mem_slots.rs:426
 msgid "Reading SPD…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1222 crates/mc-ui/src/app.rs:1525
-#: crates/mc-ui/src/app.rs:3835 crates/mc-ui/src/app.rs:3844
-#: crates/mc-ui/src/app.rs:3873 crates/mc-ui/src/app.rs:3897
-#: crates/mc-ui/src/dialogs.rs:531 crates/mc-ui/src/dialogs.rs:541
+#: crates/mc-ui/src/app.rs:1238 crates/mc-ui/src/app.rs:1542
+#: crates/mc-ui/src/app.rs:3856 crates/mc-ui/src/app.rs:3865
+#: crates/mc-ui/src/app.rs:3894 crates/mc-ui/src/app.rs:3918
+#: crates/mc-ui/src/dialogs.rs:532 crates/mc-ui/src/dialogs.rs:542
 msgid "Search"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1229 crates/mc-ui/src/app.rs:1924
+#: crates/mc-ui/src/app.rs:1245 crates/mc-ui/src/app.rs:1945
 #: crates/mc-ui/src/perf/mem_slots.rs:437
 #: crates/mc-ui/src/service_impact.rs:156 crates/mc-ui/src/smart.rs:278
 #: crates/mc-ui/src/smart.rs:352 crates/mc-ui/src/win10/language_picker.rs:256
 msgid "Close"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1412
+#: crates/mc-ui/src/app.rs:1429
 msgid "Run new task"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1416
+#: crates/mc-ui/src/app.rs:1433
 msgid "Exit"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1431
+#: crates/mc-ui/src/app.rs:1448
 msgid "Waiting for the window manager to confirm always on top."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1436
+#: crates/mc-ui/src/app.rs:1453
 msgid "Always on top is unavailable on this desktop."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1439
+#: crates/mc-ui/src/app.rs:1456
 msgid "The window manager could not find the Task Manager window."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1442
+#: crates/mc-ui/src/app.rs:1459
 msgid "The window manager could not identify a unique Task Manager window."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1445
+#: crates/mc-ui/src/app.rs:1462
 msgid "The window manager did not apply the requested always-on-top state."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1448
+#: crates/mc-ui/src/app.rs:1465
 msgid "The window manager did not confirm always on top in time."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1451
+#: crates/mc-ui/src/app.rs:1468
 msgid "Could not communicate with the window manager to set always on top."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1454
+#: crates/mc-ui/src/app.rs:1471
 msgid ""
 "Could not remove the window manager script. Further always-on-top changes "
 "are disabled."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1460
+#: crates/mc-ui/src/app.rs:1477
 msgid "Always on top"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1468
+#: crates/mc-ui/src/app.rs:1485
 msgid "Language…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1471 crates/mc-ui/src/dialogs.rs:552
+#: crates/mc-ui/src/app.rs:1488 crates/mc-ui/src/dialogs.rs:553
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1490 crates/mc-ui/src/dialogs.rs:511
+#: crates/mc-ui/src/app.rs:1507 crates/mc-ui/src/dialogs.rs:511
 msgid "Show Keyboard Shortcuts"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1496 crates/mc-ui/src/app.rs:1897
+#: crates/mc-ui/src/app.rs:1513 crates/mc-ui/src/app.rs:1918
 msgid "Extended hardware monitoring"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1507
+#: crates/mc-ui/src/app.rs:1524
 msgid "Install hardware monitoring service…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1516
+#: crates/mc-ui/src/app.rs:1533
 #, rust-format
 msgid "About {}"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1531
+#: crates/mc-ui/src/app.rs:1548
 msgid "Theme"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1534
+#: crates/mc-ui/src/app.rs:1551
 msgid "Light"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1535
+#: crates/mc-ui/src/app.rs:1552
 msgid "Dark"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1536 crates/mc-ui/src/perf/system.rs:54
+#: crates/mc-ui/src/app.rs:1553 crates/mc-ui/src/perf/system.rs:54
 #: crates/mc-ui/src/perf/system.rs:71 crates/mc-ui/src/perf/system.rs:141
 #: crates/mc-ui/src/perf/system.rs:271
 msgid "System"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1544
+#: crates/mc-ui/src/app.rs:1561
 msgid "Refresh now"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1550
+#: crates/mc-ui/src/app.rs:1567
 msgid "Group by type"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1556
+#: crates/mc-ui/src/app.rs:1573
 msgid "Expand all"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1559
+#: crates/mc-ui/src/app.rs:1576
 msgid "Collapse all"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1566
+#: crates/mc-ui/src/app.rs:1583
 msgid "Show virtual network adapters"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1575
+#: crates/mc-ui/src/app.rs:1592
 msgid "Animate fans"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1581
+#: crates/mc-ui/src/app.rs:1598
 msgid "Update speed"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1582 crates/mc-ui/src/perf/cooling.rs:396
+#: crates/mc-ui/src/app.rs:1599 crates/mc-ui/src/perf/cooling.rs:396
 msgid "High"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1582
+#: crates/mc-ui/src/app.rs:1599
 msgid "Normal"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1582
+#: crates/mc-ui/src/app.rs:1599
 msgid "Low"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1591
+#: crates/mc-ui/src/app.rs:1608
 msgid "Paused"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1627
+#: crates/mc-ui/src/app.rs:1644
 msgid "Create new task"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1635
+#: crates/mc-ui/src/app.rs:1652
 msgid "Type the name of a program and Task Manager will start it."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1639
+#: crates/mc-ui/src/app.rs:1656
 msgid "Open:"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1652 crates/mc-ui/src/service_impact.rs:246
+#: crates/mc-ui/src/app.rs:1669 crates/mc-ui/src/service_impact.rs:246
 msgid "Cancel"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1657
+#: crates/mc-ui/src/app.rs:1674
 msgid "OK"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1680
+#: crates/mc-ui/src/app.rs:1697
 msgid "Applying language…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1683
+#: crates/mc-ui/src/app.rs:1700
 msgid "The selected translation is unavailable; English is shown."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1688
+#: crates/mc-ui/src/app.rs:1705
 msgid ""
 "A font for the selected language was not found. Some characters may be "
 "missing."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1755
+#: crates/mc-ui/src/app.rs:1772
 msgid "File"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1755
+#: crates/mc-ui/src/app.rs:1772
 msgid "Options"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1755 crates/mc-ui/src/app.rs:3892
-#: crates/mc-ui/src/app.rs:4101 crates/mc-ui/src/win10/performance.rs:409
+#: crates/mc-ui/src/app.rs:1772 crates/mc-ui/src/app.rs:3913
+#: crates/mc-ui/src/app.rs:4122 crates/mc-ui/src/win10/performance.rs:409
 msgid "View"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1778
+#: crates/mc-ui/src/app.rs:1795
 msgid "Fewer details"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1780
+#: crates/mc-ui/src/app.rs:1797
 msgid "More details"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1788 crates/mc-ui/src/app.rs:1854
+#: crates/mc-ui/src/app.rs:1805 crates/mc-ui/src/app.rs:1875
 #: crates/mc-ui/src/win10/details.rs:328
 #: crates/mc-ui/src/win10/processes.rs:825
 msgid "End task"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1900
+#: crates/mc-ui/src/app.rs:1921
 msgid ""
 "Without an installed service, the helper runs only until Task Manager "
 "closes. Install the service for persistent access across restarts."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1902
+#: crates/mc-ui/src/app.rs:1923 crates/mc-ui/src/win10/memory.rs:402
 msgid "Off"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1903
+#: crates/mc-ui/src/app.rs:1924
 msgid "Temporary"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1904
+#: crates/mc-ui/src/app.rs:1925
 msgid "Persistent"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1907
+#: crates/mc-ui/src/app.rs:1928
 msgid "Revoked"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1908
+#: crates/mc-ui/src/app.rs:1929
 msgid "Granted"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1909
+#: crates/mc-ui/src/app.rs:1930
 msgid "Unconfirmed"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1911
+#: crates/mc-ui/src/app.rs:1932
 msgid "Access"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1911
+#: crates/mc-ui/src/app.rs:1932
 msgid "Permanent grant"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1913
+#: crates/mc-ui/src/app.rs:1934
 msgid ""
 "Without an installed helper, authorization runs administrator code embedded "
 "in this build. Installed-helper authorization does not fall back after "
 "denial."
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1914
+#: crates/mc-ui/src/app.rs:1935
 msgid "Retry hardware access…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1917
+#: crates/mc-ui/src/app.rs:1938
 msgid "Revoke permanent access"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1920
+#: crates/mc-ui/src/app.rs:1941
 msgid "Cancel operation"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:1921
+#: crates/mc-ui/src/app.rs:1942
 msgid "Install service…"
 msgstr ""
 
-#: crates/mc-ui/src/app.rs:3877 crates/mc-ui/src/dialogs.rs:222
+#: crates/mc-ui/src/app.rs:3898 crates/mc-ui/src/dialogs.rs:222
 #: crates/mc-ui/src/dialogs.rs:408 crates/mc-ui/src/smart.rs:387
 #: crates/mc-ui/src/smart.rs:409 crates/mc-ui/src/win10/details.rs:269
 #: crates/mc-ui/src/win10/processes.rs:83
@@ -590,24 +591,32 @@ msgstr ""
 msgid "Name"
 msgstr "Navn"
 
-#: crates/mc-ui/src/app.rs:4058 crates/mc-ui/src/app.rs:4063
-#: crates/mc-ui/src/app.rs:4072 crates/mc-ui/src/app.rs:4093
+#: crates/mc-ui/src/app.rs:4079 crates/mc-ui/src/app.rs:4084
+#: crates/mc-ui/src/app.rs:4093 crates/mc-ui/src/app.rs:4114
 #: crates/mc-ui/src/perf/cpu.rs:565 crates/mc-ui/src/perf/gpu.rs:586
 #: crates/mc-ui/src/perf/gpu.rs:1125
 msgid "Utilization"
 msgstr "Udnyttelse"
 
-#: crates/mc-ui/src/cx.rs:67
+#: crates/mc-ui/src/cx.rs:71
 msgid "Performance"
 msgstr "Ydeevne"
 
-#: crates/mc-ui/src/cx.rs:68 crates/mc-ui/src/win10/services.rs:299
+#: crates/mc-ui/src/cx.rs:72 crates/mc-ui/src/win10/services.rs:299
 msgid "Details"
 msgstr "Detaljer"
 
-#: crates/mc-ui/src/cx.rs:69
+#: crates/mc-ui/src/cx.rs:73
 msgid "Services"
 msgstr "Services"
+
+#: crates/mc-ui/src/cx.rs:74 crates/mc-ui/src/dialogs.rs:404
+#: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
+#: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
+#: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
+#: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
+msgid "Memory"
+msgstr "Hukommelse"
 
 #: crates/mc-ui/src/dialogs.rs:178
 msgid "Service Details"
@@ -726,13 +735,6 @@ msgstr "Apps"
 msgid "Control group"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:404 crates/mc-ui/src/dialogs.rs:454
-#: crates/mc-ui/src/perf/memory.rs:82 crates/mc-ui/src/perf/memory.rs:317
-#: crates/mc-ui/src/perf/memory.rs:614 crates/mc-ui/src/perf/system.rs:167
-#: crates/mc-ui/src/win10/details.rs:274 crates/mc-ui/src/win10/processes.rs:86
-msgid "Memory"
-msgstr "Hukommelse"
-
 #: crates/mc-ui/src/dialogs.rs:407
 msgid "App ID"
 msgstr ""
@@ -828,103 +830,107 @@ msgstr "App Side Indstillinger"
 msgid "Show Services Page"
 msgstr "Services"
 
-#: crates/mc-ui/src/dialogs.rs:516
+#: crates/mc-ui/src/dialogs.rs:515
+msgid "Show Memory Page"
+msgstr ""
+
+#: crates/mc-ui/src/dialogs.rs:517
 msgid "Toggle Sidebar"
 msgstr "Slå Sidepanel til eller fra"
 
-#: crates/mc-ui/src/dialogs.rs:521
+#: crates/mc-ui/src/dialogs.rs:522
 #, fuzzy
 msgid "Performance Page"
 msgstr "Ydeevne"
 
-#: crates/mc-ui/src/dialogs.rs:523
+#: crates/mc-ui/src/dialogs.rs:524
 #, fuzzy
 msgid "Copy Device Information"
 msgstr "Hukommelsessammensætning"
 
-#: crates/mc-ui/src/dialogs.rs:524
+#: crates/mc-ui/src/dialogs.rs:525
 #, fuzzy
 msgid "Toggle Summary Mode"
 msgstr "Slå Sidepanel til eller fra"
 
-#: crates/mc-ui/src/dialogs.rs:525
+#: crates/mc-ui/src/dialogs.rs:526
 msgid "Select a Device"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:529
+#: crates/mc-ui/src/dialogs.rs:530
 #, fuzzy
 msgid "Apps Page"
 msgstr "App Side Indstillinger"
 
-#: crates/mc-ui/src/dialogs.rs:532 crates/mc-ui/src/dialogs.rs:542
+#: crates/mc-ui/src/dialogs.rs:533 crates/mc-ui/src/dialogs.rs:543
 msgid "Collapse All"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:533
+#: crates/mc-ui/src/dialogs.rs:534
 #, fuzzy
 msgid "Stop App or Process"
 msgstr "Stop Proces"
 
-#: crates/mc-ui/src/dialogs.rs:534
+#: crates/mc-ui/src/dialogs.rs:535
 #, fuzzy
 msgid "Force Stop App or Process"
 msgstr "Tving Proces Stop"
 
-#: crates/mc-ui/src/dialogs.rs:535 crates/mc-ui/src/dialogs.rs:546
+#: crates/mc-ui/src/dialogs.rs:536 crates/mc-ui/src/dialogs.rs:547
 msgid "Show Details Dialog"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:539
+#: crates/mc-ui/src/dialogs.rs:540
 #, fuzzy
 msgid "Services Page"
 msgstr "Services"
 
-#: crates/mc-ui/src/dialogs.rs:543
+#: crates/mc-ui/src/dialogs.rs:544
 #, fuzzy
 msgid "Start Service"
 msgstr "Services"
 
-#: crates/mc-ui/src/dialogs.rs:544
+#: crates/mc-ui/src/dialogs.rs:545
 #, fuzzy
 msgid "Stop Service"
 msgstr "Services"
 
-#: crates/mc-ui/src/dialogs.rs:545
+#: crates/mc-ui/src/dialogs.rs:546
 #, fuzzy
 msgid "Restart Service"
 msgstr "Genstart"
 
-#: crates/mc-ui/src/dialogs.rs:567
+#: crates/mc-ui/src/dialogs.rs:568
 msgid "Hold to pause"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:590 crates/mc-ui/src/dialogs.rs:591
+#: crates/mc-ui/src/dialogs.rs:591 crates/mc-ui/src/dialogs.rs:592
 msgid "translator-credits"
 msgstr "oversætterkreditter"
 
-#: crates/mc-ui/src/dialogs.rs:602
+#: crates/mc-ui/src/dialogs.rs:603
 msgid "Based on Mission Center"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:605
+#: crates/mc-ui/src/dialogs.rs:606
 msgid ""
 "Uses the Mission Center statistics backend (magpie) and code from the "
 "Mission Center project."
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:614
+#: crates/mc-ui/src/dialogs.rs:615
 msgid "Standing on the shoulders of giants"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:619
+#: crates/mc-ui/src/dialogs.rs:620
 msgid "And many more... Thank you all!"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:637
+#: crates/mc-ui/src/dialogs.rs:638
 msgid "System Information"
 msgstr ""
 
-#: crates/mc-ui/src/dialogs.rs:639
+#: crates/mc-ui/src/dialogs.rs:640
 msgid "Copy All"
 msgstr ""
 
@@ -2520,6 +2526,191 @@ msgstr ""
 msgid "System default"
 msgstr ""
 
+#: crates/mc-ui/src/win10/memory.rs:143
+#, rust-format
+msgid "below {}"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:144
+#, rust-format
+msgid "{} and larger"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:145
+#, rust-format
+msgid "{} to {}"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:241 crates/mc-ui/src/win10/memory.rs:314
+#: crates/mc-ui/src/win10/memory.rs:316 crates/mc-ui/src/win10/memory.rs:896
+msgid "Free"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:243
+#, rust-format
+msgid "Free in blocks of {} or more"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:249
+#, rust-format
+msgid "Available for a request of {}"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:253 crates/mc-ui/src/win10/memory.rs:594
+msgid "Time spent waiting for memory"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:264
+msgid "Other"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:266
+msgid "Programs, the kernel and everything not listed separately."
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:269
+msgid "Cache"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:271
+msgid "Files kept in memory. The kernel can take most of it back at once."
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:274
+msgid "Shared"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:276
+msgid "Shared memory, including files in tmpfs."
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:278
+msgid "Buff"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:278
+msgid "Buffers of block devices."
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:302
+#, rust-format
+msgid ""
+"Free in blocks of {}: {}\n"
+"\n"
+"Free memory in total: {}"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:334
+#, rust-format
+msgid ""
+"Free blocks of {}: {}\n"
+"Together: {}"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:364
+#, rust-format
+msgid ""
+"Zone {} of node {}. A request is served from one zone, so the zones do not "
+"add up."
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:371
+#, rust-format
+msgid "{} of its free memory is in blocks of {} or more"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:388
+msgid "Compactions since start (succeeded / failed):"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:396
+msgid "Huge pages replaced by small ones:"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:400
+msgid "Background compaction (0 to 100):"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:435
+msgid ""
+"How often a program had to wait while the kernel moved pages together to get "
+"a large block. This is the harm done by fragmentation."
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:438
+msgid ""
+"How often a program had to wait while the kernel freed memory for it. This "
+"happens when memory is short, with or without fragmentation."
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:441
+msgid ""
+"Share of the time in which programs waited for memory.\n"
+"Solid: at least one program waited. Dashed: all of them did."
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:443
+msgid "Solid: read from swap. Dashed: written to swap."
+msgstr ""
+
+#. What RAM is taken by, the free part shaded by block size
+#: crates/mc-ui/src/win10/memory.rs:491
+#: crates/mc-ui/src/win10/performance.rs:2644
+msgid "Physical memory composition"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:501
+msgid "Free in blocks of:"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:536
+msgid "Free memory by block size"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:541
+msgid "Free memory available for a request of"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:563
+#, rust-format
+msgid "Free memory by block size over {}"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:567
+#, rust-format
+msgid "Available for a request of this size over {}"
+msgstr ""
+
+#. The note gives way to the title in a narrow window
+#: crates/mc-ui/src/win10/memory.rs:571
+msgid "Orange: little available"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:592
+msgid "Waits for memory compaction"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:593
+msgid "Waits for memory to be freed"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:595
+msgid "Swap in / out"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:686
+#, rust-format
+msgid "{} of the free memory was in blocks of {} or more"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:800
+msgid "The kernel does not report free blocks"
+msgstr ""
+
+#: crates/mc-ui/src/win10/memory.rs:887
+msgid "Zone"
+msgstr ""
+
 #: crates/mc-ui/src/win10/paint.rs:332
 msgid "Copied"
 msgstr ""
@@ -2546,10 +2737,6 @@ msgstr ""
 
 #: crates/mc-ui/src/win10/performance.rs:2543
 msgid "More details…"
-msgstr ""
-
-#: crates/mc-ui/src/win10/performance.rs:2644
-msgid "Physical memory composition"
 msgstr ""
 
 #: crates/mc-ui/src/win10/performance.rs:2664

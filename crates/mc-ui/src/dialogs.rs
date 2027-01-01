@@ -523,6 +523,7 @@ fn shortcuts(ctx: &Context) -> bool {
                 (n_("Show Performance Page"), "Alt+1, Ctrl+1"),
                 (n_("Show Apps Page"), "Alt+2, Ctrl+2"),
                 (n_("Show Services Page"), "Alt+3, Ctrl+3"),
+                (n_("Show Memory Page"), "Alt+5, Ctrl+5"),
                 ("Show System Information", "Ctrl+A"),
                 (n_("Toggle Sidebar"), "F9, Ctrl+T"),
                 ("Pause Updates", "Ctrl"),

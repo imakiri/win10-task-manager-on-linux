@@ -30,6 +30,7 @@ pub mod fonts;
 mod glyphs;
 pub(crate) mod language_picker;
 pub mod listview;
+pub mod memory;
 pub mod menu;
 pub mod metrics;
 pub mod paint;

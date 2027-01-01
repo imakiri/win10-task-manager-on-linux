@@ -143,6 +143,17 @@ pub const BLOCKS_CAPTION_H: f32 = 13.;
 pub const BLOCKS_GAP: f32 = 20.;
 pub const BLOCKS_GRAPH_H: f32 = 80.;
 
+/// Own: Memory tab
+pub const MEMORY_TAB_LEGEND_H: f32 = 20.;
+/// Least height of the histogram and the zone table
+pub const MEMORY_TAB_BLOCKS_H: f32 = 150.;
+pub const MEMORY_TAB_AXIS_H: f32 = 18.;
+pub const MEMORY_TAB_ROW_H: f32 = 19.;
+pub const MEMORY_TAB_FACT_H: f32 = 18.;
+/// Zone name and its free memory, left of the shares
+pub const MEMORY_TAB_ZONE_W: f32 = 124.;
+pub const MEMORY_TAB_HISTORY_H: f32 = 132.;
+
 /// Own metadata adaptation, shared by System and the overflow popup.
 pub const METADATA_VALUE_GAP: f32 = 12.;
 pub const METADATA_MORE_W: f32 = 100.;

@@ -4182,3 +4182,81 @@ fn double_click_on_a_value_leads_to_its_largest_user() {
     let (key, _) = double_click(&mut h, 340.);
     assert!(key.ends_with(&format!("/p{heavy}")), "{key}");
 }
+
+#[test]
+fn memory_tab_renders_history_at_every_scale_and_theme() {
+    use mc_core::config::Theme;
+
+    let out = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/ui-snapshots");
+    std::fs::create_dir_all(&out).unwrap();
+    for (name, width, height, ppp, theme) in [
+        ("light", 1030, 705, 1., Theme::Light),
+        ("tall-light", 1030, 960, 1., Theme::Light),
+        ("tall-light-125", 1030, 960, 1.25, Theme::Light),
+        ("tall-dark-125", 1030, 960, 1.25, Theme::Dark),
+        ("minimum", 760, 540, 1., Theme::Light),
+    ] {
+        let config = Config {
+            window_width: width,
+            window_height: height,
+            theme,
+            ..Default::default()
+        };
+        let mut h = page_harness(
+            "memory-page",
+            config,
+            // The source repeats its reading: with the last one that changes nothing
+            mc_magpie::synthetic_readings(69, 20),
+            ppp,
+        );
+        for reading in mc_magpie::synthetic_series(70, 20) {
+            h.state_mut()
+                .as_mut()
+                .unwrap()
+                .apply_readings_for_test(reading);
+        }
+        h.run_steps(4);
+        let has_text = |h: &Harness<'static, Option<App>>, wanted: &str| {
+            h.output().shapes.iter().any(|shape| {
+                matches!(&shape.shape, egui::Shape::Text(text) if text.galley.job.text == wanted)
+            })
+        };
+        assert!(has_text(&h, "Physical memory composition"), "{name}");
+        assert!(has_text(&h, "DMA32"), "{name}: zone table");
+        let text_rect = |wanted: &str| {
+            h.output()
+                .shapes
+                .iter()
+                .find_map(|shape| match &shape.shape {
+                    egui::Shape::Text(text) if text.galley.job.text.starts_with(wanted) => {
+                        Some(text.visual_bounding_rect())
+                    }
+                    _ => None,
+                })
+                .unwrap_or_else(|| panic!("{name}: no {wanted}"))
+        };
+        let label = text_rect("Compactions since start");
+        let value = text_rect("262 / 628");
+        let gap = value.left() - label.right();
+        assert!((6. ..=16.).contains(&gap), "{name}: value {gap} px away");
+        h.render()
+            .expect("offscreen wgpu render unavailable")
+            .save(out.join(format!("win10-memory-tab-{name}.png")))
+            .unwrap();
+        if name == "minimum" {
+            h.hover_at(egui::pos2(300., 300.));
+            h.event(egui::Event::MouseWheel {
+                unit: egui::MouseWheelUnit::Point,
+                delta: egui::vec2(0., -2000.),
+                phase: egui::TouchPhase::Move,
+                modifiers: egui::Modifiers::NONE,
+            });
+            h.run_steps(4);
+            assert!(has_text(&h, "Swap in / out"), "the last graph is reachable");
+            h.render()
+                .unwrap()
+                .save(out.join("win10-memory-tab-minimum-scrolled.png"))
+                .unwrap();
+        }
+    }
+}

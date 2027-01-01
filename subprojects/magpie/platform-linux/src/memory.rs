@@ -25,7 +25,11 @@ use std::path::PathBuf;
 use std::process::Command;
 
 use glob::glob;
-use magpie_platform::memory::{Memory, MemoryDevice, SwapDevice, ZramStats};
+use magpie_platform::memory::{
+    Memory, MemoryDevice, MemoryEvents, MemoryZone, SwapDevice, ZramStats,
+};
+
+use crate::counters::{monotonic_us, parse_pressure};
 
 /// Parses the leading `orig_data_size compr_data_size mem_used_total` of a zram `mm_stat`.
 fn parse_mm_stat(mm_stat: &str) -> Option<ZramStats> {
@@ -168,6 +172,78 @@ fn read_zswap_enabled(memory: &mut Memory) {
         });
 }
 
+/// Parses /proc/buddyinfo: `Node 0, zone   Normal  <free blocks of order 0, 1, ...>`.
+fn parse_buddyinfo(buddyinfo: &str) -> Vec<MemoryZone> {
+    buddyinfo
+        .lines()
+        .filter_map(|line| {
+            let (node, zone) = line.strip_prefix("Node ")?.split_once(',')?;
+            let mut fields = zone.trim_start().strip_prefix("zone")?.split_whitespace();
+            Some(MemoryZone {
+                node: node.trim().parse().ok()?,
+                name: fields.next()?.to_owned(),
+                free_blocks: fields.map(str::parse).collect::<Result<_, _>>().ok()?,
+            })
+        })
+        .collect()
+}
+
+/// The counters of /proc/vmstat; the clock and the pressure are left to the caller.
+fn parse_vmstat(vmstat: &str) -> MemoryEvents {
+    let mut events = MemoryEvents::default();
+    for line in vmstat.lines() {
+        let Some((key, value)) = line.split_once(' ') else {
+            continue;
+        };
+        let Ok(value) = value.trim().parse::<u64>() else {
+            continue;
+        };
+        match key {
+            "compact_stall" => events.compact_stall = Some(value),
+            "compact_success" => events.compact_success = Some(value),
+            "compact_fail" => events.compact_fail = Some(value),
+            "thp_fault_fallback" => events.thp_fault_fallback = Some(value),
+            "pswpin" => events.pswpin = Some(value),
+            "pswpout" => events.pswpout = Some(value),
+            // One counter per zone; a single `allocstall` before Linux 4.10
+            _ if key == "allocstall" || key.starts_with("allocstall_") => {
+                events.allocstall = Some(events.allocstall.unwrap_or(0).saturating_add(value));
+            }
+            _ => (),
+        }
+    }
+    events
+}
+
+fn read_fragmentation(memory: &mut Memory) {
+    let read = |path: &str| {
+        std::fs::read_to_string(path)
+            .inspect_err(|e| log::debug!("Failed to read `{path}`: {e}"))
+            .ok()
+    };
+    memory.zones = read("/proc/buddyinfo")
+        .as_deref()
+        .map(parse_buddyinfo)
+        .unwrap_or_default();
+    // SAFETY: sysconf has no preconditions
+    memory.page_size = u64::try_from(unsafe { libc::sysconf(libc::_SC_PAGESIZE) }).ok();
+    memory.compaction_proactiveness =
+        read("/proc/sys/vm/compaction_proactiveness").and_then(|v| v.trim().parse().ok());
+    memory.events = read("/proc/vmstat").map(|vmstat| {
+        let sampled_us = monotonic_us();
+        let (pressure_some_us, pressure_full_us) = read("/proc/pressure/memory")
+            .as_deref()
+            .map(parse_pressure)
+            .unwrap_or_default();
+        MemoryEvents {
+            sampled_us,
+            pressure_some_us,
+            pressure_full_us,
+            ..parse_vmstat(&vmstat)
+        }
+    });
+}
+
 const ARCSTATS_PATH: &str = "/proc/spl/kstat/zfs/arcstats";
 
 fn update_zfs_arc_usage(memory: &mut Memory) {
@@ -293,6 +369,7 @@ fn refresh_memory(memory: &mut Memory) {
     let zram = read_zram_stats(memory, std::path::Path::new("/sys/block"));
     read_swap_devices(memory, &zram);
     read_zswap_enabled(memory);
+    read_fragmentation(memory);
     update_zfs_arc_usage(memory);
 }
 
@@ -569,6 +646,39 @@ mod tests {
     use std::io::Cursor;
 
     use super::*;
+
+    #[test]
+    fn buddyinfo_keeps_every_zone_and_order() {
+        let zones = parse_buddyinfo(
+            "Node 0, zone      DMA      0      0      1      2 \n\
+             Node 0, zone   Normal  14155  20073  37244  37605 \n\
+             Node 1, zone   Normal      5      0      0      0      7\n\
+             garbage\nNode 2, zone Broken 1 x 3\n",
+        );
+        let names: Vec<_> = zones.iter().map(|z| (z.node, z.name.as_str())).collect();
+        assert_eq!(names, [(0, "DMA"), (0, "Normal"), (1, "Normal")]);
+        assert_eq!(zones[1].free_blocks, [14155, 20073, 37244, 37605]);
+        assert_eq!(zones[2].free_blocks, [5, 0, 0, 0, 7]);
+        assert!(parse_buddyinfo("").is_empty());
+    }
+
+    #[test]
+    fn vmstat_sums_allocstall_zones_and_leaves_missing_counters_unknown() {
+        let events = parse_vmstat(
+            "pswpin 7\nallocstall_dma 0\nallocstall_normal 57394\nallocstall_movable 111104\n\
+             compact_stall 26907\ncompact_fail 19814\ncompact_success 7093\n\
+             thp_fault_fallback 26692\nthp_fault_fallback_charge 5\n",
+        );
+        assert_eq!(events.allocstall, Some(168498));
+        assert_eq!(events.compact_stall, Some(26907));
+        assert_eq!(events.compact_fail, Some(19814));
+        assert_eq!(events.compact_success, Some(7093));
+        assert_eq!(events.thp_fault_fallback, Some(26692));
+        assert_eq!(events.pswpin, Some(7));
+        assert_eq!(events.pswpout, None);
+        assert_eq!(parse_vmstat("allocstall 3\n").allocstall, Some(3));
+        assert_eq!(parse_vmstat("").allocstall, None);
+    }
 
     #[test]
     fn dcs_rate_uses_one_sample_in_transfers_per_second_per_pin() {

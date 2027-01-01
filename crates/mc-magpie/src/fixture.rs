@@ -197,6 +197,10 @@ mod tests {
             "fclk_mhz",
             "mclk_mhz",
             "uclk_mhz",
+            "zones",
+            "page_size",
+            "events",
+            "compaction_proactiveness",
         ] {
             root["mem_info"].as_object_mut().unwrap().remove(key);
         }
@@ -210,6 +214,8 @@ mod tests {
         assert!(reading.smart_data.is_empty());
         assert!(reading.cpu.logical_cpus.is_empty());
         assert!(reading.mem_info.corrected_errors.is_none());
+        assert!(reading.mem_info.zones.is_empty());
+        assert!(reading.mem_info.events.is_none());
         assert!(reading.gpus.values().all(|gpu| {
             gpu.hotspot_temperature_c.is_none() && gpu.memory_temperature_c.is_none()
         }));

@@ -38,10 +38,11 @@ use crate::always_on_top::AlwaysOnTopState;
 use crate::cx::{Command, Cx, Dialog, MainPage};
 use crate::dialogs::Dialogs;
 use crate::icons::IconCache;
-use crate::perf::PerformancePage;
+use crate::perf::{PerformancePage, UpdateEnv};
 use crate::service_impact::ServiceImpactDialog;
 use crate::table::{TableKind, TableView};
 use crate::win10::details::DetailsPage;
+use crate::win10::memory::MemoryTab;
 use crate::win10::performance::PerformanceView;
 use crate::win10::processes::ProcessesPage;
 use crate::win10::services::ServicesView;
@@ -150,6 +151,7 @@ pub struct App {
     processes: ProcessesPage,
     performance: PerformanceView,
     details: DetailsPage,
+    memory_tab: MemoryTab,
     services_view: ServicesView,
     services: TableView,
     table_filter: Option<String>,
@@ -296,6 +298,7 @@ impl App {
             apps,
             processes: ProcessesPage::default(),
             performance: PerformanceView::default(),
+            memory_tab: MemoryTab::default(),
             details,
             services_view,
             saved_expanded_version: expanded_version,
@@ -468,6 +471,11 @@ impl App {
     fn relocalize(&mut self) {
         if let Some(readings) = &self.last_displayed {
             self.perf.relocalize(readings, &self.config);
+            let env = UpdateEnv {
+                presentation_only: true,
+                ..UpdateEnv::new(&self.config)
+            };
+            self.memory_tab.update(readings, &env);
         }
         self.apps.relocalize();
         self.services.relocalize();
@@ -564,6 +572,11 @@ impl App {
         self.config.window_fewer_details = on;
     }
 
+    /// Takes one more snapshot at once, without waiting for the update interval (tests).
+    pub fn apply_readings_for_test(&mut self, readings: Readings) {
+        self.apply_readings(readings);
+    }
+
     pub fn have_readings(&self) -> bool {
         self.have_readings
     }
@@ -626,6 +639,8 @@ impl App {
         drop(stage);
         let stage = Span::new(Phase::PerformanceUpdate);
         self.perf.update(&readings, &gpu, &mut self.config);
+        self.memory_tab
+            .update(&readings, &UpdateEnv::new(&self.config));
         drop(stage);
         if !self.have_readings {
             self.magpie.send(mc_magpie::Request::AboutSystem);
@@ -646,6 +661,7 @@ impl App {
         }
         self.grid_offset = self.grid_offset.wrapping_add(1);
         self.perf.set_grid_offset(self.grid_offset);
+        self.memory_tab.set_grid_offset(self.grid_offset);
         self.have_readings = true;
         if self.stats.readings_applied == 0 {
             log::debug!(target: "TaskManager::Startup", "first snapshot applied; processes={} cpu_threads={} inventories_pending={}", readings.running_processes.len(), readings.cpu.core_usage_percent.len(), readings.inventories_pending);
@@ -1380,7 +1396,7 @@ impl App {
         {
             commands.push(Command::OpenDialog(Dialog::KeyboardShortcuts));
         }
-        for (k, page) in [Key::Num1, Key::Num2, Key::Num3, Key::Num4]
+        for (k, page) in [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5]
             .into_iter()
             .zip(MainPage::ALL)
         {
@@ -1467,6 +1483,7 @@ impl App {
                     commands.push(Command::OpenDialog(Dialog::ServiceDetails(key.into())));
                 }
             }
+            MainPage::Memory => (),
             MainPage::Processes | MainPage::Details => {
                 // Global actions normally use raw TableView selection before the filtered rows
                 // have been reconciled. Use the filtered rows' own actions instead.
@@ -2102,6 +2119,10 @@ impl App {
             MainPage::Services => {
                 let _profile = Span::new(Phase::ServicesDraw);
                 self.services_view.ui(ui, &mut cx, content, filter);
+            }
+            MainPage::Memory => {
+                let _profile = Span::new(Phase::MemoryDraw);
+                self.memory_tab.ui(ui, content);
             }
         }
 

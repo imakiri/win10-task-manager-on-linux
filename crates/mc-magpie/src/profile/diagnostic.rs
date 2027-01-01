@@ -41,6 +41,7 @@ const NAMES: [&str; Phase::SocketOwners as usize + 1] = [
     "draw.performance",
     "draw.details",
     "draw.services",
+    "draw.memory",
     "draw.dialogs",
     "icons.decode",
     "icons.upload",

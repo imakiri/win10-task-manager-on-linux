@@ -4,12 +4,12 @@ Task Manager: system monitor (processes, CPU, memory, disk, network, GPU, servic
 
 ## Map
 - `crates/mc-magpie/` — GUI-free client of the magpie daemon (NNG IPC, gatherer thread, `LatestSlot` hand-off, bounded event channel, fixtures, synthetic data); gatherer-side extras without privileges: `users` (process owners), `cgroups` (cgroup v2 path per process), `host` (which machine a snapshot is from), `sockets` (per-process TCP traffic, the only per-process network source; no nethogs, no setup script), `service_impact` (bounded on-demand advisory systemd dependencies, never action permission).
-- `crates/mc-core/` — GUI-free logic: settings (`config.rs`, keys = former GSettings keys), formatting, i18n (pure-Rust `.mo` reader), sidebar ordering, process/service tree model; `gpu.rs` owns GPU identity, availability and aggregation for every view.
+- `crates/mc-core/` — GUI-free logic: settings (`config.rs`, keys = former GSettings keys), formatting, i18n (pure-Rust `.mo` reader), sidebar ordering, process/service tree model; `fragmentation.rs` (free memory by block size, waits for memory); `gpu.rs` owns GPU identity, availability and aggregation for every view.
 - `crates/mc-graph-core/` — local, GUI-free graph data/scaling core carried from upstream graph-widget; provenance in `docs/PROVENANCE.md`.
 - `crates/mc-graph/` — egui time-series graph on top of `mc-graph-core`; `GraphStyle::Win10`.
 - `crates/mc-ui/` — egui UI, depends on egui only:
   - `app.rs` shell (state, data intake, commands);
-  - `win10/` the Win10 look: `palette`/`metrics` (all numbers from the spec), `fonts` (Open Sans), `paint` (pixel-exact helpers), `chrome` (CSD title bar, menu bar, tabs, footer), `menu`, `listview`/`flatlist`, tabs `processes`, `performance`, `details`, `services`, and `style`/`dialog` for standard egui widgets;
+  - `win10/` the Win10 look: `palette`/`metrics` (all numbers from the spec), `fonts` (Open Sans), `paint` (pixel-exact helpers), `chrome` (CSD title bar, menu bar, tabs, footer), `menu`, `listview`/`flatlist`, tabs `processes`, `performance`, `details`, `services`, `memory`, and `style`/`dialog` for standard egui widgets;
   - `perf/` device models (`DevicePage::win10_view`; consolidated `batteries` and `cooling` group pages own keyed children), `table.rs` (process/service tree view state), `dialogs.rs`, `smart.rs`. There is no settings window: options live in the View/Options menus and context menus; everything else is fixed.
 - `crates/mc-ui/assets/fonts/` — bundled Open Sans variable font (SIL OFL 1.1, `OFL.txt`).
 - `crates/mc-ui/assets/icons/` — SVGs carried from Mission Center, embedded by the egui UI.

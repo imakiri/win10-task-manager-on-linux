@@ -22,6 +22,7 @@
 
 pub mod config;
 pub mod format;
+pub mod fragmentation;
 pub mod gpu;
 pub mod i18n;
 pub mod memory;

@@ -103,6 +103,35 @@ message Memory {
   // Host sysfs: all zram devices observed successfully (zero if there are none).
   // Legacy zram_mem_used may be partial; never relabel it as verified.
   optional uint64 zram_mem_used_verified = 72;
+  // Free blocks per zone from /proc/buddyinfo; empty when unavailable.
+  repeated MemoryZone zones = 73;
+  // Bytes in a block of order 0
+  optional uint64 page_size = 74;
+  optional MemoryEvents events = 75;
+  // vm.compaction_proactiveness, 0 (off) to 100
+  optional uint32 compaction_proactiveness = 76;
+}
+
+message MemoryZone {
+  required uint32 node = 1;
+  required string name = 2;
+  repeated uint64 free_blocks = 3;  // [i] = free blocks of page_size << i bytes
+}
+
+// Counters since boot. A counter the kernel does not report is unset, never zero.
+message MemoryEvents {
+  // Monotonic clock when the counters were read; rates come from its differences only.
+  required uint64 sampled_us = 1;
+  optional uint64 compact_stall = 2;    // Direct compactions: a program waited
+  optional uint64 compact_success = 3;
+  optional uint64 compact_fail = 4;
+  optional uint64 allocstall = 5;       // Direct reclaims, all zones
+  optional uint64 thp_fault_fallback = 6;
+  optional uint64 pswpin = 7;           // Pages
+  optional uint64 pswpout = 8;          // Pages
+  // /proc/pressure/memory totals: time some / all runnable tasks waited for memory
+  optional uint64 pressure_some_us = 9;
+  optional uint64 pressure_full_us = 10;
 }
 
 message ZramStats {

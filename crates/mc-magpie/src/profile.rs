@@ -47,6 +47,7 @@ pub enum Phase {
     PerformanceDraw,
     DetailsDraw,
     ServicesDraw,
+    MemoryDraw,
     DialogsDraw,
     IconDecode,
     IconUpload,

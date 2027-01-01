@@ -156,8 +156,8 @@ msgid "Driver-reported allocation; not a resident-memory total"
 msgstr "驅動程式回報的配置量，並非常駐記憶體總量"
 
 #: crates/mc-core/src/i18n.rs:640 crates/mc-core/src/i18n.rs:645
-#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2529
-#: crates/mc-ui/src/app.rs:2537 crates/mc-ui/src/cx.rs:66
+#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2550
+#: crates/mc-ui/src/app.rs:2558 crates/mc-ui/src/cx.rs:70
 #: crates/mc-ui/src/perf/cpu.rs:569 crates/mc-ui/src/table.rs:211
 msgid "Processes"
 msgstr "處理程序"
@@ -239,7 +239,8 @@ msgstr "zram 配置器記憶體"
 #: crates/mc-ui/src/perf/network.rs:342 crates/mc-ui/src/smart.rs:140
 #: crates/mc-ui/src/smart.rs:380 crates/mc-ui/src/table.rs:225
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
-#: crates/mc-ui/src/win10/details.rs:133
+#: crates/mc-ui/src/win10/details.rs:133 crates/mc-ui/src/win10/memory.rs:151
+#: crates/mc-ui/src/win10/memory.rs:232
 msgid "Unknown"
 msgstr "未知"
 
@@ -265,255 +266,255 @@ msgstr "使用者服務"
 msgid "System Services"
 msgstr "系統服務"
 
-#: crates/mc-ui/src/app.rs:475
+#: crates/mc-ui/src/app.rs:483
 msgid "Launch shortcuts saved in the desktop settings."
 msgstr "啟動快速鍵已儲存至桌面設定。"
 
-#: crates/mc-ui/src/app.rs:688
+#: crates/mc-ui/src/app.rs:704
 msgid "Hardware access enabled."
 msgstr "已啟用硬體存取。"
 
-#: crates/mc-ui/src/app.rs:691
+#: crates/mc-ui/src/app.rs:707
 msgid "Local monitoring stopped; permanent access revoked."
 msgstr "本機監控已停止，永久存取權限已撤銷。"
 
-#: crates/mc-ui/src/app.rs:1052
+#: crates/mc-ui/src/app.rs:1068
 msgid "Cancelling the pending operation before revoking access…"
 msgstr "正在取消擱置中的操作，之後將撤銷存取權限…"
 
-#: crates/mc-ui/src/app.rs:1074
+#: crates/mc-ui/src/app.rs:1090
 msgid "Cancellation requested; waiting for the authorized operation to finish."
 msgstr "已要求取消，正在等待已授權的作業完成。"
 
-#: crates/mc-ui/src/app.rs:1129
+#: crates/mc-ui/src/app.rs:1145
 msgid "The hardware request could not be queued. Try again."
 msgstr "無法將硬體要求加入佇列，請再試一次。"
 
-#: crates/mc-ui/src/app.rs:1146
+#: crates/mc-ui/src/app.rs:1162
 msgid "Waiting for hardware authorization…"
 msgstr "正在等待硬體存取授權…"
 
-#: crates/mc-ui/src/app.rs:1148
+#: crates/mc-ui/src/app.rs:1164
 msgid "Disabling hardware access…"
 msgstr "正在停用硬體存取…"
 
-#: crates/mc-ui/src/app.rs:1150
+#: crates/mc-ui/src/app.rs:1166
 msgid "Waiting for service installation authorization…"
 msgstr "正在等待服務安裝授權…"
 
-#: crates/mc-ui/src/app.rs:1152 crates/mc-ui/src/perf/mem_slots.rs:426
+#: crates/mc-ui/src/app.rs:1168 crates/mc-ui/src/perf/mem_slots.rs:426
 msgid "Reading SPD…"
 msgstr "正在讀取 SPD…"
 
-#: crates/mc-ui/src/app.rs:1222 crates/mc-ui/src/app.rs:1525
-#: crates/mc-ui/src/app.rs:3835 crates/mc-ui/src/app.rs:3844
-#: crates/mc-ui/src/app.rs:3873 crates/mc-ui/src/app.rs:3897
-#: crates/mc-ui/src/dialogs.rs:531 crates/mc-ui/src/dialogs.rs:541
+#: crates/mc-ui/src/app.rs:1238 crates/mc-ui/src/app.rs:1542
+#: crates/mc-ui/src/app.rs:3856 crates/mc-ui/src/app.rs:3865
+#: crates/mc-ui/src/app.rs:3894 crates/mc-ui/src/app.rs:3918
+#: crates/mc-ui/src/dialogs.rs:532 crates/mc-ui/src/dialogs.rs:542
 msgid "Search"
 msgstr "搜尋"
 
-#: crates/mc-ui/src/app.rs:1229 crates/mc-ui/src/app.rs:1924
+#: crates/mc-ui/src/app.rs:1245 crates/mc-ui/src/app.rs:1945
 #: crates/mc-ui/src/perf/mem_slots.rs:437
 #: crates/mc-ui/src/service_impact.rs:156 crates/mc-ui/src/smart.rs:278
 #: crates/mc-ui/src/smart.rs:352 crates/mc-ui/src/win10/language_picker.rs:256
 msgid "Close"
 msgstr "關閉"
 
-#: crates/mc-ui/src/app.rs:1412
+#: crates/mc-ui/src/app.rs:1429
 msgid "Run new task"
 msgstr "執行新工作"
 
-#: crates/mc-ui/src/app.rs:1416
+#: crates/mc-ui/src/app.rs:1433
 msgid "Exit"
 msgstr "結束"
 
-#: crates/mc-ui/src/app.rs:1431
+#: crates/mc-ui/src/app.rs:1448
 msgid "Waiting for the window manager to confirm always on top."
 msgstr "正在等待視窗管理員確認最上層狀態。"
 
-#: crates/mc-ui/src/app.rs:1436
+#: crates/mc-ui/src/app.rs:1453
 msgid "Always on top is unavailable on this desktop."
 msgstr "此桌面不支援一律顯示在最上層。"
 
-#: crates/mc-ui/src/app.rs:1439
+#: crates/mc-ui/src/app.rs:1456
 msgid "The window manager could not find the Task Manager window."
 msgstr "視窗管理員找不到工作管理員視窗。"
 
-#: crates/mc-ui/src/app.rs:1442
+#: crates/mc-ui/src/app.rs:1459
 msgid "The window manager could not identify a unique Task Manager window."
 msgstr "視窗管理員無法唯一識別工作管理員視窗。"
 
-#: crates/mc-ui/src/app.rs:1445
+#: crates/mc-ui/src/app.rs:1462
 msgid "The window manager did not apply the requested always-on-top state."
 msgstr "視窗管理員未套用要求的最上層狀態。"
 
-#: crates/mc-ui/src/app.rs:1448
+#: crates/mc-ui/src/app.rs:1465
 msgid "The window manager did not confirm always on top in time."
 msgstr "視窗管理員未在時間內確認最上層狀態。"
 
-#: crates/mc-ui/src/app.rs:1451
+#: crates/mc-ui/src/app.rs:1468
 msgid "Could not communicate with the window manager to set always on top."
 msgstr "無法與視窗管理員通訊以設定最上層狀態。"
 
-#: crates/mc-ui/src/app.rs:1454
+#: crates/mc-ui/src/app.rs:1471
 msgid ""
 "Could not remove the window manager script. Further always-on-top changes "
 "are disabled."
 msgstr "無法移除視窗管理員指令碼，已停用後續最上層狀態變更。"
 
-#: crates/mc-ui/src/app.rs:1460
+#: crates/mc-ui/src/app.rs:1477
 msgid "Always on top"
 msgstr "一律顯示在最上層"
 
-#: crates/mc-ui/src/app.rs:1468
+#: crates/mc-ui/src/app.rs:1485
 msgid "Language…"
 msgstr "語言…"
 
-#: crates/mc-ui/src/app.rs:1471 crates/mc-ui/src/dialogs.rs:552
+#: crates/mc-ui/src/app.rs:1488 crates/mc-ui/src/dialogs.rs:553
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快捷鍵"
 
-#: crates/mc-ui/src/app.rs:1490 crates/mc-ui/src/dialogs.rs:511
+#: crates/mc-ui/src/app.rs:1507 crates/mc-ui/src/dialogs.rs:511
 msgid "Show Keyboard Shortcuts"
 msgstr "顯示鍵盤快捷鍵"
 
-#: crates/mc-ui/src/app.rs:1496 crates/mc-ui/src/app.rs:1897
+#: crates/mc-ui/src/app.rs:1513 crates/mc-ui/src/app.rs:1918
 msgid "Extended hardware monitoring"
 msgstr "延伸硬體監控"
 
-#: crates/mc-ui/src/app.rs:1507
+#: crates/mc-ui/src/app.rs:1524
 msgid "Install hardware monitoring service…"
 msgstr "安裝硬體監控服務…"
 
-#: crates/mc-ui/src/app.rs:1516
+#: crates/mc-ui/src/app.rs:1533
 #, rust-format
 msgid "About {}"
 msgstr "關於 {}"
 
-#: crates/mc-ui/src/app.rs:1531
+#: crates/mc-ui/src/app.rs:1548
 msgid "Theme"
 msgstr "佈景主題"
 
-#: crates/mc-ui/src/app.rs:1534
+#: crates/mc-ui/src/app.rs:1551
 msgid "Light"
 msgstr "淺色"
 
-#: crates/mc-ui/src/app.rs:1535
+#: crates/mc-ui/src/app.rs:1552
 msgid "Dark"
 msgstr "深色"
 
-#: crates/mc-ui/src/app.rs:1536 crates/mc-ui/src/perf/system.rs:54
+#: crates/mc-ui/src/app.rs:1553 crates/mc-ui/src/perf/system.rs:54
 #: crates/mc-ui/src/perf/system.rs:71 crates/mc-ui/src/perf/system.rs:141
 #: crates/mc-ui/src/perf/system.rs:271
 msgid "System"
 msgstr "系統"
 
-#: crates/mc-ui/src/app.rs:1544
+#: crates/mc-ui/src/app.rs:1561
 msgid "Refresh now"
 msgstr "立即重新整理"
 
-#: crates/mc-ui/src/app.rs:1550
+#: crates/mc-ui/src/app.rs:1567
 msgid "Group by type"
 msgstr "依類型分組"
 
-#: crates/mc-ui/src/app.rs:1556
+#: crates/mc-ui/src/app.rs:1573
 msgid "Expand all"
 msgstr "全部展開"
 
-#: crates/mc-ui/src/app.rs:1559
+#: crates/mc-ui/src/app.rs:1576
 msgid "Collapse all"
 msgstr "全部摺疊"
 
-#: crates/mc-ui/src/app.rs:1566
+#: crates/mc-ui/src/app.rs:1583
 msgid "Show virtual network adapters"
 msgstr "顯示虛擬網路介面卡"
 
-#: crates/mc-ui/src/app.rs:1575
+#: crates/mc-ui/src/app.rs:1592
 msgid "Animate fans"
 msgstr "顯示風扇動畫"
 
-#: crates/mc-ui/src/app.rs:1581
+#: crates/mc-ui/src/app.rs:1598
 msgid "Update speed"
 msgstr "更新速度"
 
-#: crates/mc-ui/src/app.rs:1582 crates/mc-ui/src/perf/cooling.rs:396
+#: crates/mc-ui/src/app.rs:1599 crates/mc-ui/src/perf/cooling.rs:396
 msgid "High"
 msgstr "高"
 
-#: crates/mc-ui/src/app.rs:1582
+#: crates/mc-ui/src/app.rs:1599
 msgid "Normal"
 msgstr "正常"
 
-#: crates/mc-ui/src/app.rs:1582
+#: crates/mc-ui/src/app.rs:1599
 msgid "Low"
 msgstr "低"
 
-#: crates/mc-ui/src/app.rs:1591
+#: crates/mc-ui/src/app.rs:1608
 msgid "Paused"
 msgstr "已暫停"
 
-#: crates/mc-ui/src/app.rs:1627
+#: crates/mc-ui/src/app.rs:1644
 msgid "Create new task"
 msgstr "建立新工作"
 
-#: crates/mc-ui/src/app.rs:1635
+#: crates/mc-ui/src/app.rs:1652
 msgid "Type the name of a program and Task Manager will start it."
 msgstr "輸入程式名稱，工作管理員將啟動該程式。"
 
-#: crates/mc-ui/src/app.rs:1639
+#: crates/mc-ui/src/app.rs:1656
 msgid "Open:"
 msgstr "開啟:"
 
-#: crates/mc-ui/src/app.rs:1652 crates/mc-ui/src/service_impact.rs:246
+#: crates/mc-ui/src/app.rs:1669 crates/mc-ui/src/service_impact.rs:246
 msgid "Cancel"
 msgstr "取消"
 
-#: crates/mc-ui/src/app.rs:1657
+#: crates/mc-ui/src/app.rs:1674
 msgid "OK"
 msgstr "確定"
 
-#: crates/mc-ui/src/app.rs:1680
+#: crates/mc-ui/src/app.rs:1697
 msgid "Applying language…"
 msgstr "正在套用語言…"
 
-#: crates/mc-ui/src/app.rs:1683
+#: crates/mc-ui/src/app.rs:1700
 msgid "The selected translation is unavailable; English is shown."
 msgstr "無法使用所選語言的翻譯；將顯示英文。"
 
-#: crates/mc-ui/src/app.rs:1688
+#: crates/mc-ui/src/app.rs:1705
 msgid ""
 "A font for the selected language was not found. Some characters may be "
 "missing."
 msgstr "找不到支援所選語言的字型，部分字元可能無法顯示。"
 
-#: crates/mc-ui/src/app.rs:1755
+#: crates/mc-ui/src/app.rs:1772
 msgid "File"
 msgstr "檔案"
 
-#: crates/mc-ui/src/app.rs:1755
+#: crates/mc-ui/src/app.rs:1772
 msgid "Options"
 msgstr "選項"
 
-#: crates/mc-ui/src/app.rs:1755 crates/mc-ui/src/app.rs:3892
-#: crates/mc-ui/src/app.rs:4101 crates/mc-ui/src/win10/performance.rs:409
+#: crates/mc-ui/src/app.rs:1772 crates/mc-ui/src/app.rs:3913
+#: crates/mc-ui/src/app.rs:4122 crates/mc-ui/src/win10/performance.rs:409
 msgid "View"
 msgstr "檢視"
 
-#: crates/mc-ui/src/app.rs:1778
+#: crates/mc-ui/src/app.rs:1795
 msgid "Fewer details"
 msgstr "較少詳細資料"
 
-#: crates/mc-ui/src/app.rs:1780
+#: crates/mc-ui/src/app.rs:1797
 msgid "More details"
 msgstr "更多詳細資料"
 
-#: crates/mc-ui/src/app.rs:1788 crates/mc-ui/src/app.rs:1854
+#: crates/mc-ui/src/app.rs:1805 crates/mc-ui/src/app.rs:1875
 #: crates/mc-ui/src/win10/details.rs:328
 #: crates/mc-ui/src/win10/processes.rs:825
 msgid "End task"
 msgstr "結束工作"
 
-#: crates/mc-ui/src/app.rs:1900
+#: crates/mc-ui/src/app.rs:1921
 msgid ""
 "Without an installed service, the helper runs only until Task Manager "
 "closes. Install the service for persistent access across restarts."
@@ -521,39 +522,39 @@ msgstr ""
 "若未安裝服務，輔助程式只會執行到工作管理員關閉為止。安裝服務可在重新啟動後保"
 "有存取權限。"
 
-#: crates/mc-ui/src/app.rs:1902
+#: crates/mc-ui/src/app.rs:1923 crates/mc-ui/src/win10/memory.rs:402
 msgid "Off"
 msgstr "關閉"
 
-#: crates/mc-ui/src/app.rs:1903
+#: crates/mc-ui/src/app.rs:1924
 msgid "Temporary"
 msgstr "暫時"
 
-#: crates/mc-ui/src/app.rs:1904
+#: crates/mc-ui/src/app.rs:1925
 msgid "Persistent"
 msgstr "持續"
 
-#: crates/mc-ui/src/app.rs:1907
+#: crates/mc-ui/src/app.rs:1928
 msgid "Revoked"
 msgstr "已撤銷"
 
-#: crates/mc-ui/src/app.rs:1908
+#: crates/mc-ui/src/app.rs:1929
 msgid "Granted"
 msgstr "已授權"
 
-#: crates/mc-ui/src/app.rs:1909
+#: crates/mc-ui/src/app.rs:1930
 msgid "Unconfirmed"
 msgstr "未確認"
 
-#: crates/mc-ui/src/app.rs:1911
+#: crates/mc-ui/src/app.rs:1932
 msgid "Access"
 msgstr "存取權限"
 
-#: crates/mc-ui/src/app.rs:1911
+#: crates/mc-ui/src/app.rs:1932
 msgid "Permanent grant"
 msgstr "永久授權"
 
-#: crates/mc-ui/src/app.rs:1913
+#: crates/mc-ui/src/app.rs:1934
 msgid ""
 "Without an installed helper, authorization runs administrator code embedded "
 "in this build. Installed-helper authorization does not fall back after "
@@ -562,23 +563,23 @@ msgstr ""
 "若未安裝輔助程式，授權時會執行此版本內嵌的系統管理員程式碼。若已安裝輔助程式"
 "的授權遭拒，則不會退回替代方式。"
 
-#: crates/mc-ui/src/app.rs:1914
+#: crates/mc-ui/src/app.rs:1935
 msgid "Retry hardware access…"
 msgstr "重試硬體存取…"
 
-#: crates/mc-ui/src/app.rs:1917
+#: crates/mc-ui/src/app.rs:1938
 msgid "Revoke permanent access"
 msgstr "撤銷永久存取權限"
 
-#: crates/mc-ui/src/app.rs:1920
+#: crates/mc-ui/src/app.rs:1941
 msgid "Cancel operation"
 msgstr "取消作業"
 
-#: crates/mc-ui/src/app.rs:1921
+#: crates/mc-ui/src/app.rs:1942
 msgid "Install service…"
 msgstr "安裝服務…"
 
-#: crates/mc-ui/src/app.rs:3877 crates/mc-ui/src/dialogs.rs:222
+#: crates/mc-ui/src/app.rs:3898 crates/mc-ui/src/dialogs.rs:222
 #: crates/mc-ui/src/dialogs.rs:408 crates/mc-ui/src/smart.rs:387
 #: crates/mc-ui/src/smart.rs:409 crates/mc-ui/src/win10/details.rs:269
 #: crates/mc-ui/src/win10/processes.rs:83
@@ -586,24 +587,32 @@ msgstr "安裝服務…"
 msgid "Name"
 msgstr "名稱"
 
-#: crates/mc-ui/src/app.rs:4058 crates/mc-ui/src/app.rs:4063
-#: crates/mc-ui/src/app.rs:4072 crates/mc-ui/src/app.rs:4093
+#: crates/mc-ui/src/app.rs:4079 crates/mc-ui/src/app.rs:4084
+#: crates/mc-ui/src/app.rs:4093 crates/mc-ui/src/app.rs:4114
 #: crates/mc-ui/src/perf/cpu.rs:565 crates/mc-ui/src/perf/gpu.rs:586
 #: crates/mc-ui/src/perf/gpu.rs:1125
 msgid "Utilization"
 msgstr "使用率"
 
-#: crates/mc-ui/src/cx.rs:67
+#: crates/mc-ui/src/cx.rs:71
 msgid "Performance"
 msgstr "效能"
 
-#: crates/mc-ui/src/cx.rs:68 crates/mc-ui/src/win10/services.rs:299
+#: crates/mc-ui/src/cx.rs:72 crates/mc-ui/src/win10/services.rs:299
 msgid "Details"
 msgstr "詳細資訊"
 
-#: crates/mc-ui/src/cx.rs:69
+#: crates/mc-ui/src/cx.rs:73
 msgid "Services"
 msgstr "服務"
+
+#: crates/mc-ui/src/cx.rs:74 crates/mc-ui/src/dialogs.rs:404
+#: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
+#: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
+#: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
+#: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
+msgid "Memory"
+msgstr "記憶體"
 
 #: crates/mc-ui/src/dialogs.rs:178
 msgid "Service Details"
@@ -717,13 +726,6 @@ msgstr "應用程式"
 msgid "Control group"
 msgstr "控制群組"
 
-#: crates/mc-ui/src/dialogs.rs:404 crates/mc-ui/src/dialogs.rs:454
-#: crates/mc-ui/src/perf/memory.rs:82 crates/mc-ui/src/perf/memory.rs:317
-#: crates/mc-ui/src/perf/memory.rs:614 crates/mc-ui/src/perf/system.rs:167
-#: crates/mc-ui/src/win10/details.rs:274 crates/mc-ui/src/win10/processes.rs:86
-msgid "Memory"
-msgstr "記憶體"
-
 #: crates/mc-ui/src/dialogs.rs:407
 msgid "App ID"
 msgstr "應用程式 ID"
@@ -810,95 +812,99 @@ msgstr "顯示應用程式頁面"
 msgid "Show Services Page"
 msgstr "顯示服務頁面"
 
-#: crates/mc-ui/src/dialogs.rs:516
+#: crates/mc-ui/src/dialogs.rs:515
+msgid "Show Memory Page"
+msgstr "顯示記憶體頁面"
+
+#: crates/mc-ui/src/dialogs.rs:517
 msgid "Toggle Sidebar"
 msgstr "切換側邊欄"
 
-#: crates/mc-ui/src/dialogs.rs:521
+#: crates/mc-ui/src/dialogs.rs:522
 msgid "Performance Page"
 msgstr "效能頁面"
 
-#: crates/mc-ui/src/dialogs.rs:523
+#: crates/mc-ui/src/dialogs.rs:524
 msgid "Copy Device Information"
 msgstr "顯示裝置資訊"
 
-#: crates/mc-ui/src/dialogs.rs:524
+#: crates/mc-ui/src/dialogs.rs:525
 msgid "Toggle Summary Mode"
 msgstr "切換摘要模式"
 
-#: crates/mc-ui/src/dialogs.rs:525
+#: crates/mc-ui/src/dialogs.rs:526
 msgid "Select a Device"
 msgstr "選擇一個裝置"
 
-#: crates/mc-ui/src/dialogs.rs:529
+#: crates/mc-ui/src/dialogs.rs:530
 msgid "Apps Page"
 msgstr "應用程式頁面"
 
-#: crates/mc-ui/src/dialogs.rs:532 crates/mc-ui/src/dialogs.rs:542
+#: crates/mc-ui/src/dialogs.rs:533 crates/mc-ui/src/dialogs.rs:543
 msgid "Collapse All"
 msgstr "全部折疊"
 
-#: crates/mc-ui/src/dialogs.rs:533
+#: crates/mc-ui/src/dialogs.rs:534
 msgid "Stop App or Process"
 msgstr "終止應用程式或處理程序"
 
-#: crates/mc-ui/src/dialogs.rs:534
+#: crates/mc-ui/src/dialogs.rs:535
 msgid "Force Stop App or Process"
 msgstr "強制終止應用程式或處理程序"
 
-#: crates/mc-ui/src/dialogs.rs:535 crates/mc-ui/src/dialogs.rs:546
+#: crates/mc-ui/src/dialogs.rs:536 crates/mc-ui/src/dialogs.rs:547
 msgid "Show Details Dialog"
 msgstr "顯示詳細資訊彈出式視窗"
 
-#: crates/mc-ui/src/dialogs.rs:539
+#: crates/mc-ui/src/dialogs.rs:540
 msgid "Services Page"
 msgstr "服務頁面"
 
-#: crates/mc-ui/src/dialogs.rs:543
+#: crates/mc-ui/src/dialogs.rs:544
 msgid "Start Service"
 msgstr "啟動服務"
 
-#: crates/mc-ui/src/dialogs.rs:544
+#: crates/mc-ui/src/dialogs.rs:545
 msgid "Stop Service"
 msgstr "停止服務"
 
-#: crates/mc-ui/src/dialogs.rs:545
+#: crates/mc-ui/src/dialogs.rs:546
 msgid "Restart Service"
 msgstr "重新啟動服務"
 
-#: crates/mc-ui/src/dialogs.rs:567
+#: crates/mc-ui/src/dialogs.rs:568
 msgid "Hold to pause"
 msgstr "按住時暫停"
 
-#: crates/mc-ui/src/dialogs.rs:590 crates/mc-ui/src/dialogs.rs:591
+#: crates/mc-ui/src/dialogs.rs:591 crates/mc-ui/src/dialogs.rs:592
 msgid "translator-credits"
 msgstr ""
 "Peter Dave Hello <hsu@peterdavehello.org>\n"
 "Kisaragi Hiu <mail@kisaragi-hiu.com>, 2026"
 
-#: crates/mc-ui/src/dialogs.rs:602
+#: crates/mc-ui/src/dialogs.rs:603
 msgid "Based on Mission Center"
 msgstr "基於 Mission Center"
 
-#: crates/mc-ui/src/dialogs.rs:605
+#: crates/mc-ui/src/dialogs.rs:606
 msgid ""
 "Uses the Mission Center statistics backend (magpie) and code from the "
 "Mission Center project."
 msgstr "使用 Mission Center 的統計資料後端（magpie）與專案程式碼。"
 
-#: crates/mc-ui/src/dialogs.rs:614
+#: crates/mc-ui/src/dialogs.rs:615
 msgid "Standing on the shoulders of giants"
 msgstr "站在巨人的肩膀上"
 
-#: crates/mc-ui/src/dialogs.rs:619
+#: crates/mc-ui/src/dialogs.rs:620
 msgid "And many more... Thank you all!"
 msgstr "還有更多貢獻者……感謝各位！"
 
-#: crates/mc-ui/src/dialogs.rs:637
+#: crates/mc-ui/src/dialogs.rs:638
 msgid "System Information"
 msgstr "系統資訊"
 
-#: crates/mc-ui/src/dialogs.rs:639
+#: crates/mc-ui/src/dialogs.rs:640
 msgid "Copy All"
 msgstr "全部複製"
 
@@ -2518,6 +2524,201 @@ msgstr "搜尋語言"
 msgid "System default"
 msgstr "系統預設"
 
+#: crates/mc-ui/src/win10/memory.rs:143
+#, rust-format
+msgid "below {}"
+msgstr "小於 {}"
+
+#: crates/mc-ui/src/win10/memory.rs:144
+#, rust-format
+msgid "{} and larger"
+msgstr "{} 以上"
+
+#: crates/mc-ui/src/win10/memory.rs:145
+#, rust-format
+msgid "{} to {}"
+msgstr "{} 至 {}"
+
+#: crates/mc-ui/src/win10/memory.rs:241 crates/mc-ui/src/win10/memory.rs:314
+#: crates/mc-ui/src/win10/memory.rs:316 crates/mc-ui/src/win10/memory.rs:896
+msgid "Free"
+msgstr "可用"
+
+#: crates/mc-ui/src/win10/memory.rs:243
+#, rust-format
+msgid "Free in blocks of {} or more"
+msgstr "{} 以上區塊中的可用記憶體"
+
+#: crates/mc-ui/src/win10/memory.rs:249
+#, rust-format
+msgid "Available for a request of {}"
+msgstr "可供 {} 的要求使用"
+
+#: crates/mc-ui/src/win10/memory.rs:253 crates/mc-ui/src/win10/memory.rs:594
+msgid "Time spent waiting for memory"
+msgstr "等待記憶體的時間"
+
+#: crates/mc-ui/src/win10/memory.rs:264
+msgid "Other"
+msgstr "其他"
+
+#: crates/mc-ui/src/win10/memory.rs:266
+msgid "Programs, the kernel and everything not listed separately."
+msgstr "程式、核心以及所有未個別列出的項目。"
+
+#: crates/mc-ui/src/win10/memory.rs:269
+msgid "Cache"
+msgstr "快取"
+
+#: crates/mc-ui/src/win10/memory.rs:271
+msgid "Files kept in memory. The kernel can take most of it back at once."
+msgstr "保留在記憶體中的檔案。核心可以立即收回其中大部分。"
+
+#: crates/mc-ui/src/win10/memory.rs:274
+msgid "Shared"
+msgstr "共用"
+
+#: crates/mc-ui/src/win10/memory.rs:276
+msgid "Shared memory, including files in tmpfs."
+msgstr "共用記憶體，包括 tmpfs 中的檔案。"
+
+#: crates/mc-ui/src/win10/memory.rs:278
+msgid "Buff"
+msgstr "緩衝區"
+
+#: crates/mc-ui/src/win10/memory.rs:278
+msgid "Buffers of block devices."
+msgstr "區塊裝置的緩衝區。"
+
+#: crates/mc-ui/src/win10/memory.rs:302
+#, rust-format
+msgid ""
+"Free in blocks of {}: {}\n"
+"\n"
+"Free memory in total: {}"
+msgstr ""
+"{} 區塊中的可用記憶體: {}\n"
+"\n"
+"可用記憶體總計: {}"
+
+#: crates/mc-ui/src/win10/memory.rs:334
+#, rust-format
+msgid ""
+"Free blocks of {}: {}\n"
+"Together: {}"
+msgstr ""
+"{} 的可用區塊: {}\n"
+"合計: {}"
+
+#: crates/mc-ui/src/win10/memory.rs:364
+#, rust-format
+msgid ""
+"Zone {} of node {}. A request is served from one zone, so the zones do not "
+"add up."
+msgstr "區域 {}，節點 {}。一個要求只由一個區域滿足，因此各區域不能相加。"
+
+#: crates/mc-ui/src/win10/memory.rs:371
+#, rust-format
+msgid "{} of its free memory is in blocks of {} or more"
+msgstr "其可用記憶體的 {} 位於 {} 以上的區塊中"
+
+#: crates/mc-ui/src/win10/memory.rs:388
+msgid "Compactions since start (succeeded / failed):"
+msgstr "啟動以來的記憶體壓實（成功 / 失敗）:"
+
+#: crates/mc-ui/src/win10/memory.rs:396
+msgid "Huge pages replaced by small ones:"
+msgstr "被小分頁取代的大分頁:"
+
+#: crates/mc-ui/src/win10/memory.rs:400
+msgid "Background compaction (0 to 100):"
+msgstr "背景記憶體壓實（0 至 100）:"
+
+#: crates/mc-ui/src/win10/memory.rs:435
+msgid ""
+"How often a program had to wait while the kernel moved pages together to get "
+"a large block. This is the harm done by fragmentation."
+msgstr ""
+"核心為取得大區塊而移動分頁時，程式必須等待的頻率。這就是碎片化造成的損害。"
+
+#: crates/mc-ui/src/win10/memory.rs:438
+msgid ""
+"How often a program had to wait while the kernel freed memory for it. This "
+"happens when memory is short, with or without fragmentation."
+msgstr ""
+"核心為程式釋放記憶體時，程式必須等待的頻率。記憶體不足時會發生，與是否碎片化"
+"無關。"
+
+#: crates/mc-ui/src/win10/memory.rs:441
+msgid ""
+"Share of the time in which programs waited for memory.\n"
+"Solid: at least one program waited. Dashed: all of them did."
+msgstr ""
+"程式等待記憶體的時間比例。\n"
+"實線: 至少一個程式在等待。虛線: 所有程式都在等待。"
+
+#: crates/mc-ui/src/win10/memory.rs:443
+msgid "Solid: read from swap. Dashed: written to swap."
+msgstr "實線: 從置換空間讀取。虛線: 寫入置換空間。"
+
+#. What RAM is taken by, the free part shaded by block size
+#: crates/mc-ui/src/win10/memory.rs:491
+#: crates/mc-ui/src/win10/performance.rs:2644
+msgid "Physical memory composition"
+msgstr "實體記憶體組成"
+
+#: crates/mc-ui/src/win10/memory.rs:501
+msgid "Free in blocks of:"
+msgstr "可用區塊大小:"
+
+#: crates/mc-ui/src/win10/memory.rs:536
+msgid "Free memory by block size"
+msgstr "依區塊大小劃分的可用記憶體"
+
+#: crates/mc-ui/src/win10/memory.rs:541
+msgid "Free memory available for a request of"
+msgstr "可供下列大小要求使用的可用記憶體"
+
+#: crates/mc-ui/src/win10/memory.rs:563
+#, rust-format
+msgid "Free memory by block size over {}"
+msgstr "依區塊大小劃分的可用記憶體（{}）"
+
+#: crates/mc-ui/src/win10/memory.rs:567
+#, rust-format
+msgid "Available for a request of this size over {}"
+msgstr "可供此大小的要求使用（{}）"
+
+#. The note gives way to the title in a narrow window
+#: crates/mc-ui/src/win10/memory.rs:571
+msgid "Orange: little available"
+msgstr "橘色: 可用較少"
+
+#: crates/mc-ui/src/win10/memory.rs:592
+msgid "Waits for memory compaction"
+msgstr "等待記憶體壓實"
+
+#: crates/mc-ui/src/win10/memory.rs:593
+msgid "Waits for memory to be freed"
+msgstr "等待記憶體釋放"
+
+#: crates/mc-ui/src/win10/memory.rs:595
+msgid "Swap in / out"
+msgstr "換入 / 換出"
+
+#: crates/mc-ui/src/win10/memory.rs:686
+#, rust-format
+msgid "{} of the free memory was in blocks of {} or more"
+msgstr "可用記憶體的 {} 位於 {} 以上的區塊中"
+
+#: crates/mc-ui/src/win10/memory.rs:800
+msgid "The kernel does not report free blocks"
+msgstr "核心未回報可用區塊"
+
+#: crates/mc-ui/src/win10/memory.rs:887
+msgid "Zone"
+msgstr "區域"
+
 #: crates/mc-ui/src/win10/paint.rs:332
 msgid "Copied"
 msgstr "已複製"
@@ -2545,10 +2746,6 @@ msgstr "溫度"
 #: crates/mc-ui/src/win10/performance.rs:2543
 msgid "More details…"
 msgstr "更多詳細資料…"
-
-#: crates/mc-ui/src/win10/performance.rs:2644
-msgid "Physical memory composition"
-msgstr "實體記憶體組成"
 
 #: crates/mc-ui/src/win10/performance.rs:2664
 msgid "Swap usage"
