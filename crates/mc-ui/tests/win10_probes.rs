@@ -4328,3 +4328,42 @@ fn cpu_tab_shows_every_core_it_has_room_for() {
         );
     }
 }
+
+#[test]
+fn delays_tab_shows_who_waited_and_for_what() {
+    use mc_core::config::Theme;
+
+    let out = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/ui-snapshots");
+    std::fs::create_dir_all(&out).unwrap();
+    for (name, width, height, ppp, theme) in [
+        ("light", 1030, 540, 1.25, Theme::Light),
+        ("dark", 1030, 540, 1.25, Theme::Dark),
+        ("minimum", 760, 540, 1., Theme::Light),
+    ] {
+        let config = Config {
+            window_width: width,
+            window_height: height,
+            theme,
+            ..Default::default()
+        };
+        let reading = |step| mc_magpie::synthetic_readings(step, 20);
+        // The source repeats its reading: with the last one that changes nothing
+        let mut h = page_harness("delays-page", config, reading(69), ppp);
+        for step in 0..70 {
+            let app = h.state_mut().as_mut().unwrap();
+            app.apply_readings_for_test(reading(step));
+        }
+        h.run_steps(4);
+        h.render()
+            .expect("offscreen wgpu render unavailable")
+            .save(out.join(format!("win10-delays-tab-{name}.png")))
+            .unwrap();
+        // An application, a service and the first process of a unit without a name of its own
+        for wanted in ["Text Editor", "workers", "Last 60 s"] {
+            let found = h.output().shapes.iter().any(|shape| {
+                matches!(&shape.shape, egui::Shape::Text(text) if text.galley.job.text == wanted)
+            });
+            assert!(found, "{name}: {wanted}");
+        }
+    }
+}

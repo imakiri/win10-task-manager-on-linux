@@ -21,7 +21,7 @@
 //! Deterministic synthetic readings (no data from the host), used by snapshot tests and
 //! benchmarks.
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 
 use magpie_types::battery::{Battery, HistoryPoint};
 use magpie_types::cpu::CpuTicks;
@@ -33,6 +33,7 @@ use magpie_types::memory::{Memory, MemoryDevice, MemoryEvents, MemoryZone, SwapD
 use magpie_types::network::{Connection, ConnectionKind, ConnectionState, WirelessConnection};
 use magpie_types::processes::{Process, ProcessUsageStats};
 
+use crate::delays::{unit_of, DelaySample, Waited};
 use crate::{App, Readings, Service};
 
 fn wave(step: usize, period: f32, phase: f32, lo: f32, hi: f32) -> f32 {
@@ -211,6 +212,40 @@ pub fn synthetic_cpu_activity(step: usize, cpus: u32) -> CpuActivity {
                 total: (step as u64 + 1) * 100,
             })
             .collect(),
+    }
+}
+
+/// Waits since boot, one second per step: a short stall of the disk now and then, other waits small.
+fn synthetic_delays(step: usize, cgroups: &HashMap<u32, String>) -> DelaySample {
+    let waited = |period: f32, phase: f32, highest: f32| {
+        let sum = |from: f32, to: f32| {
+            (0..=step)
+                .map(|s| wave(s, period, phase, from, to).max(0.) as u64)
+                .sum()
+        };
+        Some(Waited {
+            some_us: sum(-highest, highest),
+            full_us: Some(sum(-highest * 1.5, highest * 0.6)),
+        })
+    };
+    let units: BTreeSet<&str> = cgroups.values().filter_map(|path| unit_of(path)).collect();
+    let units = units.into_iter().enumerate().map(|(i, unit)| {
+        let phase = i as f32 * 2.;
+        let delays = [
+            waited(19., phase, 90_000. / (i + 1) as f32),
+            waited(31., phase, 2_000. * i as f32),
+            waited(23., phase, 900_000. / (i * i + 1) as f32),
+        ];
+        (unit.to_owned(), delays)
+    });
+    DelaySample {
+        sampled_us: step as u64 * 1_000_000,
+        system: [
+            waited(19., 0., 160_000.),
+            waited(31., 2., 12_000.),
+            waited(23., 0., 900_000.),
+        ],
+        units: Some(units.collect()),
     }
 }
 
@@ -591,6 +626,7 @@ pub fn synthetic_readings(step: usize, process_count: usize) -> Readings {
         };
         r.process_cgroups.insert(pid, cgroup);
     }
+    r.delays = Some(synthetic_delays(step, &r.process_cgroups));
 
     for (i, (id, name)) in [
         ("org.example.Editor", "Text Editor"),

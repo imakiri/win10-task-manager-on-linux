@@ -704,6 +704,24 @@ Reasons: `docs/decisions/2027-01-02-cpu-tab.md`. Sizes: `metrics::BLOCKS_*`, `me
   at 10, 100, 1000 and 10000 per second.
 - Lists hold `CPU_TAB_TOP_ROWS` programs; the bar behind a name is its part of the highest value.
 
+## Delays tab (own design, not measured)
+Reasons: `docs/decisions/2027-01-02-delays-tab.md`. Sizes: `metrics::BLOCKS_*`,
+`metrics::DELAYS_TAB_*`.
+- One scrolled column as on the Memory tab. Order: title with what the numbers mean and three
+  statistics; graphs of waits for a CPU | for memory | for a disk in the colours of these devices;
+  table of programs.
+- Every number is a part of the time, 0 to 100 %, in which something waited. In the graphs of memory
+  and disk the dashed series is the part in which nothing could go on. The top of a scale is at
+  least 10 %.
+- A row is a systemd unit: an application, a service, or a whole session where the desktop does not
+  start programs in units of their own ("Programs of the session"). It is named after the
+  application, else the service, else the process that started the others.
+- Each resource has the average and, right of it, a strip with the last 60 samples, the newest at
+  the right. Strips use the heat colours of the Processes tab at 5, 20, 50 and 80 %; an unknown
+  sample has the separator colour. An unknown average is a dash.
+- Order: the highest of the three averages first; at most `DELAYS_TAB_ROWS` rows, none below 0.05 %.
+  The caption at the right is the time the averages cover.
+
 ## Palette
 | role | hex |
 |---|---|

@@ -187,6 +187,7 @@ mod tests {
         let root = json.as_object_mut().unwrap();
         root.remove("hardware");
         root.remove("smart_data");
+        root.remove("delays");
         for key in ["logical_cpus", "voltage_v", "bclk_mhz", "activity"] {
             root["cpu"].as_object_mut().unwrap().remove(key);
         }
@@ -212,6 +213,7 @@ mod tests {
         let reading: Readings = serde_json::from_value(json).unwrap();
         assert!(reading.hardware.is_none());
         assert!(reading.smart_data.is_empty());
+        assert!(reading.delays.is_none());
         assert!(reading.cpu.logical_cpus.is_empty());
         assert!(reading.cpu.activity.is_none());
         assert!(reading.mem_info.corrected_errors.is_none());

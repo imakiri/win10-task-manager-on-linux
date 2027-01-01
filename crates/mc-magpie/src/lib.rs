@@ -31,6 +31,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 pub mod cgroups;
 #[allow(clippy::all)]
 mod client;
+pub mod delays;
 mod fixture;
 pub mod footprint;
 mod gatherer;

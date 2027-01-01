@@ -22,6 +22,7 @@
 
 pub mod config;
 pub mod cpu_activity;
+pub mod delays;
 pub mod format;
 pub mod fragmentation;
 pub mod gpu;

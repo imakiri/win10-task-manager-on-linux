@@ -165,6 +165,14 @@ pub const CPU_TAB_GROUP_GAP: f32 = 8.;
 /// Length of the lists of programs
 pub const CPU_TAB_TOP_ROWS: usize = 6;
 
+/// Own: Delays tab, table of programs with a number and a strip of samples for each resource
+pub const DELAYS_TAB_NAME_W: f32 = 176.;
+pub const DELAYS_TAB_VALUE_W: f32 = 46.;
+pub const DELAYS_TAB_TITLE_H: f32 = 20.;
+pub const DELAYS_TAB_ROW_H: f32 = 19.;
+/// Length of the table
+pub const DELAYS_TAB_ROWS: usize = 20;
+
 /// Own metadata adaptation, shared by System and the overflow popup.
 pub const METADATA_VALUE_GAP: f32 = 12.;
 pub const METADATA_MORE_W: f32 = 100.;

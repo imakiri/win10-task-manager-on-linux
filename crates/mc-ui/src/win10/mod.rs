@@ -23,6 +23,7 @@
 pub mod blocks;
 pub mod chrome;
 pub mod cpu;
+pub mod delays;
 pub mod details;
 pub mod dialog;
 pub mod fan_spin;

@@ -42,6 +42,7 @@ use crate::perf::{PerformancePage, UpdateEnv};
 use crate::service_impact::ServiceImpactDialog;
 use crate::table::{TableKind, TableView};
 use crate::win10::cpu::CpuTab;
+use crate::win10::delays::DelaysTab;
 use crate::win10::details::DetailsPage;
 use crate::win10::memory::MemoryTab;
 use crate::win10::performance::PerformanceView;
@@ -154,6 +155,7 @@ pub struct App {
     details: DetailsPage,
     memory_tab: MemoryTab,
     cpu_tab: CpuTab,
+    delays_tab: DelaysTab,
     services_view: ServicesView,
     services: TableView,
     table_filter: Option<String>,
@@ -302,6 +304,7 @@ impl App {
             performance: PerformanceView::default(),
             memory_tab: MemoryTab::default(),
             cpu_tab: CpuTab::default(),
+            delays_tab: DelaysTab::default(),
             details,
             services_view,
             saved_expanded_version: expanded_version,
@@ -480,6 +483,7 @@ impl App {
             };
             self.memory_tab.update(readings, &env);
             self.cpu_tab.update(readings, &env);
+            self.delays_tab.update(readings, &env);
         }
         self.apps.relocalize();
         self.services.relocalize();
@@ -646,6 +650,7 @@ impl App {
         let env = UpdateEnv::new(&self.config);
         self.memory_tab.update(&readings, &env);
         self.cpu_tab.update(&readings, &env);
+        self.delays_tab.update(&readings, &env);
         drop(stage);
         if !self.have_readings {
             self.magpie.send(mc_magpie::Request::AboutSystem);
@@ -668,6 +673,7 @@ impl App {
         self.perf.set_grid_offset(self.grid_offset);
         self.memory_tab.set_grid_offset(self.grid_offset);
         self.cpu_tab.set_grid_offset(self.grid_offset);
+        self.delays_tab.set_grid_offset(self.grid_offset);
         self.have_readings = true;
         if self.stats.readings_applied == 0 {
             log::debug!(target: "TaskManager::Startup", "first snapshot applied; processes={} cpu_threads={} inventories_pending={}", readings.running_processes.len(), readings.cpu.core_usage_percent.len(), readings.inventories_pending);
@@ -679,6 +685,7 @@ impl App {
         readings.process_users = HashMap::new();
         readings.process_cgroups = HashMap::new();
         readings.process_scheduling = None;
+        readings.delays = None;
         readings.user_services = HashMap::new();
         readings.system_services = HashMap::new();
         // These GPU allocations scale with the number of process owners;
@@ -1412,6 +1419,7 @@ impl App {
             Key::Num4,
             Key::Num5,
             Key::Num6,
+            Key::Num7,
         ]
         .into_iter()
         .zip(MainPage::ALL)
@@ -1499,7 +1507,7 @@ impl App {
                     commands.push(Command::OpenDialog(Dialog::ServiceDetails(key.into())));
                 }
             }
-            MainPage::Memory | MainPage::Cpu => (),
+            MainPage::Memory | MainPage::Cpu | MainPage::Delays => (),
             MainPage::Processes | MainPage::Details => {
                 // Global actions normally use raw TableView selection before the filtered rows
                 // have been reconciled. Use the filtered rows' own actions instead.
@@ -2143,6 +2151,10 @@ impl App {
             MainPage::Cpu => {
                 let _profile = Span::new(Phase::CpuDraw);
                 self.cpu_tab.ui(ui, content);
+            }
+            MainPage::Delays => {
+                let _profile = Span::new(Phase::DelaysDraw);
+                self.delays_tab.ui(ui, content);
             }
         }
 

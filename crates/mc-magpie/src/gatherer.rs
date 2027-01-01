@@ -115,6 +115,9 @@ pub struct Readings {
     /// `MagpieClient::set_task_scheduling`), in Flatpak and for the first sample
     #[serde(default)]
     pub process_scheduling: Option<HashMap<u32, crate::task_scheduling::TaskScheduling>>,
+    /// Time spent waiting for a CPU, for memory and for a disk by the system and by each unit
+    #[serde(default)]
+    pub delays: Option<crate::delays::DelaySample>,
     /// Per-process network usage could not be measured (netlink `sock_diag` unavailable). When
     /// available it counts TCP traffic of the user's own processes only (see `sockets`).
     #[serde(default)]
@@ -157,6 +160,7 @@ impl Readings {
             process_users: HashMap::new(),
             process_cgroups: HashMap::new(),
             process_scheduling: None,
+            delays: None,
             network_unavailable: false,
 
             user_services: HashMap::new(),
@@ -735,6 +739,7 @@ fn gather_from_magpie(ctx: ThreadCtx) {
     let cgroups = crate::cgroups::CgroupReader::default();
     let mut sockets = crate::sockets::SocketTraffic::default();
     let mut scheduling = crate::task_scheduling::SchedulingReader::default();
+    let delays = crate::delays::DelayReader::default();
     let mut hardware_sample: Option<crate::hardware_worker::Sample> = None;
     let mut trimmer = crate::footprint::Trimmer::new();
     let ready_at = Instant::now();
@@ -792,6 +797,12 @@ fn gather_from_magpie(ctx: ThreadCtx) {
         } else {
             scheduling.reset();
         }
+        let cgroups_known = !reduced && !crate::is_flatpak();
+        readings.delays = Some(timed!(
+            "Delays",
+            Delays,
+            delays.sample(cgroups_known.then_some(&readings.process_cgroups))
+        ));
 
         let disks = timed!("Disks info", Disks, magpie.disks_snapshot());
         readings.inventories_pending = disks.ready == Some(false);
