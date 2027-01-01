@@ -52,6 +52,58 @@ message Cpu {
   optional float bclk_mhz = 26;
   // Highest hardware limit across cpufreq policies, not the nominal frequency.
   optional uint64 max_freq_khz = 27;
+  optional CpuActivity activity = 28;
+}
+
+// Interrupts and scheduling: counters since boot, summed over the CPUs unless stated otherwise.
+// A counter the kernel does not report is unset, never zero.
+message CpuActivity {
+  // Monotonic clock when the counters were read; rates come from its differences only.
+  required uint64 sampled_us = 1;
+  // Ids of the online CPUs, in the order of InterruptSource.per_cpu
+  repeated uint32 cpus = 2;
+  // Sources that fired at least once, in kernel order
+  repeated InterruptSource sources = 3;
+  // Clock ticks of /proc/stat
+  optional uint64 irq_ticks = 4;
+  optional uint64 softirq_ticks = 5;
+  optional uint64 total_ticks = 6;
+  optional uint64 context_switches = 7;
+  // /proc/schedstat: time tasks were ready and waited for a CPU, and how often one got to run
+  optional uint64 run_delay_ns = 8;
+  optional uint64 timeslices = 9;
+  // /proc/pressure/cpu total: time at least one task waited for a CPU
+  optional uint64 pressure_some_us = 10;
+  // Clock ticks of each CPU, in the order of cpus; empty when /proc/stat has other CPUs
+  repeated CpuTicks ticks = 11;
+}
+
+message CpuTicks {
+  required uint64 programs = 1;
+  required uint64 kernel = 2;
+  // With the work they leave for later
+  required uint64 interrupts = 3;
+  // Idle with a disk request under way; the kernel can take some of it back
+  required uint64 io_wait = 4;
+  required uint64 total = 5;
+}
+
+message InterruptSource {
+  enum Kind {
+    DEVICE = 0;
+    // Timers and calls between CPUs
+    KERNEL = 1;
+    // Softirqs: the rest of the work after an interrupt
+    DEFERRED = 2;
+  }
+  required Kind kind = 1;
+  // PCI address if there is one, else number or short name of the kernel ("126", "LOC", "NET_RX")
+  required string id = 2;
+  required string name = 3;
+  optional string pci_address = 4;
+  // Class code of sysfs, e.g. 0x030000 for a display controller
+  optional uint32 pci_class = 5;
+  repeated uint64 per_cpu = 6;
 }
 
 message LogicalCpu {

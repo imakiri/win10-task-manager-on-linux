@@ -690,6 +690,19 @@ Reasons: `docs/decisions/2026-12-31-memory-tab.md`. Sizes: `metrics::BLOCKS_*`,
 - In graphs with two series the first is solid and filled, the second dashed. The caption ends with
   the current value and the top of the scale.
 
+## CPU tab (own design, not measured)
+Reasons: `docs/decisions/2027-01-02-cpu-tab.md`. Sizes: `metrics::BLOCKS_*`, `metrics::CPU_TAB_*`.
+- One scrolled column as on the Memory tab. Order: title with the name of the CPU and four
+  statistics; graphs of interrupts | switches between tasks; tasks waiting for a core | time with
+  somebody waiting; table of core time; lists of programs that change tasks most often | wait for a
+  core most; table of interrupts by core.
+- Both tables have a column for every core, with the sum or the average between the name and the
+  cells. Where the columns are too narrow for numbers, only the colours stay, and every second,
+  fourth or eighth core is labelled. An empty cell is zero.
+- Core time uses the heat colours of the Processes tab at 5, 20, 50 and 80 %. Interrupts use them
+  at 10, 100, 1000 and 10000 per second.
+- Lists hold `CPU_TAB_TOP_ROWS` programs; the bar behind a name is its part of the highest value.
+
 ## Palette
 | role | hex |
 |---|---|

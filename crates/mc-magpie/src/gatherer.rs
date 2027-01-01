@@ -111,6 +111,10 @@ pub struct Readings {
     /// gatherer; empty without the unified hierarchy and in Flatpak
     #[serde(default)]
     pub process_cgroups: HashMap<u32, String>,
+    /// CPU scheduling of each process by PID; `None` while it is not collected (see
+    /// `MagpieClient::set_task_scheduling`), in Flatpak and for the first sample
+    #[serde(default)]
+    pub process_scheduling: Option<HashMap<u32, crate::task_scheduling::TaskScheduling>>,
     /// Per-process network usage could not be measured (netlink `sock_diag` unavailable). When
     /// available it counts TCP traffic of the user's own processes only (see `sockets`).
     #[serde(default)]
@@ -152,6 +156,7 @@ impl Readings {
             host: Default::default(),
             process_users: HashMap::new(),
             process_cgroups: HashMap::new(),
+            process_scheduling: None,
             network_unavailable: false,
 
             user_services: HashMap::new(),
@@ -368,6 +373,7 @@ impl AboutDelivery {
 pub struct MagpieClient {
     speed: Arc<AtomicU64>,
     reduced_activity: Arc<AtomicBool>,
+    task_scheduling: Arc<AtomicBool>,
     running: Arc<AtomicBool>,
     thread: Option<std::thread::JoinHandle<()>>,
 
@@ -424,6 +430,7 @@ impl MagpieClient {
             (BASE_INTERVAL / INTERVAL_STEP).round() as u64
         ));
         let reduced_activity = Arc::new(AtomicBool::new(false));
+        let task_scheduling = Arc::new(AtomicBool::new(false));
         let running = Arc::new(AtomicBool::new(true));
         let readings = Arc::new(crate::LatestSlot::new());
 
@@ -457,6 +464,7 @@ impl MagpieClient {
             running: running.clone(),
             speed: speed.clone(),
             reduced_activity: reduced_activity.clone(),
+            task_scheduling: task_scheduling.clone(),
             hardware_control: hardware.control.clone(),
             hardware_samples: hardware.samples.clone(),
         };
@@ -469,6 +477,7 @@ impl MagpieClient {
         Self {
             speed,
             reduced_activity,
+            task_scheduling,
             running,
             thread: Some(thread),
             requests: req_tx,
@@ -490,6 +499,11 @@ impl MagpieClient {
     pub fn set_reduced_activity(&self, reduced: bool) {
         self.reduced_activity
             .store(reduced, atomic::Ordering::Release);
+    }
+
+    /// Collect `Readings::process_scheduling`. Off by default: it reads a file of every thread.
+    pub fn set_task_scheduling(&self, on: bool) {
+        self.task_scheduling.store(on, atomic::Ordering::Release);
     }
 
     /// Queues a request without blocking. Returns `false` if it had to be dropped.
@@ -569,6 +583,7 @@ struct ThreadCtx {
     running: Arc<AtomicBool>,
     speed: Arc<AtomicU64>,
     reduced_activity: Arc<AtomicBool>,
+    task_scheduling: Arc<AtomicBool>,
     hardware_control: Arc<crate::hardware_access::Control>,
     hardware_samples: Arc<crate::LatestSlot<crate::hardware_worker::Sample>>,
 }
@@ -719,6 +734,7 @@ fn gather_from_magpie(ctx: ThreadCtx) {
     let mut users = crate::users::UserResolver::default();
     let cgroups = crate::cgroups::CgroupReader::default();
     let mut sockets = crate::sockets::SocketTraffic::default();
+    let mut scheduling = crate::task_scheduling::SchedulingReader::default();
     let mut hardware_sample: Option<crate::hardware_worker::Sample> = None;
     let mut trimmer = crate::footprint::Trimmer::new();
     let ready_at = Instant::now();
@@ -766,6 +782,15 @@ fn gather_from_magpie(ctx: ThreadCtx) {
                     cgroups.read(&readings.running_processes)
                 );
             }
+        }
+        if !reduced && !crate::is_flatpak() && ctx.task_scheduling.load(atomic::Ordering::Acquire) {
+            readings.process_scheduling = timed!(
+                "Task scheduling",
+                TaskScheduling,
+                scheduling.sample(&readings.running_processes, Instant::now())
+            );
+        } else {
+            scheduling.reset();
         }
 
         let disks = timed!("Disks info", Disks, magpie.disks_snapshot());
@@ -1022,6 +1047,7 @@ mod about_delivery_tests {
                 running: running.clone(),
                 speed: Arc::new(AtomicU64::new(200)),
                 reduced_activity: Arc::new(AtomicBool::new(false)),
+                task_scheduling: Arc::new(AtomicBool::new(false)),
                 hardware_control: Arc::new(crate::hardware_access::Control::new(running)),
                 hardware_samples: Arc::new(crate::LatestSlot::new()),
             },
@@ -1456,6 +1482,7 @@ mod tests {
     fn ordinary_snapshots_and_refresh_continue_during_held_authorization() {
         let speed = Arc::new(AtomicU64::new(1));
         let reduced_activity = Arc::new(AtomicBool::new(false));
+        let task_scheduling = Arc::new(AtomicBool::new(false));
         let running = Arc::new(AtomicBool::new(true));
         let readings = Arc::new(crate::LatestSlot::new());
         let (requests, receiver) = mpsc::sync_channel(REQUEST_CAPACITY);
@@ -1476,6 +1503,7 @@ mod tests {
             running: running.clone(),
             speed: speed.clone(),
             reduced_activity: reduced_activity.clone(),
+            task_scheduling: task_scheduling.clone(),
             hardware_control: hardware.control.clone(),
             hardware_samples: hardware.samples.clone(),
         };
@@ -1485,6 +1513,7 @@ mod tests {
         let client = MagpieClient {
             speed,
             reduced_activity,
+            task_scheduling,
             running,
             thread: Some(thread),
             requests,

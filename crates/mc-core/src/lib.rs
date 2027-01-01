@@ -21,6 +21,7 @@
 //! GUI independent logic of Task Manager. Must never depend on egui/eframe or GTK.
 
 pub mod config;
+pub mod cpu_activity;
 pub mod format;
 pub mod fragmentation;
 pub mod gpu;

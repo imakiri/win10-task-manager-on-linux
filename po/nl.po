@@ -169,8 +169,8 @@ msgstr ""
 "Door het stuurprogramma gemelde toewijzing; geen totaal van resident geheugen"
 
 #: crates/mc-core/src/i18n.rs:640 crates/mc-core/src/i18n.rs:645
-#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2550
-#: crates/mc-ui/src/app.rs:2558 crates/mc-ui/src/cx.rs:70
+#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2570
+#: crates/mc-ui/src/app.rs:2578 crates/mc-ui/src/cx.rs:74
 #: crates/mc-ui/src/perf/cpu.rs:569 crates/mc-ui/src/table.rs:211
 msgid "Processes"
 msgstr "Processen"
@@ -252,8 +252,9 @@ msgstr "Geheugen van de zram-allocator"
 #: crates/mc-ui/src/perf/network.rs:342 crates/mc-ui/src/smart.rs:140
 #: crates/mc-ui/src/smart.rs:380 crates/mc-ui/src/table.rs:225
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
-#: crates/mc-ui/src/win10/details.rs:133 crates/mc-ui/src/win10/memory.rs:151
-#: crates/mc-ui/src/win10/memory.rs:232
+#: crates/mc-ui/src/win10/cpu.rs:160 crates/mc-ui/src/win10/cpu.rs:167
+#: crates/mc-ui/src/win10/cpu.rs:179 crates/mc-ui/src/win10/details.rs:133
+#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:232
 msgid "Unknown"
 msgstr "Onbekend"
 
@@ -279,104 +280,104 @@ msgstr "Gebruikersdiensten"
 msgid "System Services"
 msgstr "Systeemdiensten"
 
-#: crates/mc-ui/src/app.rs:483
+#: crates/mc-ui/src/app.rs:487
 msgid "Launch shortcuts saved in the desktop settings."
 msgstr "Startsneltoetsen opgeslagen in de bureaubladinstellingen."
 
-#: crates/mc-ui/src/app.rs:704
+#: crates/mc-ui/src/app.rs:711
 msgid "Hardware access enabled."
 msgstr "Hardwaretoegang ingeschakeld."
 
-#: crates/mc-ui/src/app.rs:707
+#: crates/mc-ui/src/app.rs:714
 msgid "Local monitoring stopped; permanent access revoked."
 msgstr "Lokale bewaking gestopt; permanente toegang ingetrokken."
 
-#: crates/mc-ui/src/app.rs:1068
+#: crates/mc-ui/src/app.rs:1077
 msgid "Cancelling the pending operation before revoking access…"
 msgstr "De lopende bewerking annuleren voordat de toegang wordt ingetrokken…"
 
-#: crates/mc-ui/src/app.rs:1090
+#: crates/mc-ui/src/app.rs:1099
 msgid "Cancellation requested; waiting for the authorized operation to finish."
 msgstr ""
 "Annulering aangevraagd; wachten tot de geautoriseerde bewerking is voltooid."
 
-#: crates/mc-ui/src/app.rs:1145
+#: crates/mc-ui/src/app.rs:1154
 msgid "The hardware request could not be queued. Try again."
 msgstr ""
 "Het hardwareverzoek kon niet in de wachtrij worden gezet. Probeer het "
 "opnieuw."
 
-#: crates/mc-ui/src/app.rs:1162
+#: crates/mc-ui/src/app.rs:1171
 msgid "Waiting for hardware authorization…"
 msgstr "Wachten op autorisatie voor hardwaretoegang…"
 
-#: crates/mc-ui/src/app.rs:1164
+#: crates/mc-ui/src/app.rs:1173
 msgid "Disabling hardware access…"
 msgstr "Hardwaretoegang wordt uitgeschakeld…"
 
-#: crates/mc-ui/src/app.rs:1166
+#: crates/mc-ui/src/app.rs:1175
 msgid "Waiting for service installation authorization…"
 msgstr "Wachten op autorisatie voor dienstinstallatie…"
 
-#: crates/mc-ui/src/app.rs:1168 crates/mc-ui/src/perf/mem_slots.rs:426
+#: crates/mc-ui/src/app.rs:1177 crates/mc-ui/src/perf/mem_slots.rs:426
 msgid "Reading SPD…"
 msgstr "SPD lezen…"
 
-#: crates/mc-ui/src/app.rs:1238 crates/mc-ui/src/app.rs:1542
-#: crates/mc-ui/src/app.rs:3856 crates/mc-ui/src/app.rs:3865
-#: crates/mc-ui/src/app.rs:3894 crates/mc-ui/src/app.rs:3918
-#: crates/mc-ui/src/dialogs.rs:532 crates/mc-ui/src/dialogs.rs:542
+#: crates/mc-ui/src/app.rs:1247 crates/mc-ui/src/app.rs:1558
+#: crates/mc-ui/src/app.rs:3876 crates/mc-ui/src/app.rs:3885
+#: crates/mc-ui/src/app.rs:3914 crates/mc-ui/src/app.rs:3938
+#: crates/mc-ui/src/dialogs.rs:533 crates/mc-ui/src/dialogs.rs:543
 msgid "Search"
 msgstr "Zoeken"
 
-#: crates/mc-ui/src/app.rs:1245 crates/mc-ui/src/app.rs:1945
+#: crates/mc-ui/src/app.rs:1254 crates/mc-ui/src/app.rs:1965
 #: crates/mc-ui/src/perf/mem_slots.rs:437
 #: crates/mc-ui/src/service_impact.rs:156 crates/mc-ui/src/smart.rs:278
 #: crates/mc-ui/src/smart.rs:352 crates/mc-ui/src/win10/language_picker.rs:256
 msgid "Close"
 msgstr "Sluiten"
 
-#: crates/mc-ui/src/app.rs:1429
+#: crates/mc-ui/src/app.rs:1445
 msgid "Run new task"
 msgstr "Nieuwe taak uitvoeren"
 
-#: crates/mc-ui/src/app.rs:1433
+#: crates/mc-ui/src/app.rs:1449
 msgid "Exit"
 msgstr "Afsluiten"
 
-#: crates/mc-ui/src/app.rs:1448
+#: crates/mc-ui/src/app.rs:1464
 msgid "Waiting for the window manager to confirm always on top."
 msgstr "Wachten tot de vensterbeheerder ‘Altijd op de voorgrond’ bevestigt."
 
-#: crates/mc-ui/src/app.rs:1453
+#: crates/mc-ui/src/app.rs:1469
 msgid "Always on top is unavailable on this desktop."
 msgstr "‘Altijd op de voorgrond’ is niet beschikbaar op dit bureaublad."
 
-#: crates/mc-ui/src/app.rs:1456
+#: crates/mc-ui/src/app.rs:1472
 msgid "The window manager could not find the Task Manager window."
 msgstr "De vensterbeheerder kon het venster van Taakbeheer niet vinden."
 
-#: crates/mc-ui/src/app.rs:1459
+#: crates/mc-ui/src/app.rs:1475
 msgid "The window manager could not identify a unique Task Manager window."
 msgstr "De vensterbeheerder kon geen eenduidig Taakbeheer-venster vinden."
 
-#: crates/mc-ui/src/app.rs:1462
+#: crates/mc-ui/src/app.rs:1478
 msgid "The window manager did not apply the requested always-on-top state."
 msgstr ""
 "De vensterbeheerder heeft de aangevraagde voorgrondstatus niet toegepast."
 
-#: crates/mc-ui/src/app.rs:1465
+#: crates/mc-ui/src/app.rs:1481
 msgid "The window manager did not confirm always on top in time."
 msgstr ""
 "De vensterbeheerder heeft ‘Altijd op de voorgrond’ niet op tijd bevestigd."
 
-#: crates/mc-ui/src/app.rs:1468
+#: crates/mc-ui/src/app.rs:1484
 msgid "Could not communicate with the window manager to set always on top."
 msgstr ""
 "Kon niet communiceren met de vensterbeheerder om ‘Altijd op de voorgrond’ in "
 "te stellen."
 
-#: crates/mc-ui/src/app.rs:1471
+#: crates/mc-ui/src/app.rs:1487
 msgid ""
 "Could not remove the window manager script. Further always-on-top changes "
 "are disabled."
@@ -384,127 +385,127 @@ msgstr ""
 "Het vensterbeheerscript kon niet worden verwijderd. Verdere wijzigingen aan "
 "‘Altijd op de voorgrond’ zijn uitgeschakeld."
 
-#: crates/mc-ui/src/app.rs:1477
+#: crates/mc-ui/src/app.rs:1493
 msgid "Always on top"
 msgstr "Altijd op de voorgrond"
 
-#: crates/mc-ui/src/app.rs:1485
+#: crates/mc-ui/src/app.rs:1501
 msgid "Language…"
 msgstr "Taal…"
 
-#: crates/mc-ui/src/app.rs:1488 crates/mc-ui/src/dialogs.rs:553
+#: crates/mc-ui/src/app.rs:1504 crates/mc-ui/src/dialogs.rs:554
 msgid "Keyboard Shortcuts"
 msgstr "Sneltoetsen"
 
-#: crates/mc-ui/src/app.rs:1507 crates/mc-ui/src/dialogs.rs:511
+#: crates/mc-ui/src/app.rs:1523 crates/mc-ui/src/dialogs.rs:511
 msgid "Show Keyboard Shortcuts"
 msgstr "Sneltoetsen tonen"
 
-#: crates/mc-ui/src/app.rs:1513 crates/mc-ui/src/app.rs:1918
+#: crates/mc-ui/src/app.rs:1529 crates/mc-ui/src/app.rs:1938
 msgid "Extended hardware monitoring"
 msgstr "Uitgebreide hardwarebewaking"
 
-#: crates/mc-ui/src/app.rs:1524
+#: crates/mc-ui/src/app.rs:1540
 msgid "Install hardware monitoring service…"
 msgstr "Dienst voor hardwarebewaking installeren…"
 
-#: crates/mc-ui/src/app.rs:1533
+#: crates/mc-ui/src/app.rs:1549
 #, rust-format
 msgid "About {}"
 msgstr "Over {}"
 
-#: crates/mc-ui/src/app.rs:1548
+#: crates/mc-ui/src/app.rs:1564
 msgid "Theme"
 msgstr "Thema"
 
-#: crates/mc-ui/src/app.rs:1551
+#: crates/mc-ui/src/app.rs:1567
 msgid "Light"
 msgstr "Licht"
 
-#: crates/mc-ui/src/app.rs:1552
+#: crates/mc-ui/src/app.rs:1568
 msgid "Dark"
 msgstr "Donker"
 
-#: crates/mc-ui/src/app.rs:1553 crates/mc-ui/src/perf/system.rs:54
+#: crates/mc-ui/src/app.rs:1569 crates/mc-ui/src/perf/system.rs:54
 #: crates/mc-ui/src/perf/system.rs:71 crates/mc-ui/src/perf/system.rs:141
 #: crates/mc-ui/src/perf/system.rs:271
 msgid "System"
 msgstr "Systeem"
 
-#: crates/mc-ui/src/app.rs:1561
+#: crates/mc-ui/src/app.rs:1577
 msgid "Refresh now"
 msgstr "Nu vernieuwen"
 
-#: crates/mc-ui/src/app.rs:1567
+#: crates/mc-ui/src/app.rs:1583
 msgid "Group by type"
 msgstr "Groeperen op type"
 
-#: crates/mc-ui/src/app.rs:1573
+#: crates/mc-ui/src/app.rs:1589
 msgid "Expand all"
 msgstr "Alles uitvouwen"
 
-#: crates/mc-ui/src/app.rs:1576
+#: crates/mc-ui/src/app.rs:1592
 msgid "Collapse all"
 msgstr "Alles samenvouwen"
 
-#: crates/mc-ui/src/app.rs:1583
+#: crates/mc-ui/src/app.rs:1599
 msgid "Show virtual network adapters"
 msgstr "Virtuele netwerkadapters tonen"
 
-#: crates/mc-ui/src/app.rs:1592
+#: crates/mc-ui/src/app.rs:1608
 msgid "Animate fans"
 msgstr "Ventilatoren animeren"
 
-#: crates/mc-ui/src/app.rs:1598
+#: crates/mc-ui/src/app.rs:1614
 msgid "Update speed"
 msgstr "Vernieuwingssnelheid"
 
-#: crates/mc-ui/src/app.rs:1599 crates/mc-ui/src/perf/cooling.rs:396
+#: crates/mc-ui/src/app.rs:1615 crates/mc-ui/src/perf/cooling.rs:396
 msgid "High"
 msgstr "Hoog"
 
-#: crates/mc-ui/src/app.rs:1599
+#: crates/mc-ui/src/app.rs:1615
 msgid "Normal"
 msgstr "Normaal"
 
-#: crates/mc-ui/src/app.rs:1599
+#: crates/mc-ui/src/app.rs:1615
 msgid "Low"
 msgstr "Laag"
 
-#: crates/mc-ui/src/app.rs:1608
+#: crates/mc-ui/src/app.rs:1624
 msgid "Paused"
 msgstr "Gepauzeerd"
 
-#: crates/mc-ui/src/app.rs:1644
+#: crates/mc-ui/src/app.rs:1660
 msgid "Create new task"
 msgstr "Nieuwe taak maken"
 
-#: crates/mc-ui/src/app.rs:1652
+#: crates/mc-ui/src/app.rs:1668
 msgid "Type the name of a program and Task Manager will start it."
 msgstr "Typ de naam van een programma dat Taakbeheer moet starten."
 
-#: crates/mc-ui/src/app.rs:1656
+#: crates/mc-ui/src/app.rs:1672
 msgid "Open:"
 msgstr "Openen:"
 
-#: crates/mc-ui/src/app.rs:1669 crates/mc-ui/src/service_impact.rs:246
+#: crates/mc-ui/src/app.rs:1685 crates/mc-ui/src/service_impact.rs:246
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: crates/mc-ui/src/app.rs:1674
+#: crates/mc-ui/src/app.rs:1690
 msgid "OK"
 msgstr "OK"
 
-#: crates/mc-ui/src/app.rs:1697
+#: crates/mc-ui/src/app.rs:1713
 msgid "Applying language…"
 msgstr "Taal toepassen…"
 
-#: crates/mc-ui/src/app.rs:1700
+#: crates/mc-ui/src/app.rs:1716
 msgid "The selected translation is unavailable; English is shown."
 msgstr ""
 "De geselecteerde vertaling is niet beschikbaar; Engels wordt weergegeven."
 
-#: crates/mc-ui/src/app.rs:1705
+#: crates/mc-ui/src/app.rs:1721
 msgid ""
 "A font for the selected language was not found. Some characters may be "
 "missing."
@@ -512,34 +513,34 @@ msgstr ""
 "Er is geen lettertype voor de geselecteerde taal gevonden. Sommige tekens "
 "worden mogelijk niet weergegeven."
 
-#: crates/mc-ui/src/app.rs:1772
+#: crates/mc-ui/src/app.rs:1788
 msgid "File"
 msgstr "Bestand"
 
-#: crates/mc-ui/src/app.rs:1772
+#: crates/mc-ui/src/app.rs:1788
 msgid "Options"
 msgstr "Opties"
 
-#: crates/mc-ui/src/app.rs:1772 crates/mc-ui/src/app.rs:3913
-#: crates/mc-ui/src/app.rs:4122 crates/mc-ui/src/win10/performance.rs:409
+#: crates/mc-ui/src/app.rs:1788 crates/mc-ui/src/app.rs:3933
+#: crates/mc-ui/src/app.rs:4142 crates/mc-ui/src/win10/performance.rs:409
 msgid "View"
 msgstr "Beeld"
 
-#: crates/mc-ui/src/app.rs:1795
+#: crates/mc-ui/src/app.rs:1811
 msgid "Fewer details"
 msgstr "Minder details"
 
-#: crates/mc-ui/src/app.rs:1797
+#: crates/mc-ui/src/app.rs:1813
 msgid "More details"
 msgstr "Meer details"
 
-#: crates/mc-ui/src/app.rs:1805 crates/mc-ui/src/app.rs:1875
+#: crates/mc-ui/src/app.rs:1821 crates/mc-ui/src/app.rs:1895
 #: crates/mc-ui/src/win10/details.rs:328
 #: crates/mc-ui/src/win10/processes.rs:825
 msgid "End task"
 msgstr "Taak beëindigen"
 
-#: crates/mc-ui/src/app.rs:1921
+#: crates/mc-ui/src/app.rs:1941
 msgid ""
 "Without an installed service, the helper runs only until Task Manager "
 "closes. Install the service for persistent access across restarts."
@@ -548,39 +549,39 @@ msgstr ""
 "Taakbeheer wordt gesloten. Installeer de dienst om toegang te behouden na "
 "herstarten."
 
-#: crates/mc-ui/src/app.rs:1923 crates/mc-ui/src/win10/memory.rs:402
+#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:402
 msgid "Off"
 msgstr "Uit"
 
-#: crates/mc-ui/src/app.rs:1924
+#: crates/mc-ui/src/app.rs:1944
 msgid "Temporary"
 msgstr "Tijdelijk"
 
-#: crates/mc-ui/src/app.rs:1925
+#: crates/mc-ui/src/app.rs:1945
 msgid "Persistent"
 msgstr "Permanent"
 
-#: crates/mc-ui/src/app.rs:1928
+#: crates/mc-ui/src/app.rs:1948
 msgid "Revoked"
 msgstr "Ingetrokken"
 
-#: crates/mc-ui/src/app.rs:1929
+#: crates/mc-ui/src/app.rs:1949
 msgid "Granted"
 msgstr "Verleend"
 
-#: crates/mc-ui/src/app.rs:1930
+#: crates/mc-ui/src/app.rs:1950
 msgid "Unconfirmed"
 msgstr "Onbevestigd"
 
-#: crates/mc-ui/src/app.rs:1932
+#: crates/mc-ui/src/app.rs:1952
 msgid "Access"
 msgstr "Toegang"
 
-#: crates/mc-ui/src/app.rs:1932
+#: crates/mc-ui/src/app.rs:1952
 msgid "Permanent grant"
 msgstr "Permanente machtiging"
 
-#: crates/mc-ui/src/app.rs:1934
+#: crates/mc-ui/src/app.rs:1954
 msgid ""
 "Without an installed helper, authorization runs administrator code embedded "
 "in this build. Installed-helper authorization does not fall back after "
@@ -590,23 +591,23 @@ msgstr ""
 "uit die in deze build is ingebouwd. Bij weigering van autorisatie via het "
 "geïnstalleerde hulpprogramma wordt niet op de andere methode teruggevallen."
 
-#: crates/mc-ui/src/app.rs:1935
+#: crates/mc-ui/src/app.rs:1955
 msgid "Retry hardware access…"
 msgstr "Hardwaretoegang opnieuw proberen…"
 
-#: crates/mc-ui/src/app.rs:1938
+#: crates/mc-ui/src/app.rs:1958
 msgid "Revoke permanent access"
 msgstr "Permanente toegang intrekken"
 
-#: crates/mc-ui/src/app.rs:1941
+#: crates/mc-ui/src/app.rs:1961
 msgid "Cancel operation"
 msgstr "Bewerking annuleren"
 
-#: crates/mc-ui/src/app.rs:1942
+#: crates/mc-ui/src/app.rs:1962
 msgid "Install service…"
 msgstr "Dienst installeren…"
 
-#: crates/mc-ui/src/app.rs:3898 crates/mc-ui/src/dialogs.rs:222
+#: crates/mc-ui/src/app.rs:3918 crates/mc-ui/src/dialogs.rs:222
 #: crates/mc-ui/src/dialogs.rs:408 crates/mc-ui/src/smart.rs:387
 #: crates/mc-ui/src/smart.rs:409 crates/mc-ui/src/win10/details.rs:269
 #: crates/mc-ui/src/win10/processes.rs:83
@@ -614,32 +615,40 @@ msgstr "Dienst installeren…"
 msgid "Name"
 msgstr "Naam"
 
-#: crates/mc-ui/src/app.rs:4079 crates/mc-ui/src/app.rs:4084
-#: crates/mc-ui/src/app.rs:4093 crates/mc-ui/src/app.rs:4114
+#: crates/mc-ui/src/app.rs:4099 crates/mc-ui/src/app.rs:4104
+#: crates/mc-ui/src/app.rs:4113 crates/mc-ui/src/app.rs:4134
 #: crates/mc-ui/src/perf/cpu.rs:565 crates/mc-ui/src/perf/gpu.rs:586
 #: crates/mc-ui/src/perf/gpu.rs:1125
 msgid "Utilization"
 msgstr "Gebruik"
 
-#: crates/mc-ui/src/cx.rs:71
+#: crates/mc-ui/src/cx.rs:75
 msgid "Performance"
 msgstr "Prestaties"
 
-#: crates/mc-ui/src/cx.rs:72 crates/mc-ui/src/win10/services.rs:299
+#: crates/mc-ui/src/cx.rs:76 crates/mc-ui/src/win10/services.rs:299
 msgid "Details"
 msgstr "Details"
 
-#: crates/mc-ui/src/cx.rs:73
+#: crates/mc-ui/src/cx.rs:77
 msgid "Services"
 msgstr "Diensten"
 
-#: crates/mc-ui/src/cx.rs:74 crates/mc-ui/src/dialogs.rs:404
+#: crates/mc-ui/src/cx.rs:78 crates/mc-ui/src/dialogs.rs:404
 #: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
 #: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
 #: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
 #: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "Geheugen"
+
+#: crates/mc-ui/src/cx.rs:79 crates/mc-ui/src/dialogs.rs:452
+#: crates/mc-ui/src/perf/cooling.rs:115 crates/mc-ui/src/perf/cpu.rs:108
+#: crates/mc-ui/src/perf/cpu.rs:340 crates/mc-ui/src/perf/cpu.rs:639
+#: crates/mc-ui/src/win10/cpu.rs:560 crates/mc-ui/src/win10/details.rs:273
+#: crates/mc-ui/src/win10/processes.rs:85
+msgid "CPU"
+msgstr "Processor"
 
 #: crates/mc-ui/src/dialogs.rs:178
 msgid "Service Details"
@@ -776,13 +785,6 @@ msgstr "Opdrachtregel"
 msgid "Resource Usage"
 msgstr "Bron gebruik"
 
-#: crates/mc-ui/src/dialogs.rs:452 crates/mc-ui/src/perf/cooling.rs:115
-#: crates/mc-ui/src/perf/cpu.rs:108 crates/mc-ui/src/perf/cpu.rs:340
-#: crates/mc-ui/src/perf/cpu.rs:639 crates/mc-ui/src/win10/details.rs:273
-#: crates/mc-ui/src/win10/processes.rs:85
-msgid "CPU"
-msgstr "Processor"
-
 #: crates/mc-ui/src/dialogs.rs:457 crates/mc-ui/src/win10/processes.rs:87
 msgid "Swap"
 msgstr "Wisselruimte"
@@ -843,77 +845,81 @@ msgstr "Dienstenpagina tonen"
 msgid "Show Memory Page"
 msgstr "Pagina Geheugen tonen"
 
-#: crates/mc-ui/src/dialogs.rs:517
+#: crates/mc-ui/src/dialogs.rs:516
+msgid "Show CPU Page"
+msgstr "CPU-pagina tonen"
+
+#: crates/mc-ui/src/dialogs.rs:518
 msgid "Toggle Sidebar"
 msgstr "Zijbalk tonen"
 
-#: crates/mc-ui/src/dialogs.rs:522
+#: crates/mc-ui/src/dialogs.rs:523
 msgid "Performance Page"
 msgstr "Prestatiepagina"
 
-#: crates/mc-ui/src/dialogs.rs:524
+#: crates/mc-ui/src/dialogs.rs:525
 msgid "Copy Device Information"
 msgstr "Apparaatgegevens kopiëren"
 
-#: crates/mc-ui/src/dialogs.rs:525
+#: crates/mc-ui/src/dialogs.rs:526
 msgid "Toggle Summary Mode"
 msgstr "Samenvattingsmodus omschakelen"
 
-#: crates/mc-ui/src/dialogs.rs:526
+#: crates/mc-ui/src/dialogs.rs:527
 msgid "Select a Device"
 msgstr "Een apparaat selecteren"
 
-#: crates/mc-ui/src/dialogs.rs:530
+#: crates/mc-ui/src/dialogs.rs:531
 msgid "Apps Page"
 msgstr "App-pagina"
 
-#: crates/mc-ui/src/dialogs.rs:533 crates/mc-ui/src/dialogs.rs:543
+#: crates/mc-ui/src/dialogs.rs:534 crates/mc-ui/src/dialogs.rs:544
 msgid "Collapse All"
 msgstr "Alles inklappen"
 
-#: crates/mc-ui/src/dialogs.rs:534
+#: crates/mc-ui/src/dialogs.rs:535
 msgid "Stop App or Process"
 msgstr "App of proces beëindigen"
 
-#: crates/mc-ui/src/dialogs.rs:535
+#: crates/mc-ui/src/dialogs.rs:536
 msgid "Force Stop App or Process"
 msgstr "App of proces geforceerd beëindigen"
 
-#: crates/mc-ui/src/dialogs.rs:536 crates/mc-ui/src/dialogs.rs:547
+#: crates/mc-ui/src/dialogs.rs:537 crates/mc-ui/src/dialogs.rs:548
 msgid "Show Details Dialog"
 msgstr "Detailvenster tonen"
 
-#: crates/mc-ui/src/dialogs.rs:540
+#: crates/mc-ui/src/dialogs.rs:541
 msgid "Services Page"
 msgstr "Dienstenpagina"
 
-#: crates/mc-ui/src/dialogs.rs:544
+#: crates/mc-ui/src/dialogs.rs:545
 msgid "Start Service"
 msgstr "Dienst starten"
 
-#: crates/mc-ui/src/dialogs.rs:545
+#: crates/mc-ui/src/dialogs.rs:546
 msgid "Stop Service"
 msgstr "Dienst stoppen"
 
-#: crates/mc-ui/src/dialogs.rs:546
+#: crates/mc-ui/src/dialogs.rs:547
 msgid "Restart Service"
 msgstr "Dienst opnieuw starten"
 
-#: crates/mc-ui/src/dialogs.rs:568
+#: crates/mc-ui/src/dialogs.rs:569
 msgid "Hold to pause"
 msgstr "Ingedrukt houden om te pauzeren"
 
-#: crates/mc-ui/src/dialogs.rs:591 crates/mc-ui/src/dialogs.rs:592
+#: crates/mc-ui/src/dialogs.rs:592 crates/mc-ui/src/dialogs.rs:593
 msgid "translator-credits"
 msgstr ""
 "Gert-dev\n"
 "Philip Goto https://philipgoto.nl/"
 
-#: crates/mc-ui/src/dialogs.rs:603
+#: crates/mc-ui/src/dialogs.rs:604
 msgid "Based on Mission Center"
 msgstr "Gebaseerd op Mission Center"
 
-#: crates/mc-ui/src/dialogs.rs:606
+#: crates/mc-ui/src/dialogs.rs:607
 msgid ""
 "Uses the Mission Center statistics backend (magpie) and code from the "
 "Mission Center project."
@@ -921,19 +927,19 @@ msgstr ""
 "Gebruikt de statistiekbackend (magpie) en code van het Mission Center-"
 "project."
 
-#: crates/mc-ui/src/dialogs.rs:615
+#: crates/mc-ui/src/dialogs.rs:616
 msgid "Standing on the shoulders of giants"
 msgstr "Op de schouders van reuzen"
 
-#: crates/mc-ui/src/dialogs.rs:620
+#: crates/mc-ui/src/dialogs.rs:621
 msgid "And many more... Thank you all!"
 msgstr "En nog veel meer… Bedankt allemaal!"
 
-#: crates/mc-ui/src/dialogs.rs:638
+#: crates/mc-ui/src/dialogs.rs:639
 msgid "System Information"
 msgstr "Systeeminformatie"
 
-#: crates/mc-ui/src/dialogs.rs:640
+#: crates/mc-ui/src/dialogs.rs:641
 msgid "Copy All"
 msgstr "Alles kopiëren"
 
@@ -1169,7 +1175,7 @@ msgstr "Kerntypen:"
 msgid "Socket"
 msgstr "Socket"
 
-#: crates/mc-ui/src/perf/cpu.rs:457
+#: crates/mc-ui/src/perf/cpu.rs:457 crates/mc-ui/src/win10/cpu.rs:480
 msgid "Core"
 msgstr "Kern"
 
@@ -2551,9 +2557,312 @@ msgid "Virtual Terminal"
 msgstr "Virtuele terminal"
 
 #: crates/mc-ui/src/win10/blocks.rs:96 crates/mc-ui/src/win10/blocks.rs:97
+#: crates/mc-ui/src/win10/cpu.rs:161
 #, rust-format
 msgid "{}/s"
 msgstr "{}/s"
+
+#: crates/mc-ui/src/win10/cpu.rs:170
+#, rust-format
+msgid "{} µs"
+msgstr "{} µs"
+
+#: crates/mc-ui/src/win10/cpu.rs:172 crates/mc-ui/src/win10/cpu.rs:174
+#, rust-format
+msgid "{} ms"
+msgstr "{} ms"
+
+#: crates/mc-ui/src/win10/cpu.rs:191
+#, rust-format
+msgid "Disk ({})"
+msgstr "Schijf ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:192
+#, rust-format
+msgid "Network ({})"
+msgstr "Netwerk ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:193
+#, rust-format
+msgid "Graphics ({})"
+msgstr "Grafisch ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:194
+#, rust-format
+msgid "Sound ({})"
+msgstr "Geluid ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:195
+#, rust-format
+msgid "PCIe bridge ({})"
+msgstr "PCIe-brug ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:196
+#, rust-format
+msgid "USB ({})"
+msgstr "USB ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:197
+#, rust-format
+msgid "Keyboard and mouse ({})"
+msgstr "Toetsenbord en muis ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:205
+msgid "Timer"
+msgstr "Timer"
+
+#: crates/mc-ui/src/win10/cpu.rs:206
+msgid "The core's own clock: time slices of programs and timers."
+msgstr "De eigen klok van de kern: tijdsdelen van programma's en timers."
+
+#: crates/mc-ui/src/win10/cpu.rs:209
+msgid "Wake-ups by other cores"
+msgstr "Gewekt door andere kernen"
+
+#: crates/mc-ui/src/win10/cpu.rs:210
+msgid "Another core gave this one a task to run."
+msgstr "Een andere kern gaf deze een taak om uit te voeren."
+
+#: crates/mc-ui/src/win10/cpu.rs:213
+msgid "Requests from other cores"
+msgstr "Verzoeken van andere kernen"
+
+#: crates/mc-ui/src/win10/cpu.rs:214
+msgid "Another core asked this one to do something for the kernel."
+msgstr "Een andere kern vroeg deze iets voor het systeem te doen."
+
+#: crates/mc-ui/src/win10/cpu.rs:217
+msgid "Memory map updates"
+msgstr "Wijzigingen in de geheugenkaart"
+
+#: crates/mc-ui/src/win10/cpu.rs:219
+msgid ""
+"A program that runs on several cores released or moved memory, so each of "
+"them had to forget the old addresses."
+msgstr ""
+"Een programma dat op meerdere kernen draait, gaf geheugen vrij of "
+"verplaatste het, zodat elke kern de oude adressen moest vergeten."
+
+#: crates/mc-ui/src/win10/cpu.rs:223
+msgid "Postponed kernel work"
+msgstr "Uitgesteld systeemwerk"
+
+#: crates/mc-ui/src/win10/cpu.rs:224
+msgid "Work the kernel could not do where it came up."
+msgstr "Werk dat het systeem niet kon doen waar het ontstond."
+
+#: crates/mc-ui/src/win10/cpu.rs:232
+msgid "Urgent driver work"
+msgstr "Dringend werk van stuurprogramma's"
+
+#: crates/mc-ui/src/win10/cpu.rs:233
+msgid "Expired timers"
+msgstr "Verlopen timers"
+
+#: crates/mc-ui/src/win10/cpu.rs:234
+msgid "Network, sending"
+msgstr "Netwerk, verzenden"
+
+#: crates/mc-ui/src/win10/cpu.rs:235
+msgid "Network, receiving"
+msgstr "Netwerk, ontvangen"
+
+#: crates/mc-ui/src/win10/cpu.rs:236
+msgid "Finished disk requests"
+msgstr "Voltooide schijfverzoeken"
+
+#: crates/mc-ui/src/win10/cpu.rs:237
+msgid "Disk polling"
+msgstr "Schijven bevragen"
+
+#: crates/mc-ui/src/win10/cpu.rs:238
+msgid "Driver work"
+msgstr "Werk van stuurprogramma's"
+
+#: crates/mc-ui/src/win10/cpu.rs:239
+msgid "Spreading tasks over cores"
+msgstr "Taken over kernen verdelen"
+
+#: crates/mc-ui/src/win10/cpu.rs:240
+msgid "Precise timers"
+msgstr "Nauwkeurige timers"
+
+#: crates/mc-ui/src/win10/cpu.rs:241
+msgid "Cleanup in the kernel (RCU)"
+msgstr "Opruimen in de systeemkern (RCU)"
+
+#: crates/mc-ui/src/win10/cpu.rs:364
+#, rust-format
+msgid "{} ms per second"
+msgstr "{} ms per seconde"
+
+#: crates/mc-ui/src/win10/cpu.rs:368
+msgid "Not available in Flatpak"
+msgstr "Niet beschikbaar in Flatpak"
+
+#: crates/mc-ui/src/win10/cpu.rs:370 crates/mc-ui/src/win10/cpu.rs:643
+msgid "Measuring…"
+msgstr "Bezig met meten…"
+
+#: crates/mc-ui/src/win10/cpu.rs:394 crates/mc-ui/src/win10/cpu.rs:492
+msgid "Interrupts"
+msgstr "Interrupts"
+
+#: crates/mc-ui/src/win10/cpu.rs:396
+msgid "CPU time spent on them"
+msgstr "CPU-tijd hiervoor"
+
+#: crates/mc-ui/src/win10/cpu.rs:400 crates/mc-ui/src/win10/cpu.rs:565
+msgid "Switches between tasks"
+msgstr "Taakwisselingen"
+
+#: crates/mc-ui/src/win10/cpu.rs:403
+msgid "Average wait for a core"
+msgstr "Gemiddelde wachttijd op een kern"
+
+#: crates/mc-ui/src/win10/cpu.rs:426
+msgid "Devices"
+msgstr "Apparaten"
+
+#: crates/mc-ui/src/win10/cpu.rs:427
+msgid "Devices that called for a core: data arrived, a request finished."
+msgstr ""
+"Apparaten die een kern riepen: er kwamen gegevens aan, een verzoek was klaar."
+
+#: crates/mc-ui/src/win10/cpu.rs:431
+msgid "Between cores"
+msgstr "Tussen kernen"
+
+#: crates/mc-ui/src/win10/cpu.rs:432
+msgid "The kernel's own interrupts: timers and messages from core to core."
+msgstr ""
+"Interrupts van het systeem zelf: timers en berichten van kern naar kern."
+
+#: crates/mc-ui/src/win10/cpu.rs:436
+msgid "Work left by interrupts"
+msgstr "Werk achtergelaten door interrupts"
+
+#: crates/mc-ui/src/win10/cpu.rs:437
+msgid ""
+"An interrupt itself is kept short; the kernel does the rest right after it "
+"(softirq)."
+msgstr ""
+"De interrupt zelf blijft kort; de rest doet het systeem direct erna "
+"(softirq)."
+
+#: crates/mc-ui/src/win10/cpu.rs:481
+msgid "What is left to 100% the core was idle."
+msgstr "Wat tot 100% overblijft, was de kern inactief."
+
+#: crates/mc-ui/src/win10/cpu.rs:483
+msgid "Programs"
+msgstr "Programma's"
+
+#: crates/mc-ui/src/win10/cpu.rs:483
+msgid "Programs themselves."
+msgstr "De programma's zelf."
+
+#: crates/mc-ui/src/win10/cpu.rs:487
+msgid "Kernel"
+msgstr "Systeem"
+
+#: crates/mc-ui/src/win10/cpu.rs:488
+msgid "The kernel at the request of programs: files, memory, network."
+msgstr "Het systeem op verzoek van programma's: bestanden, geheugen, netwerk."
+
+#: crates/mc-ui/src/win10/cpu.rs:493
+msgid "Interrupts and the work they leave for later."
+msgstr "Interrupts en het werk dat ze voor later achterlaten."
+
+#: crates/mc-ui/src/win10/cpu.rs:497
+msgid "Waiting for a disk"
+msgstr "Wachten op een schijf"
+
+#: crates/mc-ui/src/win10/cpu.rs:499
+msgid ""
+"The core was idle because a program on it waited for a disk. It could do "
+"other work."
+msgstr ""
+"De kern was inactief omdat een programma erop op een schijf wachtte. Hij kon "
+"ander werk doen."
+
+#: crates/mc-ui/src/win10/cpu.rs:532
+msgid "Solid: interrupts. Dashed: work left by them."
+msgstr "Doorgetrokken: interrupts. Gestreept: werk dat ze achterlaten."
+
+#: crates/mc-ui/src/win10/cpu.rs:533
+msgid "How often the cores changed from one task to another."
+msgstr "Hoe vaak de kernen van de ene taak naar de andere gingen."
+
+#: crates/mc-ui/src/win10/cpu.rs:535
+msgid ""
+"Tasks that were ready to run but had no core, on average over the last "
+"second. Above zero for long: there are more busy tasks than cores."
+msgstr ""
+"Taken die klaar waren maar geen kern hadden, gemiddeld over de laatste "
+"seconde. Lang boven nul: er zijn meer actieve taken dan kernen."
+
+#: crates/mc-ui/src/win10/cpu.rs:537
+msgid ""
+"Share of the time in which at least one task was ready but waited for a core."
+msgstr ""
+"Deel van de tijd waarin minstens één taak klaar was maar op een kern wachtte."
+
+#: crates/mc-ui/src/win10/cpu.rs:564
+msgid "Interrupts / work left by them"
+msgstr "Interrupts / achtergelaten werk"
+
+#: crates/mc-ui/src/win10/cpu.rs:566
+msgid "Tasks waiting for a core"
+msgstr "Taken die op een kern wachten"
+
+#: crates/mc-ui/src/win10/cpu.rs:567
+msgid "Time with somebody waiting for a core"
+msgstr "Tijd dat iemand op een kern wachtte"
+
+#: crates/mc-ui/src/win10/cpu.rs:592
+msgid "What each core does, % of its time"
+msgstr "Wat elke kern doet, % van zijn tijd"
+
+#: crates/mc-ui/src/win10/cpu.rs:602
+msgid "Programs that change tasks most often"
+msgstr "Programma's die het vaakst van taak wisselen"
+
+#: crates/mc-ui/src/win10/cpu.rs:603
+msgid "Programs that wait for a core most"
+msgstr "Programma's die het meest op een kern wachten"
+
+#: crates/mc-ui/src/win10/cpu.rs:613
+msgid "Interrupts per second on each core"
+msgstr "Interrupts per seconde op elke kern"
+
+#: crates/mc-ui/src/win10/cpu.rs:614
+msgid "Orange: many"
+msgstr "Oranje: veel"
+
+#: crates/mc-ui/src/win10/cpu.rs:743
+#, rust-format
+msgid "Core {}: {}"
+msgstr "Kern {}: {}"
+
+#: crates/mc-ui/src/win10/cpu.rs:757
+msgid "None"
+msgstr "Geen"
+
+#: crates/mc-ui/src/win10/cpu.rs:793
+#, rust-format
+msgid "PCI device {}"
+msgstr "PCI-apparaat {}"
+
+#: crates/mc-ui/src/win10/cpu.rs:794
+#, rust-format
+msgid "Interrupt {}"
+msgstr "Interrupt {}"
+
+#: crates/mc-ui/src/win10/cpu.rs:795 crates/mc-ui/src/win10/cpu.rs:797
+#, rust-format
+msgid "Name in the kernel: {}"
+msgstr "Naam in de systeemkern: {}"
 
 #: crates/mc-ui/src/win10/details.rs:129
 msgid "Sleeping"

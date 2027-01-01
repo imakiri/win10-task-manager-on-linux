@@ -187,7 +187,7 @@ mod tests {
         let root = json.as_object_mut().unwrap();
         root.remove("hardware");
         root.remove("smart_data");
-        for key in ["logical_cpus", "voltage_v", "bclk_mhz"] {
+        for key in ["logical_cpus", "voltage_v", "bclk_mhz", "activity"] {
             root["cpu"].as_object_mut().unwrap().remove(key);
         }
         for key in [
@@ -213,6 +213,7 @@ mod tests {
         assert!(reading.hardware.is_none());
         assert!(reading.smart_data.is_empty());
         assert!(reading.cpu.logical_cpus.is_empty());
+        assert!(reading.cpu.activity.is_none());
         assert!(reading.mem_info.corrected_errors.is_none());
         assert!(reading.mem_info.zones.is_empty());
         assert!(reading.mem_info.events.is_none());

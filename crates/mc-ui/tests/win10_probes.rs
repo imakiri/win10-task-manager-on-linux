@@ -4260,3 +4260,71 @@ fn memory_tab_renders_history_at_every_scale_and_theme() {
         }
     }
 }
+
+#[test]
+fn cpu_tab_shows_every_core_it_has_room_for() {
+    use mc_core::config::Theme;
+
+    let out = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/ui-snapshots");
+    std::fs::create_dir_all(&out).unwrap();
+    for (name, width, height, ppp, theme, cores) in [
+        ("light", 1030, 1240, 1.25, Theme::Light, 16),
+        ("dark", 1030, 1240, 1.25, Theme::Dark, 16),
+        ("minimum", 760, 540, 1., Theme::Light, 16),
+        ("128-cores", 1030, 1240, 1., Theme::Light, 128),
+    ] {
+        let config = Config {
+            window_width: width,
+            window_height: height,
+            theme,
+            ..Default::default()
+        };
+        let reading = |step| {
+            let mut reading = mc_magpie::synthetic_readings(step, 20);
+            reading.cpu.activity = Some(mc_magpie::synthetic_cpu_activity(step, cores));
+            reading
+        };
+        // The source repeats its reading: with the last one that changes nothing
+        let mut h = page_harness("cpu-page", config, reading(69), ppp);
+        for step in 0..70 {
+            let app = h.state_mut().as_mut().unwrap();
+            app.apply_readings_for_test(reading(step));
+        }
+        h.run_steps(4);
+        let has_text = |h: &Harness<'static, Option<App>>, wanted: &str| {
+            h.output().shapes.iter().any(|shape| {
+                matches!(&shape.shape, egui::Shape::Text(text) if text.galley.job.text == wanted)
+            })
+        };
+        h.render()
+            .expect("offscreen wgpu render unavailable")
+            .save(out.join(format!("win10-cpu-tab-{name}.png")))
+            .unwrap();
+        if name == "minimum" {
+            h.hover_at(egui::pos2(300., 300.));
+            h.event(egui::Event::MouseWheel {
+                unit: egui::MouseWheelUnit::Point,
+                delta: egui::vec2(0., -2000.),
+                phase: egui::TouchPhase::Move,
+                modifiers: egui::Modifiers::NONE,
+            });
+            h.run_steps(4);
+            h.render()
+                .unwrap()
+                .save(out.join("win10-cpu-tab-minimum-scrolled.png"))
+                .unwrap();
+        }
+        assert!(has_text(&h, "Network, receiving"), "{name}");
+        // Two USB controllers are told apart
+        if name != "minimum" {
+            assert!(has_text(&h, "USB (xhci_hcd) 10:00.0"), "{name}");
+            assert!(has_text(&h, "USB (xhci_hcd) 12:00.4"), "{name}");
+        }
+        // The last core that gets a number: each one, or every eighth of 128
+        let last = if cores == 128 { "120" } else { "15" };
+        assert!(
+            has_text(&h, last) || name == "minimum",
+            "{name}: core {last}"
+        );
+    }
+}

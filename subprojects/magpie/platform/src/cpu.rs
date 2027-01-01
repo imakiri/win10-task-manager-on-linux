@@ -26,6 +26,10 @@ use rayon::ThreadPool;
 
 pub type Cpu = types::cpu::Cpu;
 pub type LogicalCpu = types::cpu::LogicalCpu;
+pub type CpuActivity = types::cpu::CpuActivity;
+pub type CpuTicks = types::cpu::CpuTicks;
+pub type InterruptSource = types::cpu::InterruptSource;
+pub type InterruptKind = types::cpu::interrupt_source::Kind;
 
 pub type CpuResponseKind = types::cpu::cpu_response::Response;
 pub type CpuRequest = types::cpu::CpuRequest;

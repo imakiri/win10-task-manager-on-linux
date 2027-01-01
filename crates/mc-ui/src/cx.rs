@@ -32,16 +32,18 @@ pub enum MainPage {
     Details,
     Services,
     Memory,
+    Cpu,
 }
 
 impl MainPage {
     /// Tab order.
-    pub const ALL: [MainPage; 5] = [
+    pub const ALL: [MainPage; 6] = [
         MainPage::Processes,
         MainPage::Performance,
         MainPage::Details,
         MainPage::Services,
         MainPage::Memory,
+        MainPage::Cpu,
     ];
 
     pub fn settings_name(&self) -> &'static str {
@@ -51,6 +53,7 @@ impl MainPage {
             MainPage::Details => "details-page",
             MainPage::Services => "services-page",
             MainPage::Memory => "memory-page",
+            MainPage::Cpu => "cpu-page",
         }
     }
 
@@ -60,6 +63,7 @@ impl MainPage {
             "details-page" => MainPage::Details,
             "services-page" => MainPage::Services,
             "memory-page" => MainPage::Memory,
+            "cpu-page" => MainPage::Cpu,
             _ => MainPage::Performance,
         }
     }
@@ -72,6 +76,7 @@ impl MainPage {
             MainPage::Details => i18n("Details"),
             MainPage::Services => i18n("Services"),
             MainPage::Memory => i18n("Memory"),
+            MainPage::Cpu => i18n("CPU"),
         }
     }
 }

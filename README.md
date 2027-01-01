@@ -37,7 +37,7 @@ Choose your theme in **View → Theme → Light / Dark / System**.
 * Inspect independently reported memory counters in Processes → System (non-additive), and navigate
   between verified service control groups and Services.
 * Stop and Restart service actions ask for confirmation, with advisory systemd dependency information where available.
-* Familiar interface in the style of the Windows 10 Task Manager (Processes, Performance, Details and Services tabs, plus a Memory tab of its own),
+* Familiar interface in the style of the Windows 10 Task Manager (Processes, Performance, Details and Services tabs, plus Memory and CPU tabs of its own),
   re-created clean-room from measurements; compact "Fewer details" view for simple monitoring
 * Optional search in Processes and Services: press Ctrl+F or choose View → Search, then Esc to
   close it. The search bar stays hidden by default.

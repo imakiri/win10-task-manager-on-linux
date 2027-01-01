@@ -41,6 +41,7 @@ use crate::icons::IconCache;
 use crate::perf::{PerformancePage, UpdateEnv};
 use crate::service_impact::ServiceImpactDialog;
 use crate::table::{TableKind, TableView};
+use crate::win10::cpu::CpuTab;
 use crate::win10::details::DetailsPage;
 use crate::win10::memory::MemoryTab;
 use crate::win10::performance::PerformanceView;
@@ -152,6 +153,7 @@ pub struct App {
     performance: PerformanceView,
     details: DetailsPage,
     memory_tab: MemoryTab,
+    cpu_tab: CpuTab,
     services_view: ServicesView,
     services: TableView,
     table_filter: Option<String>,
@@ -299,6 +301,7 @@ impl App {
             processes: ProcessesPage::default(),
             performance: PerformanceView::default(),
             memory_tab: MemoryTab::default(),
+            cpu_tab: CpuTab::default(),
             details,
             services_view,
             saved_expanded_version: expanded_version,
@@ -476,6 +479,7 @@ impl App {
                 ..UpdateEnv::new(&self.config)
             };
             self.memory_tab.update(readings, &env);
+            self.cpu_tab.update(readings, &env);
         }
         self.apps.relocalize();
         self.services.relocalize();
@@ -639,8 +643,9 @@ impl App {
         drop(stage);
         let stage = Span::new(Phase::PerformanceUpdate);
         self.perf.update(&readings, &gpu, &mut self.config);
-        self.memory_tab
-            .update(&readings, &UpdateEnv::new(&self.config));
+        let env = UpdateEnv::new(&self.config);
+        self.memory_tab.update(&readings, &env);
+        self.cpu_tab.update(&readings, &env);
         drop(stage);
         if !self.have_readings {
             self.magpie.send(mc_magpie::Request::AboutSystem);
@@ -662,6 +667,7 @@ impl App {
         self.grid_offset = self.grid_offset.wrapping_add(1);
         self.perf.set_grid_offset(self.grid_offset);
         self.memory_tab.set_grid_offset(self.grid_offset);
+        self.cpu_tab.set_grid_offset(self.grid_offset);
         self.have_readings = true;
         if self.stats.readings_applied == 0 {
             log::debug!(target: "TaskManager::Startup", "first snapshot applied; processes={} cpu_threads={} inventories_pending={}", readings.running_processes.len(), readings.cpu.core_usage_percent.len(), readings.inventories_pending);
@@ -672,6 +678,7 @@ impl App {
         readings.running_processes = HashMap::new();
         readings.process_users = HashMap::new();
         readings.process_cgroups = HashMap::new();
+        readings.process_scheduling = None;
         readings.user_services = HashMap::new();
         readings.system_services = HashMap::new();
         // These GPU allocations scale with the number of process owners;
@@ -887,6 +894,8 @@ impl App {
             self.magpie.set_reduced_activity(reduced);
             log::debug!(target: "TaskManager::Window", "Reduced activity: {reduced}");
         }
+        self.magpie
+            .set_task_scheduling(self.page == MainPage::Cpu && !self.config.window_fewer_details);
     }
 
     fn preferred_window_size(&self) -> egui::Vec2 {
@@ -1396,9 +1405,16 @@ impl App {
         {
             commands.push(Command::OpenDialog(Dialog::KeyboardShortcuts));
         }
-        for (k, page) in [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5]
-            .into_iter()
-            .zip(MainPage::ALL)
+        for (k, page) in [
+            Key::Num1,
+            Key::Num2,
+            Key::Num3,
+            Key::Num4,
+            Key::Num5,
+            Key::Num6,
+        ]
+        .into_iter()
+        .zip(MainPage::ALL)
         {
             if pressed(ctrl(k)) || pressed(alt(k)) {
                 self.set_page(page);
@@ -1483,7 +1499,7 @@ impl App {
                     commands.push(Command::OpenDialog(Dialog::ServiceDetails(key.into())));
                 }
             }
-            MainPage::Memory => (),
+            MainPage::Memory | MainPage::Cpu => (),
             MainPage::Processes | MainPage::Details => {
                 // Global actions normally use raw TableView selection before the filtered rows
                 // have been reconciled. Use the filtered rows' own actions instead.
@@ -2123,6 +2139,10 @@ impl App {
             MainPage::Memory => {
                 let _profile = Span::new(Phase::MemoryDraw);
                 self.memory_tab.ui(ui, content);
+            }
+            MainPage::Cpu => {
+                let _profile = Span::new(Phase::CpuDraw);
+                self.cpu_tab.ui(ui, content);
             }
         }
 

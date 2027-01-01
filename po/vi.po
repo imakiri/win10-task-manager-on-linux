@@ -163,8 +163,8 @@ msgstr ""
 "thường trú"
 
 #: crates/mc-core/src/i18n.rs:640 crates/mc-core/src/i18n.rs:645
-#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2550
-#: crates/mc-ui/src/app.rs:2558 crates/mc-ui/src/cx.rs:70
+#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2570
+#: crates/mc-ui/src/app.rs:2578 crates/mc-ui/src/cx.rs:74
 #: crates/mc-ui/src/perf/cpu.rs:569 crates/mc-ui/src/table.rs:211
 msgid "Processes"
 msgstr "Quy trình"
@@ -246,8 +246,9 @@ msgstr "Bộ nhớ của bộ cấp phát zram"
 #: crates/mc-ui/src/perf/network.rs:342 crates/mc-ui/src/smart.rs:140
 #: crates/mc-ui/src/smart.rs:380 crates/mc-ui/src/table.rs:225
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
-#: crates/mc-ui/src/win10/details.rs:133 crates/mc-ui/src/win10/memory.rs:151
-#: crates/mc-ui/src/win10/memory.rs:232
+#: crates/mc-ui/src/win10/cpu.rs:160 crates/mc-ui/src/win10/cpu.rs:167
+#: crates/mc-ui/src/win10/cpu.rs:179 crates/mc-ui/src/win10/details.rs:133
+#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:232
 msgid "Unknown"
 msgstr "Không xác định"
 
@@ -273,102 +274,102 @@ msgstr "Dịch vụ người dùng"
 msgid "System Services"
 msgstr "Dịch vụ hệ thống"
 
-#: crates/mc-ui/src/app.rs:483
+#: crates/mc-ui/src/app.rs:487
 msgid "Launch shortcuts saved in the desktop settings."
 msgstr "Đã lưu phím tắt khởi chạy trong thiết lập màn hình nền."
 
-#: crates/mc-ui/src/app.rs:704
+#: crates/mc-ui/src/app.rs:711
 msgid "Hardware access enabled."
 msgstr "Đã bật quyền truy cập phần cứng."
 
-#: crates/mc-ui/src/app.rs:707
+#: crates/mc-ui/src/app.rs:714
 msgid "Local monitoring stopped; permanent access revoked."
 msgstr "Đã dừng giám sát cục bộ; quyền truy cập vĩnh viễn đã bị thu hồi."
 
-#: crates/mc-ui/src/app.rs:1068
+#: crates/mc-ui/src/app.rs:1077
 msgid "Cancelling the pending operation before revoking access…"
 msgstr "Đang hủy thao tác chờ xử lý trước khi thu hồi quyền truy cập…"
 
-#: crates/mc-ui/src/app.rs:1090
+#: crates/mc-ui/src/app.rs:1099
 msgid "Cancellation requested; waiting for the authorized operation to finish."
 msgstr "Đã yêu cầu hủy; đang chờ thao tác được cấp quyền hoàn tất."
 
-#: crates/mc-ui/src/app.rs:1145
+#: crates/mc-ui/src/app.rs:1154
 msgid "The hardware request could not be queued. Try again."
 msgstr "Không thể đưa yêu cầu phần cứng vào hàng đợi. Hãy thử lại."
 
-#: crates/mc-ui/src/app.rs:1162
+#: crates/mc-ui/src/app.rs:1171
 msgid "Waiting for hardware authorization…"
 msgstr "Đang chờ cấp quyền truy cập phần cứng…"
 
-#: crates/mc-ui/src/app.rs:1164
+#: crates/mc-ui/src/app.rs:1173
 msgid "Disabling hardware access…"
 msgstr "Đang tắt quyền truy cập phần cứng…"
 
-#: crates/mc-ui/src/app.rs:1166
+#: crates/mc-ui/src/app.rs:1175
 msgid "Waiting for service installation authorization…"
 msgstr "Đang chờ cấp quyền cài đặt dịch vụ…"
 
-#: crates/mc-ui/src/app.rs:1168 crates/mc-ui/src/perf/mem_slots.rs:426
+#: crates/mc-ui/src/app.rs:1177 crates/mc-ui/src/perf/mem_slots.rs:426
 msgid "Reading SPD…"
 msgstr "Đang đọc SPD…"
 
-#: crates/mc-ui/src/app.rs:1238 crates/mc-ui/src/app.rs:1542
-#: crates/mc-ui/src/app.rs:3856 crates/mc-ui/src/app.rs:3865
-#: crates/mc-ui/src/app.rs:3894 crates/mc-ui/src/app.rs:3918
-#: crates/mc-ui/src/dialogs.rs:532 crates/mc-ui/src/dialogs.rs:542
+#: crates/mc-ui/src/app.rs:1247 crates/mc-ui/src/app.rs:1558
+#: crates/mc-ui/src/app.rs:3876 crates/mc-ui/src/app.rs:3885
+#: crates/mc-ui/src/app.rs:3914 crates/mc-ui/src/app.rs:3938
+#: crates/mc-ui/src/dialogs.rs:533 crates/mc-ui/src/dialogs.rs:543
 msgid "Search"
 msgstr "Tìm kiếm"
 
-#: crates/mc-ui/src/app.rs:1245 crates/mc-ui/src/app.rs:1945
+#: crates/mc-ui/src/app.rs:1254 crates/mc-ui/src/app.rs:1965
 #: crates/mc-ui/src/perf/mem_slots.rs:437
 #: crates/mc-ui/src/service_impact.rs:156 crates/mc-ui/src/smart.rs:278
 #: crates/mc-ui/src/smart.rs:352 crates/mc-ui/src/win10/language_picker.rs:256
 msgid "Close"
 msgstr "Đóng"
 
-#: crates/mc-ui/src/app.rs:1429
+#: crates/mc-ui/src/app.rs:1445
 msgid "Run new task"
 msgstr "Chạy tác vụ mới"
 
-#: crates/mc-ui/src/app.rs:1433
+#: crates/mc-ui/src/app.rs:1449
 msgid "Exit"
 msgstr "Thoát"
 
-#: crates/mc-ui/src/app.rs:1448
+#: crates/mc-ui/src/app.rs:1464
 msgid "Waiting for the window manager to confirm always on top."
 msgstr "Đang chờ trình quản lý cửa sổ xác nhận chế độ luôn ở trên cùng."
 
-#: crates/mc-ui/src/app.rs:1453
+#: crates/mc-ui/src/app.rs:1469
 msgid "Always on top is unavailable on this desktop."
 msgstr "Chế độ luôn ở trên cùng không khả dụng trên màn hình nền này."
 
-#: crates/mc-ui/src/app.rs:1456
+#: crates/mc-ui/src/app.rs:1472
 msgid "The window manager could not find the Task Manager window."
 msgstr "Trình quản lý cửa sổ không tìm thấy cửa sổ Task Manager."
 
-#: crates/mc-ui/src/app.rs:1459
+#: crates/mc-ui/src/app.rs:1475
 msgid "The window manager could not identify a unique Task Manager window."
 msgstr ""
 "Trình quản lý cửa sổ không thể xác định duy nhất một cửa sổ Task Manager."
 
-#: crates/mc-ui/src/app.rs:1462
+#: crates/mc-ui/src/app.rs:1478
 msgid "The window manager did not apply the requested always-on-top state."
 msgstr ""
 "Trình quản lý cửa sổ không áp dụng chế độ luôn ở trên cùng được yêu cầu."
 
-#: crates/mc-ui/src/app.rs:1465
+#: crates/mc-ui/src/app.rs:1481
 msgid "The window manager did not confirm always on top in time."
 msgstr ""
 "Trình quản lý cửa sổ không xác nhận chế độ luôn ở trên cùng đúng thời hạn."
 
-#: crates/mc-ui/src/app.rs:1468
+#: crates/mc-ui/src/app.rs:1484
 msgid "Could not communicate with the window manager to set always on top."
 msgstr ""
 "Không thể liên lạc với trình quản lý cửa sổ để thiết lập chế độ luôn ở trên "
 "cùng."
 
-#: crates/mc-ui/src/app.rs:1471
+#: crates/mc-ui/src/app.rs:1487
 msgid ""
 "Could not remove the window manager script. Further always-on-top changes "
 "are disabled."
@@ -376,126 +377,126 @@ msgstr ""
 "Không thể xóa tập lệnh của trình quản lý cửa sổ. Đã vô hiệu hóa các thay đổi "
 "tiếp theo đối với chế độ luôn ở trên cùng."
 
-#: crates/mc-ui/src/app.rs:1477
+#: crates/mc-ui/src/app.rs:1493
 msgid "Always on top"
 msgstr "Luôn ở trên cùng"
 
-#: crates/mc-ui/src/app.rs:1485
+#: crates/mc-ui/src/app.rs:1501
 msgid "Language…"
 msgstr "Ngôn ngữ…"
 
-#: crates/mc-ui/src/app.rs:1488 crates/mc-ui/src/dialogs.rs:553
+#: crates/mc-ui/src/app.rs:1504 crates/mc-ui/src/dialogs.rs:554
 msgid "Keyboard Shortcuts"
 msgstr "Phím tắt"
 
-#: crates/mc-ui/src/app.rs:1507 crates/mc-ui/src/dialogs.rs:511
+#: crates/mc-ui/src/app.rs:1523 crates/mc-ui/src/dialogs.rs:511
 msgid "Show Keyboard Shortcuts"
 msgstr "Hiển thị phím tắt"
 
-#: crates/mc-ui/src/app.rs:1513 crates/mc-ui/src/app.rs:1918
+#: crates/mc-ui/src/app.rs:1529 crates/mc-ui/src/app.rs:1938
 msgid "Extended hardware monitoring"
 msgstr "Giám sát phần cứng mở rộng"
 
-#: crates/mc-ui/src/app.rs:1524
+#: crates/mc-ui/src/app.rs:1540
 msgid "Install hardware monitoring service…"
 msgstr "Cài đặt dịch vụ giám sát phần cứng…"
 
-#: crates/mc-ui/src/app.rs:1533
+#: crates/mc-ui/src/app.rs:1549
 #, rust-format
 msgid "About {}"
 msgstr "Giới thiệu về {}"
 
-#: crates/mc-ui/src/app.rs:1548
+#: crates/mc-ui/src/app.rs:1564
 msgid "Theme"
 msgstr "Chủ đề"
 
-#: crates/mc-ui/src/app.rs:1551
+#: crates/mc-ui/src/app.rs:1567
 msgid "Light"
 msgstr "Sáng"
 
-#: crates/mc-ui/src/app.rs:1552
+#: crates/mc-ui/src/app.rs:1568
 msgid "Dark"
 msgstr "Tối"
 
-#: crates/mc-ui/src/app.rs:1553 crates/mc-ui/src/perf/system.rs:54
+#: crates/mc-ui/src/app.rs:1569 crates/mc-ui/src/perf/system.rs:54
 #: crates/mc-ui/src/perf/system.rs:71 crates/mc-ui/src/perf/system.rs:141
 #: crates/mc-ui/src/perf/system.rs:271
 msgid "System"
 msgstr "Hệ thống"
 
-#: crates/mc-ui/src/app.rs:1561
+#: crates/mc-ui/src/app.rs:1577
 msgid "Refresh now"
 msgstr "Làm mới ngay"
 
-#: crates/mc-ui/src/app.rs:1567
+#: crates/mc-ui/src/app.rs:1583
 msgid "Group by type"
 msgstr "Nhóm theo loại"
 
-#: crates/mc-ui/src/app.rs:1573
+#: crates/mc-ui/src/app.rs:1589
 msgid "Expand all"
 msgstr "Mở rộng tất cả"
 
-#: crates/mc-ui/src/app.rs:1576
+#: crates/mc-ui/src/app.rs:1592
 msgid "Collapse all"
 msgstr "Thu gọn tất cả"
 
-#: crates/mc-ui/src/app.rs:1583
+#: crates/mc-ui/src/app.rs:1599
 msgid "Show virtual network adapters"
 msgstr "Hiển thị bộ điều hợp mạng ảo"
 
-#: crates/mc-ui/src/app.rs:1592
+#: crates/mc-ui/src/app.rs:1608
 msgid "Animate fans"
 msgstr "Hiệu ứng chuyển động của quạt"
 
-#: crates/mc-ui/src/app.rs:1598
+#: crates/mc-ui/src/app.rs:1614
 msgid "Update speed"
 msgstr "Tốc độ cập nhật"
 
-#: crates/mc-ui/src/app.rs:1599 crates/mc-ui/src/perf/cooling.rs:396
+#: crates/mc-ui/src/app.rs:1615 crates/mc-ui/src/perf/cooling.rs:396
 msgid "High"
 msgstr "Cao"
 
-#: crates/mc-ui/src/app.rs:1599
+#: crates/mc-ui/src/app.rs:1615
 msgid "Normal"
 msgstr "Bình thường"
 
-#: crates/mc-ui/src/app.rs:1599
+#: crates/mc-ui/src/app.rs:1615
 msgid "Low"
 msgstr "Thấp"
 
-#: crates/mc-ui/src/app.rs:1608
+#: crates/mc-ui/src/app.rs:1624
 msgid "Paused"
 msgstr "Tạm dừng"
 
-#: crates/mc-ui/src/app.rs:1644
+#: crates/mc-ui/src/app.rs:1660
 msgid "Create new task"
 msgstr "Tạo tác vụ mới"
 
-#: crates/mc-ui/src/app.rs:1652
+#: crates/mc-ui/src/app.rs:1668
 msgid "Type the name of a program and Task Manager will start it."
 msgstr "Nhập tên chương trình để Task Manager khởi chạy."
 
-#: crates/mc-ui/src/app.rs:1656
+#: crates/mc-ui/src/app.rs:1672
 msgid "Open:"
 msgstr "Mở:"
 
-#: crates/mc-ui/src/app.rs:1669 crates/mc-ui/src/service_impact.rs:246
+#: crates/mc-ui/src/app.rs:1685 crates/mc-ui/src/service_impact.rs:246
 msgid "Cancel"
 msgstr "Hủy"
 
-#: crates/mc-ui/src/app.rs:1674
+#: crates/mc-ui/src/app.rs:1690
 msgid "OK"
 msgstr "OK"
 
-#: crates/mc-ui/src/app.rs:1697
+#: crates/mc-ui/src/app.rs:1713
 msgid "Applying language…"
 msgstr "Đang áp dụng ngôn ngữ…"
 
-#: crates/mc-ui/src/app.rs:1700
+#: crates/mc-ui/src/app.rs:1716
 msgid "The selected translation is unavailable; English is shown."
 msgstr "Bản dịch đã chọn không khả dụng; đang hiển thị tiếng Anh."
 
-#: crates/mc-ui/src/app.rs:1705
+#: crates/mc-ui/src/app.rs:1721
 msgid ""
 "A font for the selected language was not found. Some characters may be "
 "missing."
@@ -503,34 +504,34 @@ msgstr ""
 "Không tìm thấy phông chữ cho ngôn ngữ đã chọn. Một số ký tự có thể không "
 "hiển thị."
 
-#: crates/mc-ui/src/app.rs:1772
+#: crates/mc-ui/src/app.rs:1788
 msgid "File"
 msgstr "Tệp"
 
-#: crates/mc-ui/src/app.rs:1772
+#: crates/mc-ui/src/app.rs:1788
 msgid "Options"
 msgstr "Tùy chọn"
 
-#: crates/mc-ui/src/app.rs:1772 crates/mc-ui/src/app.rs:3913
-#: crates/mc-ui/src/app.rs:4122 crates/mc-ui/src/win10/performance.rs:409
+#: crates/mc-ui/src/app.rs:1788 crates/mc-ui/src/app.rs:3933
+#: crates/mc-ui/src/app.rs:4142 crates/mc-ui/src/win10/performance.rs:409
 msgid "View"
 msgstr "Xem"
 
-#: crates/mc-ui/src/app.rs:1795
+#: crates/mc-ui/src/app.rs:1811
 msgid "Fewer details"
 msgstr "Ít chi tiết hơn"
 
-#: crates/mc-ui/src/app.rs:1797
+#: crates/mc-ui/src/app.rs:1813
 msgid "More details"
 msgstr "Thêm chi tiết"
 
-#: crates/mc-ui/src/app.rs:1805 crates/mc-ui/src/app.rs:1875
+#: crates/mc-ui/src/app.rs:1821 crates/mc-ui/src/app.rs:1895
 #: crates/mc-ui/src/win10/details.rs:328
 #: crates/mc-ui/src/win10/processes.rs:825
 msgid "End task"
 msgstr "Kết thúc tác vụ"
 
-#: crates/mc-ui/src/app.rs:1921
+#: crates/mc-ui/src/app.rs:1941
 msgid ""
 "Without an installed service, the helper runs only until Task Manager "
 "closes. Install the service for persistent access across restarts."
@@ -538,39 +539,39 @@ msgstr ""
 "Nếu chưa cài dịch vụ, trình trợ giúp chỉ hoạt động đến khi đóng Task "
 "Manager. Cài đặt dịch vụ để duy trì quyền truy cập sau khi khởi động lại."
 
-#: crates/mc-ui/src/app.rs:1923 crates/mc-ui/src/win10/memory.rs:402
+#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:402
 msgid "Off"
 msgstr "Tắt"
 
-#: crates/mc-ui/src/app.rs:1924
+#: crates/mc-ui/src/app.rs:1944
 msgid "Temporary"
 msgstr "Tạm thời"
 
-#: crates/mc-ui/src/app.rs:1925
+#: crates/mc-ui/src/app.rs:1945
 msgid "Persistent"
 msgstr "Duy trì"
 
-#: crates/mc-ui/src/app.rs:1928
+#: crates/mc-ui/src/app.rs:1948
 msgid "Revoked"
 msgstr "Đã thu hồi"
 
-#: crates/mc-ui/src/app.rs:1929
+#: crates/mc-ui/src/app.rs:1949
 msgid "Granted"
 msgstr "Đã cấp"
 
-#: crates/mc-ui/src/app.rs:1930
+#: crates/mc-ui/src/app.rs:1950
 msgid "Unconfirmed"
 msgstr "Chưa xác nhận"
 
-#: crates/mc-ui/src/app.rs:1932
+#: crates/mc-ui/src/app.rs:1952
 msgid "Access"
 msgstr "Quyền truy cập"
 
-#: crates/mc-ui/src/app.rs:1932
+#: crates/mc-ui/src/app.rs:1952
 msgid "Permanent grant"
 msgstr "Quyền vĩnh viễn"
 
-#: crates/mc-ui/src/app.rs:1934
+#: crates/mc-ui/src/app.rs:1954
 msgid ""
 "Without an installed helper, authorization runs administrator code embedded "
 "in this build. Installed-helper authorization does not fall back after "
@@ -580,23 +581,23 @@ msgstr ""
 "hợp trong bản dựng này. Khi trình trợ giúp đã cài đặt bị từ chối cấp quyền, "
 "ứng dụng không chuyển sang phương thức dự phòng."
 
-#: crates/mc-ui/src/app.rs:1935
+#: crates/mc-ui/src/app.rs:1955
 msgid "Retry hardware access…"
 msgstr "Thử lại quyền truy cập phần cứng…"
 
-#: crates/mc-ui/src/app.rs:1938
+#: crates/mc-ui/src/app.rs:1958
 msgid "Revoke permanent access"
 msgstr "Thu hồi quyền truy cập vĩnh viễn"
 
-#: crates/mc-ui/src/app.rs:1941
+#: crates/mc-ui/src/app.rs:1961
 msgid "Cancel operation"
 msgstr "Hủy thao tác"
 
-#: crates/mc-ui/src/app.rs:1942
+#: crates/mc-ui/src/app.rs:1962
 msgid "Install service…"
 msgstr "Cài đặt dịch vụ…"
 
-#: crates/mc-ui/src/app.rs:3898 crates/mc-ui/src/dialogs.rs:222
+#: crates/mc-ui/src/app.rs:3918 crates/mc-ui/src/dialogs.rs:222
 #: crates/mc-ui/src/dialogs.rs:408 crates/mc-ui/src/smart.rs:387
 #: crates/mc-ui/src/smart.rs:409 crates/mc-ui/src/win10/details.rs:269
 #: crates/mc-ui/src/win10/processes.rs:83
@@ -604,32 +605,40 @@ msgstr "Cài đặt dịch vụ…"
 msgid "Name"
 msgstr "Tên"
 
-#: crates/mc-ui/src/app.rs:4079 crates/mc-ui/src/app.rs:4084
-#: crates/mc-ui/src/app.rs:4093 crates/mc-ui/src/app.rs:4114
+#: crates/mc-ui/src/app.rs:4099 crates/mc-ui/src/app.rs:4104
+#: crates/mc-ui/src/app.rs:4113 crates/mc-ui/src/app.rs:4134
 #: crates/mc-ui/src/perf/cpu.rs:565 crates/mc-ui/src/perf/gpu.rs:586
 #: crates/mc-ui/src/perf/gpu.rs:1125
 msgid "Utilization"
 msgstr "Cách sử dụng"
 
-#: crates/mc-ui/src/cx.rs:71
+#: crates/mc-ui/src/cx.rs:75
 msgid "Performance"
 msgstr "Hiệu suất"
 
-#: crates/mc-ui/src/cx.rs:72 crates/mc-ui/src/win10/services.rs:299
+#: crates/mc-ui/src/cx.rs:76 crates/mc-ui/src/win10/services.rs:299
 msgid "Details"
 msgstr "Chi tiết"
 
-#: crates/mc-ui/src/cx.rs:73
+#: crates/mc-ui/src/cx.rs:77
 msgid "Services"
 msgstr "Dịch vụ"
 
-#: crates/mc-ui/src/cx.rs:74 crates/mc-ui/src/dialogs.rs:404
+#: crates/mc-ui/src/cx.rs:78 crates/mc-ui/src/dialogs.rs:404
 #: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
 #: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
 #: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
 #: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "Bộ nhớ"
+
+#: crates/mc-ui/src/cx.rs:79 crates/mc-ui/src/dialogs.rs:452
+#: crates/mc-ui/src/perf/cooling.rs:115 crates/mc-ui/src/perf/cpu.rs:108
+#: crates/mc-ui/src/perf/cpu.rs:340 crates/mc-ui/src/perf/cpu.rs:639
+#: crates/mc-ui/src/win10/cpu.rs:560 crates/mc-ui/src/win10/details.rs:273
+#: crates/mc-ui/src/win10/processes.rs:85
+msgid "CPU"
+msgstr "CPU"
 
 #: crates/mc-ui/src/dialogs.rs:178
 msgid "Service Details"
@@ -766,13 +775,6 @@ msgstr "Dòng lệnh"
 msgid "Resource Usage"
 msgstr "Sử dụng tài nguyên"
 
-#: crates/mc-ui/src/dialogs.rs:452 crates/mc-ui/src/perf/cooling.rs:115
-#: crates/mc-ui/src/perf/cpu.rs:108 crates/mc-ui/src/perf/cpu.rs:340
-#: crates/mc-ui/src/perf/cpu.rs:639 crates/mc-ui/src/win10/details.rs:273
-#: crates/mc-ui/src/win10/processes.rs:85
-msgid "CPU"
-msgstr "CPU"
-
 #: crates/mc-ui/src/dialogs.rs:457 crates/mc-ui/src/win10/processes.rs:87
 msgid "Swap"
 msgstr "Swap"
@@ -833,77 +835,81 @@ msgstr "Hiển thị trang dịch vụ"
 msgid "Show Memory Page"
 msgstr "Hiện trang Bộ nhớ"
 
-#: crates/mc-ui/src/dialogs.rs:517
+#: crates/mc-ui/src/dialogs.rs:516
+msgid "Show CPU Page"
+msgstr "Hiện trang CPU"
+
+#: crates/mc-ui/src/dialogs.rs:518
 msgid "Toggle Sidebar"
 msgstr "Chuyển đổi thanh bên"
 
-#: crates/mc-ui/src/dialogs.rs:522
+#: crates/mc-ui/src/dialogs.rs:523
 msgid "Performance Page"
 msgstr "Trang hiệu suất"
 
-#: crates/mc-ui/src/dialogs.rs:524
+#: crates/mc-ui/src/dialogs.rs:525
 msgid "Copy Device Information"
 msgstr "Sao chép thông tin thiết bị"
 
-#: crates/mc-ui/src/dialogs.rs:525
+#: crates/mc-ui/src/dialogs.rs:526
 msgid "Toggle Summary Mode"
 msgstr "Chuyển đổi chế độ tóm tắt"
 
-#: crates/mc-ui/src/dialogs.rs:526
+#: crates/mc-ui/src/dialogs.rs:527
 msgid "Select a Device"
 msgstr "Chọn thiết bị"
 
-#: crates/mc-ui/src/dialogs.rs:530
+#: crates/mc-ui/src/dialogs.rs:531
 msgid "Apps Page"
 msgstr "Trang ứng dụng"
 
-#: crates/mc-ui/src/dialogs.rs:533 crates/mc-ui/src/dialogs.rs:543
+#: crates/mc-ui/src/dialogs.rs:534 crates/mc-ui/src/dialogs.rs:544
 msgid "Collapse All"
 msgstr "Thu gọn tất cả"
 
-#: crates/mc-ui/src/dialogs.rs:534
+#: crates/mc-ui/src/dialogs.rs:535
 msgid "Stop App or Process"
 msgstr "Dừng ứng dụng hoặc tiến trình"
 
-#: crates/mc-ui/src/dialogs.rs:535
+#: crates/mc-ui/src/dialogs.rs:536
 msgid "Force Stop App or Process"
 msgstr "Buộc dừng ứng dụng hoặc quy trình"
 
-#: crates/mc-ui/src/dialogs.rs:536 crates/mc-ui/src/dialogs.rs:547
+#: crates/mc-ui/src/dialogs.rs:537 crates/mc-ui/src/dialogs.rs:548
 msgid "Show Details Dialog"
 msgstr "Hộp thoại Hiển thị chi tiết"
 
-#: crates/mc-ui/src/dialogs.rs:540
+#: crates/mc-ui/src/dialogs.rs:541
 msgid "Services Page"
 msgstr "Trang dịch vụ"
 
-#: crates/mc-ui/src/dialogs.rs:544
+#: crates/mc-ui/src/dialogs.rs:545
 msgid "Start Service"
 msgstr "Bắt đầu dịch vụ"
 
-#: crates/mc-ui/src/dialogs.rs:545
+#: crates/mc-ui/src/dialogs.rs:546
 msgid "Stop Service"
 msgstr "Dừng dịch vụ"
 
-#: crates/mc-ui/src/dialogs.rs:546
+#: crates/mc-ui/src/dialogs.rs:547
 msgid "Restart Service"
 msgstr "Khởi động lại dịch vụ"
 
-#: crates/mc-ui/src/dialogs.rs:568
+#: crates/mc-ui/src/dialogs.rs:569
 msgid "Hold to pause"
 msgstr "Giữ để tạm dừng"
 
-#: crates/mc-ui/src/dialogs.rs:591 crates/mc-ui/src/dialogs.rs:592
+#: crates/mc-ui/src/dialogs.rs:592 crates/mc-ui/src/dialogs.rs:593
 msgid "translator-credits"
 msgstr ""
 "Vietnam Linux L10n <https://github.com/linux-l10n-vi>\n"
 "Loc Huynh <https://github.com/hthienloc>"
 
-#: crates/mc-ui/src/dialogs.rs:603
+#: crates/mc-ui/src/dialogs.rs:604
 msgid "Based on Mission Center"
 msgstr "Dựa trên Mission Center"
 
-#: crates/mc-ui/src/dialogs.rs:606
+#: crates/mc-ui/src/dialogs.rs:607
 msgid ""
 "Uses the Mission Center statistics backend (magpie) and code from the "
 "Mission Center project."
@@ -911,19 +917,19 @@ msgstr ""
 "Sử dụng backend thống kê của Mission Center (magpie) và mã từ dự án Mission "
 "Center."
 
-#: crates/mc-ui/src/dialogs.rs:615
+#: crates/mc-ui/src/dialogs.rs:616
 msgid "Standing on the shoulders of giants"
 msgstr "Đứng trên vai những người đi trước"
 
-#: crates/mc-ui/src/dialogs.rs:620
+#: crates/mc-ui/src/dialogs.rs:621
 msgid "And many more... Thank you all!"
 msgstr "Và nhiều người khác nữa... Cảm ơn tất cả mọi người!"
 
-#: crates/mc-ui/src/dialogs.rs:638
+#: crates/mc-ui/src/dialogs.rs:639
 msgid "System Information"
 msgstr "Thông tin hệ thống"
 
-#: crates/mc-ui/src/dialogs.rs:640
+#: crates/mc-ui/src/dialogs.rs:641
 msgid "Copy All"
 msgstr "Sao chép tất cả"
 
@@ -1156,7 +1162,7 @@ msgstr "Loại lõi:"
 msgid "Socket"
 msgstr "Socket"
 
-#: crates/mc-ui/src/perf/cpu.rs:457
+#: crates/mc-ui/src/perf/cpu.rs:457 crates/mc-ui/src/win10/cpu.rs:480
 msgid "Core"
 msgstr "Lõi"
 
@@ -2532,9 +2538,308 @@ msgid "Virtual Terminal"
 msgstr "Thiết bị đầu cuối ảo"
 
 #: crates/mc-ui/src/win10/blocks.rs:96 crates/mc-ui/src/win10/blocks.rs:97
+#: crates/mc-ui/src/win10/cpu.rs:161
 #, rust-format
 msgid "{}/s"
 msgstr "{}/giây"
+
+#: crates/mc-ui/src/win10/cpu.rs:170
+#, rust-format
+msgid "{} µs"
+msgstr "{} µs"
+
+#: crates/mc-ui/src/win10/cpu.rs:172 crates/mc-ui/src/win10/cpu.rs:174
+#, rust-format
+msgid "{} ms"
+msgstr "{} ms"
+
+#: crates/mc-ui/src/win10/cpu.rs:191
+#, rust-format
+msgid "Disk ({})"
+msgstr "Ổ đĩa ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:192
+#, rust-format
+msgid "Network ({})"
+msgstr "Mạng ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:193
+#, rust-format
+msgid "Graphics ({})"
+msgstr "Đồ họa ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:194
+#, rust-format
+msgid "Sound ({})"
+msgstr "Âm thanh ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:195
+#, rust-format
+msgid "PCIe bridge ({})"
+msgstr "Cầu PCIe ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:196
+#, rust-format
+msgid "USB ({})"
+msgstr "USB ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:197
+#, rust-format
+msgid "Keyboard and mouse ({})"
+msgstr "Bàn phím và chuột ({})"
+
+#: crates/mc-ui/src/win10/cpu.rs:205
+msgid "Timer"
+msgstr "Bộ định thời"
+
+#: crates/mc-ui/src/win10/cpu.rs:206
+msgid "The core's own clock: time slices of programs and timers."
+msgstr "Đồng hồ riêng của nhân: lượt chạy của chương trình và các bộ hẹn giờ."
+
+#: crates/mc-ui/src/win10/cpu.rs:209
+msgid "Wake-ups by other cores"
+msgstr "Nhân khác đánh thức"
+
+#: crates/mc-ui/src/win10/cpu.rs:210
+msgid "Another core gave this one a task to run."
+msgstr "Một nhân khác giao cho nhân này một tác vụ để chạy."
+
+#: crates/mc-ui/src/win10/cpu.rs:213
+msgid "Requests from other cores"
+msgstr "Yêu cầu từ nhân khác"
+
+#: crates/mc-ui/src/win10/cpu.rs:214
+msgid "Another core asked this one to do something for the kernel."
+msgstr "Một nhân khác nhờ nhân này làm việc gì đó cho hệ thống."
+
+#: crates/mc-ui/src/win10/cpu.rs:217
+msgid "Memory map updates"
+msgstr "Cập nhật bản đồ bộ nhớ"
+
+#: crates/mc-ui/src/win10/cpu.rs:219
+msgid ""
+"A program that runs on several cores released or moved memory, so each of "
+"them had to forget the old addresses."
+msgstr ""
+"Một chương trình chạy trên nhiều nhân đã giải phóng hoặc di chuyển bộ nhớ, "
+"nên mỗi nhân phải quên các địa chỉ cũ."
+
+#: crates/mc-ui/src/win10/cpu.rs:223
+msgid "Postponed kernel work"
+msgstr "Việc hệ thống hoãn lại"
+
+#: crates/mc-ui/src/win10/cpu.rs:224
+msgid "Work the kernel could not do where it came up."
+msgstr "Việc hệ thống không thể làm ngay tại nơi phát sinh."
+
+#: crates/mc-ui/src/win10/cpu.rs:232
+msgid "Urgent driver work"
+msgstr "Việc trình điều khiển khẩn cấp"
+
+#: crates/mc-ui/src/win10/cpu.rs:233
+msgid "Expired timers"
+msgstr "Bộ hẹn giờ đã hết hạn"
+
+#: crates/mc-ui/src/win10/cpu.rs:234
+msgid "Network, sending"
+msgstr "Mạng, gửi"
+
+#: crates/mc-ui/src/win10/cpu.rs:235
+msgid "Network, receiving"
+msgstr "Mạng, nhận"
+
+#: crates/mc-ui/src/win10/cpu.rs:236
+msgid "Finished disk requests"
+msgstr "Yêu cầu ổ đĩa đã xong"
+
+#: crates/mc-ui/src/win10/cpu.rs:237
+msgid "Disk polling"
+msgstr "Thăm dò ổ đĩa"
+
+#: crates/mc-ui/src/win10/cpu.rs:238
+msgid "Driver work"
+msgstr "Việc của trình điều khiển"
+
+#: crates/mc-ui/src/win10/cpu.rs:239
+msgid "Spreading tasks over cores"
+msgstr "Phân chia tác vụ cho các nhân"
+
+#: crates/mc-ui/src/win10/cpu.rs:240
+msgid "Precise timers"
+msgstr "Bộ hẹn giờ chính xác"
+
+#: crates/mc-ui/src/win10/cpu.rs:241
+msgid "Cleanup in the kernel (RCU)"
+msgstr "Dọn dẹp trong hệ thống (RCU)"
+
+#: crates/mc-ui/src/win10/cpu.rs:364
+#, rust-format
+msgid "{} ms per second"
+msgstr "{} ms mỗi giây"
+
+#: crates/mc-ui/src/win10/cpu.rs:368
+msgid "Not available in Flatpak"
+msgstr "Không có trong Flatpak"
+
+#: crates/mc-ui/src/win10/cpu.rs:370 crates/mc-ui/src/win10/cpu.rs:643
+msgid "Measuring…"
+msgstr "Đang đo…"
+
+#: crates/mc-ui/src/win10/cpu.rs:394 crates/mc-ui/src/win10/cpu.rs:492
+msgid "Interrupts"
+msgstr "Ngắt"
+
+#: crates/mc-ui/src/win10/cpu.rs:396
+msgid "CPU time spent on them"
+msgstr "Thời gian CPU cho ngắt"
+
+#: crates/mc-ui/src/win10/cpu.rs:400 crates/mc-ui/src/win10/cpu.rs:565
+msgid "Switches between tasks"
+msgstr "Chuyển đổi tác vụ"
+
+#: crates/mc-ui/src/win10/cpu.rs:403
+msgid "Average wait for a core"
+msgstr "Thời gian chờ nhân trung bình"
+
+#: crates/mc-ui/src/win10/cpu.rs:426
+msgid "Devices"
+msgstr "Thiết bị"
+
+#: crates/mc-ui/src/win10/cpu.rs:427
+msgid "Devices that called for a core: data arrived, a request finished."
+msgstr "Thiết bị đã gọi một nhân: dữ liệu đến, một yêu cầu hoàn tất."
+
+#: crates/mc-ui/src/win10/cpu.rs:431
+msgid "Between cores"
+msgstr "Giữa các nhân"
+
+#: crates/mc-ui/src/win10/cpu.rs:432
+msgid "The kernel's own interrupts: timers and messages from core to core."
+msgstr "Ngắt của chính hệ thống: bộ định thời và tin nhắn giữa các nhân."
+
+#: crates/mc-ui/src/win10/cpu.rs:436
+msgid "Work left by interrupts"
+msgstr "Việc do ngắt để lại"
+
+#: crates/mc-ui/src/win10/cpu.rs:437
+msgid ""
+"An interrupt itself is kept short; the kernel does the rest right after it "
+"(softirq)."
+msgstr ""
+"Bản thân ngắt được giữ ngắn; hệ thống làm phần còn lại ngay sau đó (softirq)."
+
+#: crates/mc-ui/src/win10/cpu.rs:481
+msgid "What is left to 100% the core was idle."
+msgstr "Phần còn lại đến 100% là lúc nhân rảnh."
+
+#: crates/mc-ui/src/win10/cpu.rs:483
+msgid "Programs"
+msgstr "Chương trình"
+
+#: crates/mc-ui/src/win10/cpu.rs:483
+msgid "Programs themselves."
+msgstr "Chính các chương trình."
+
+#: crates/mc-ui/src/win10/cpu.rs:487
+msgid "Kernel"
+msgstr "Hệ thống"
+
+#: crates/mc-ui/src/win10/cpu.rs:488
+msgid "The kernel at the request of programs: files, memory, network."
+msgstr "Hệ thống làm theo yêu cầu của chương trình: tệp, bộ nhớ, mạng."
+
+#: crates/mc-ui/src/win10/cpu.rs:493
+msgid "Interrupts and the work they leave for later."
+msgstr "Ngắt và việc chúng để lại cho sau."
+
+#: crates/mc-ui/src/win10/cpu.rs:497
+msgid "Waiting for a disk"
+msgstr "Chờ ổ đĩa"
+
+#: crates/mc-ui/src/win10/cpu.rs:499
+msgid ""
+"The core was idle because a program on it waited for a disk. It could do "
+"other work."
+msgstr ""
+"Nhân rảnh vì một chương trình trên đó đang chờ ổ đĩa. Nó có thể làm việc "
+"khác."
+
+#: crates/mc-ui/src/win10/cpu.rs:532
+msgid "Solid: interrupts. Dashed: work left by them."
+msgstr "Nét liền: ngắt. Nét đứt: việc chúng để lại."
+
+#: crates/mc-ui/src/win10/cpu.rs:533
+msgid "How often the cores changed from one task to another."
+msgstr "Tần suất các nhân chuyển từ tác vụ này sang tác vụ khác."
+
+#: crates/mc-ui/src/win10/cpu.rs:535
+msgid ""
+"Tasks that were ready to run but had no core, on average over the last "
+"second. Above zero for long: there are more busy tasks than cores."
+msgstr ""
+"Các tác vụ sẵn sàng chạy nhưng không có nhân, trung bình trong giây vừa qua. "
+"Lâu trên không: số tác vụ bận nhiều hơn số nhân."
+
+#: crates/mc-ui/src/win10/cpu.rs:537
+msgid ""
+"Share of the time in which at least one task was ready but waited for a core."
+msgstr "Phần thời gian có ít nhất một tác vụ sẵn sàng nhưng phải chờ nhân."
+
+#: crates/mc-ui/src/win10/cpu.rs:564
+msgid "Interrupts / work left by them"
+msgstr "Ngắt / việc để lại"
+
+#: crates/mc-ui/src/win10/cpu.rs:566
+msgid "Tasks waiting for a core"
+msgstr "Tác vụ đang chờ nhân"
+
+#: crates/mc-ui/src/win10/cpu.rs:567
+msgid "Time with somebody waiting for a core"
+msgstr "Thời gian có tác vụ chờ nhân"
+
+#: crates/mc-ui/src/win10/cpu.rs:592
+msgid "What each core does, % of its time"
+msgstr "Mỗi nhân làm gì, % thời gian của nó"
+
+#: crates/mc-ui/src/win10/cpu.rs:602
+msgid "Programs that change tasks most often"
+msgstr "Chương trình chuyển tác vụ nhiều nhất"
+
+#: crates/mc-ui/src/win10/cpu.rs:603
+msgid "Programs that wait for a core most"
+msgstr "Chương trình chờ nhân nhiều nhất"
+
+#: crates/mc-ui/src/win10/cpu.rs:613
+msgid "Interrupts per second on each core"
+msgstr "Số ngắt mỗi giây trên từng nhân"
+
+#: crates/mc-ui/src/win10/cpu.rs:614
+msgid "Orange: many"
+msgstr "Cam: nhiều"
+
+#: crates/mc-ui/src/win10/cpu.rs:743
+#, rust-format
+msgid "Core {}: {}"
+msgstr "Nhân {}: {}"
+
+#: crates/mc-ui/src/win10/cpu.rs:757
+msgid "None"
+msgstr "Không có"
+
+#: crates/mc-ui/src/win10/cpu.rs:793
+#, rust-format
+msgid "PCI device {}"
+msgstr "Thiết bị PCI {}"
+
+#: crates/mc-ui/src/win10/cpu.rs:794
+#, rust-format
+msgid "Interrupt {}"
+msgstr "Ngắt {}"
+
+#: crates/mc-ui/src/win10/cpu.rs:795 crates/mc-ui/src/win10/cpu.rs:797
+#, rust-format
+msgid "Name in the kernel: {}"
+msgstr "Tên trong hệ thống: {}"
 
 #: crates/mc-ui/src/win10/details.rs:129
 msgid "Sleeping"

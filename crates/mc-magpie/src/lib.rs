@@ -44,6 +44,7 @@ mod slot;
 pub mod sockets;
 mod spd;
 mod synthetic;
+pub mod task_scheduling;
 pub mod users;
 
 pub use client::{
@@ -61,7 +62,7 @@ pub use magpie_types::apps::icon::Icon;
 pub use service_impact::{ServiceAction, ServiceImpact, ServiceTarget};
 pub use slot::LatestSlot;
 pub use spd::SpdEeprom;
-pub use synthetic::{synthetic_readings, synthetic_series};
+pub use synthetic::{synthetic_cpu_activity, synthetic_readings, synthetic_series};
 
 pub type Pid = u32;
 

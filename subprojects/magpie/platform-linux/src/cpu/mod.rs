@@ -25,6 +25,7 @@ use crate::cpu_count;
 use power_draw::PowerDraw;
 use ticks::Ticks;
 
+mod activity;
 mod cache;
 #[allow(clippy::module_inception)]
 mod cpu;
@@ -41,6 +42,7 @@ pub struct CpuCache {
     core_ticks_prev: Vec<Ticks>,
     core_ids_prev: Vec<u32>,
     power_draw: Option<PowerDraw>,
+    activity: activity::Reader,
 
     refresh_fn: fn(&mut Self),
 }
@@ -81,6 +83,8 @@ impl CpuCache {
             log::error!("Failed to read /proc/stat: {e}");
             String::new()
         });
+
+        info.activity = (!proc_stat.is_empty()).then(|| self.activity.read(&proc_stat));
 
         let mut line_iter = proc_stat
             .lines()
@@ -169,6 +173,7 @@ impl magpie_platform::cpu::CpuCache for CpuCache {
             core_ticks_prev: core_ticks,
             core_ids_prev: vec![],
             power_draw: PowerDraw::default(),
+            activity: activity::Reader::default(),
 
             refresh_fn: Self::update_static_info,
         };

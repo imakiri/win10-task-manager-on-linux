@@ -12,6 +12,9 @@ fn main() {
         .field_attribute(".magpie.memory.Memory.swap_devices", "#[serde(default)]")
         .field_attribute(".magpie.memory.Memory.zswap_enabled", "#[serde(default)]")
         .field_attribute(".magpie.memory.Memory.zones", "#[serde(default)]")
+        .field_attribute(".magpie.cpu.CpuActivity.cpus", "#[serde(default)]")
+        .field_attribute(".magpie.cpu.CpuActivity.sources", "#[serde(default)]")
+        .field_attribute(".magpie.cpu.CpuActivity.ticks", "#[serde(default)]")
         .field_attribute(
             ".magpie.disks.DisksResponse.DiskList.smart_data",
             "#[serde(default)]",

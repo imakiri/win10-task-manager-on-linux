@@ -154,6 +154,17 @@ pub const MEMORY_TAB_FACT_H: f32 = 18.;
 pub const MEMORY_TAB_ZONE_W: f32 = 124.;
 pub const MEMORY_TAB_HISTORY_H: f32 = 132.;
 
+/// Own: CPU tab, tables with a column for every core
+pub const CPU_TAB_LABEL_W: f32 = 186.;
+/// Sum over the cores, right of the label
+pub const CPU_TAB_TOTAL_W: f32 = 48.;
+pub const CPU_TAB_ROW_H: f32 = 19.;
+/// Title of a group of rows; the first one shares its line with the core numbers
+pub const CPU_TAB_GROUP_H: f32 = 18.;
+pub const CPU_TAB_GROUP_GAP: f32 = 8.;
+/// Length of the lists of programs
+pub const CPU_TAB_TOP_ROWS: usize = 6;
+
 /// Own metadata adaptation, shared by System and the overflow popup.
 pub const METADATA_VALUE_GAP: f32 = 12.;
 pub const METADATA_MORE_W: f32 = 100.;

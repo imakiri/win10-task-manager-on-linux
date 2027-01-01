@@ -24,6 +24,8 @@
 use std::collections::HashMap;
 
 use magpie_types::battery::{Battery, HistoryPoint};
+use magpie_types::cpu::CpuTicks;
+use magpie_types::cpu::{interrupt_source::Kind as InterruptKind, CpuActivity, InterruptSource};
 use magpie_types::disks::{Disk, DiskKind, PartitionInfo, SmartInterface};
 use magpie_types::fan::{Fan, HwmonChip, TemperatureSensor};
 use magpie_types::gpus::{ApiVersion, Gpu};
@@ -92,10 +94,128 @@ fn synthetic_memory_events(step: usize) -> MemoryEvents {
     }
 }
 
+/// Interrupts since boot, one second per step: each device on its own core, the kernel's own ones
+/// on all of them.
+pub fn synthetic_cpu_activity(step: usize, cpus: u32) -> CpuActivity {
+    let sum = |period: f32, phase: f32, lo: f32, hi: f32| -> u64 {
+        (0..=step)
+            .map(|s| wave(s, period, phase, lo, hi).max(0.) as u64)
+            .sum()
+    };
+    let source =
+        |kind, id: &str, name: &str, class: Option<u32>, per_cpu: Vec<u64>| InterruptSource {
+            kind: kind as i32,
+            id: id.into(),
+            name: name.into(),
+            pci_address: class.map(|_| id.into()),
+            pci_class: class,
+            per_cpu,
+        };
+    let on = |cpu: u32, count: u64| -> Vec<u64> {
+        let here = |id| if id == cpu % cpus { count } else { 0 };
+        (0..cpus).map(here).collect()
+    };
+    let everywhere = |lo: f32, hi: f32| -> Vec<u64> {
+        (0..cpus).map(|cpu| sum(13., cpu as f32, lo, hi)).collect()
+    };
+    use InterruptKind::{Deferred, Device, Kernel};
+    CpuActivity {
+        sampled_us: step as u64 * 1_000_000,
+        cpus: (0..cpus).collect(),
+        sources: vec![
+            source(Device, "1", "i8042", None, on(3, sum(29., 0., -8., 9.))),
+            source(
+                Device,
+                "0000:07:00.0",
+                "nvme0",
+                Some(0x010802),
+                everywhere(-30., 60.),
+            ),
+            source(
+                Device,
+                "0000:10:00.0",
+                "xhci_hcd",
+                Some(0x0c0330),
+                on(1, sum(19., 0., 900., 1200.)),
+            ),
+            source(
+                Device,
+                "0000:12:00.4",
+                "xhci_hcd",
+                Some(0x0c0330),
+                on(2, sum(23., 1., 0., 40.)),
+            ),
+            source(
+                Device,
+                "0000:0e:00.0",
+                "eth0",
+                Some(0x020000),
+                on(5, sum(17., 2., 20., 14_000.)),
+            ),
+            source(
+                Device,
+                "0000:03:00.0",
+                "amdgpu",
+                Some(0x030000),
+                on(6, sum(11., 0., 60., 480.)),
+            ),
+            source(
+                Kernel,
+                "LOC",
+                "Local timer interrupts",
+                None,
+                everywhere(300., 1000.),
+            ),
+            source(
+                Kernel,
+                "RES",
+                "Rescheduling interrupts",
+                None,
+                everywhere(5., 90.),
+            ),
+            source(
+                Kernel,
+                "CAL",
+                "Function call interrupts",
+                None,
+                everywhere(200., 900.),
+            ),
+            source(Kernel, "TLB", "TLB shootdowns", None, everywhere(-20., 30.)),
+            source(Deferred, "TIMER", "TIMER", None, everywhere(5., 90.)),
+            source(
+                Deferred,
+                "NET_RX",
+                "NET_RX",
+                None,
+                on(5, sum(17., 2., 10., 9_000.)),
+            ),
+            source(Deferred, "BLOCK", "BLOCK", None, everywhere(-10., 30.)),
+            source(Deferred, "SCHED", "SCHED", None, everywhere(20., 200.)),
+            source(Deferred, "RCU", "RCU", None, everywhere(40., 260.)),
+        ],
+        irq_ticks: Some(sum(17., 2., 2., 9.)),
+        softirq_ticks: Some(sum(17., 2., 1., 25.)),
+        total_ticks: Some((step as u64 + 1) * 100 * u64::from(cpus)),
+        context_switches: Some(sum(21., 0., 9_000., 42_000.)),
+        run_delay_ns: Some(sum(21., 0., 5e7, 2.6e9)),
+        timeslices: Some(sum(21., 0., 5_000., 21_000.)),
+        pressure_some_us: Some(sum(21., 0., 0., 300_000.)),
+        ticks: (0..cpus)
+            .map(|cpu| CpuTicks {
+                programs: sum(17., cpu as f32, 2., 70.),
+                kernel: sum(13., cpu as f32, 1., 14.),
+                interrupts: if cpu == 5 { sum(17., 2., 0., 12.) } else { 0 },
+                io_wait: sum(23., cpu as f32, -6., 9.),
+                total: (step as u64 + 1) * 100,
+            })
+            .collect(),
+    }
+}
+
 /// `process_count` controls the size of the process tree (for table benchmarks).
 pub fn synthetic_readings(step: usize, process_count: usize) -> Readings {
     let mut r = Readings::new();
-    let cores = 8;
+    let cores = 8_u32;
 
     r.cpu.name = Some("Synthetic CPU 8-Core".into());
     r.cpu.socket_count = Some(1);
@@ -120,6 +240,7 @@ pub fn synthetic_readings(step: usize, process_count: usize) -> Readings {
     r.cpu.frequency_driver = Some("amd-pstate-epp".into());
     r.cpu.frequency_governor = Some("powersave".into());
     r.cpu.power_draw_w = Some(wave(step, 13., 2., 5., 35.));
+    r.cpu.activity = Some(synthetic_cpu_activity(step, cores));
 
     let gib = 1024u64 * 1024 * 1024;
     let mib = 1024u64 * 1024;
@@ -448,6 +569,15 @@ pub fn synthetic_readings(step: usize, process_count: usize) -> Readings {
         );
     }
     r.running_processes.insert(1, init);
+    let scheduling = r.running_processes.keys().map(|&pid| {
+        let rank = pid.saturating_sub(99) as f32;
+        let rates = crate::task_scheduling::TaskScheduling {
+            runs_per_second: f64::from(wave(step, 15., rank, 4_000., 9_000.) / rank.max(1.)),
+            waiting: f64::from(wave(step, 21., rank, 0., 0.3) / (21. - rank).abs().max(1.)),
+        };
+        (pid, rates)
+    });
+    r.process_scheduling = Some(scheduling.collect());
     r.host.name = "synthetic".into();
     for &pid in r.running_processes.keys() {
         let user = if pid == 1 { "root" } else { "user" };
