@@ -147,6 +147,10 @@ pub struct EventRates {
     pub thp_fault_fallback: Option<f64>,
     pub swap_in_bytes: Option<f64>,
     pub swap_out_bytes: Option<f64>,
+    /// Files read again after they were dropped from the cache
+    pub refault_bytes: Option<f64>,
+    /// The part of them that was in active use when dropped
+    pub refault_active_bytes: Option<f64>,
     /// Share of the time in which some / all runnable tasks waited for memory, 0 to 1
     pub pressure_some: Option<f64>,
     pub pressure_full: Option<f64>,
@@ -195,6 +199,8 @@ impl EventMeter {
             thp_fault_fallback: per_second(now.thp_fault_fallback, last.thp_fault_fallback),
             swap_in_bytes: bytes(now.pswpin, last.pswpin),
             swap_out_bytes: bytes(now.pswpout, last.pswpout),
+            refault_bytes: bytes(now.refault_file, last.refault_file),
+            refault_active_bytes: bytes(now.refault_file_active, last.refault_file_active),
             pressure_some: share(now.pressure_some_us, last.pressure_some_us),
             pressure_full: share(now.pressure_full_us, last.pressure_full_us),
         })
@@ -306,6 +312,7 @@ mod tests {
                 sampled_us,
                 compact_stall: stalls,
                 pswpout: Some(swapped),
+                refault_file: Some(swapped * 2),
                 pressure_some_us: Some(waited),
                 ..Default::default()
             }),
@@ -319,6 +326,8 @@ mod tests {
         };
         assert_eq!(rates.compact_stall, Some(10.));
         assert_eq!(rates.swap_out_bytes, Some(MIB as f64));
+        assert_eq!(rates.refault_bytes, Some(2. * MIB as f64));
+        assert_eq!(rates.refault_active_bytes, None, "not reported");
         assert_eq!(rates.pressure_some, Some(0.25));
         assert_eq!(rates.allocstall, None, "not reported");
         assert_eq!(

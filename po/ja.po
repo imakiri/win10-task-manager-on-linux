@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: missioncenter\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 20:35+0000\n"
+"POT-Creation-Date: 2027-01-01 20:39+0000\n"
 "PO-Revision-Date: 2026-08-21 02:52+0000\n"
 "Last-Translator: Dacchiii <dacchihii@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/mission-center/"
@@ -243,7 +243,7 @@ msgstr "zram アロケーターのメモリ"
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
 #: crates/mc-ui/src/win10/cpu.rs:160 crates/mc-ui/src/win10/cpu.rs:167
 #: crates/mc-ui/src/win10/cpu.rs:179 crates/mc-ui/src/win10/details.rs:133
-#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:232
+#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:236
 msgid "Unknown"
 msgstr "不明"
 
@@ -539,7 +539,7 @@ msgstr ""
 "動作します。再起動後もアクセスを維持するにはサービスをインストールしてくださ"
 "い。"
 
-#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:402
+#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:406
 msgid "Off"
 msgstr "オフ"
 
@@ -628,7 +628,7 @@ msgstr "サービス"
 #: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
 #: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
 #: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
-#: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
+#: crates/mc-ui/src/win10/memory.rs:498 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "メモリ"
 
@@ -2884,58 +2884,58 @@ msgstr "{} 以上"
 msgid "{} to {}"
 msgstr "{}～{}"
 
-#: crates/mc-ui/src/win10/memory.rs:241 crates/mc-ui/src/win10/memory.rs:314
-#: crates/mc-ui/src/win10/memory.rs:316 crates/mc-ui/src/win10/memory.rs:896
+#: crates/mc-ui/src/win10/memory.rs:245 crates/mc-ui/src/win10/memory.rs:318
+#: crates/mc-ui/src/win10/memory.rs:320 crates/mc-ui/src/win10/memory.rs:915
 msgid "Free"
 msgstr "空き"
 
-#: crates/mc-ui/src/win10/memory.rs:243
+#: crates/mc-ui/src/win10/memory.rs:247
 #, rust-format
 msgid "Free in blocks of {} or more"
 msgstr "{} 以上のブロックの空き"
 
-#: crates/mc-ui/src/win10/memory.rs:249
+#: crates/mc-ui/src/win10/memory.rs:253
 #, rust-format
 msgid "Available for a request of {}"
 msgstr "{} の要求に利用可能"
 
-#: crates/mc-ui/src/win10/memory.rs:253 crates/mc-ui/src/win10/memory.rs:594
+#: crates/mc-ui/src/win10/memory.rs:257 crates/mc-ui/src/win10/memory.rs:609
 msgid "Time spent waiting for memory"
 msgstr "メモリの待ち時間"
 
-#: crates/mc-ui/src/win10/memory.rs:264
+#: crates/mc-ui/src/win10/memory.rs:268
 msgid "Other"
 msgstr "その他"
 
-#: crates/mc-ui/src/win10/memory.rs:266
+#: crates/mc-ui/src/win10/memory.rs:270
 msgid "Programs, the kernel and everything not listed separately."
 msgstr "プログラム、カーネル、および個別に表示されていないすべてのもの。"
 
-#: crates/mc-ui/src/win10/memory.rs:269
+#: crates/mc-ui/src/win10/memory.rs:273
 msgid "Cache"
 msgstr "キャッシュ"
 
-#: crates/mc-ui/src/win10/memory.rs:271
+#: crates/mc-ui/src/win10/memory.rs:275
 msgid "Files kept in memory. The kernel can take most of it back at once."
 msgstr "メモリに保持されているファイル。カーネルは大部分をすぐに回収できます。"
 
-#: crates/mc-ui/src/win10/memory.rs:274
+#: crates/mc-ui/src/win10/memory.rs:278
 msgid "Shared"
 msgstr "共有"
 
-#: crates/mc-ui/src/win10/memory.rs:276
+#: crates/mc-ui/src/win10/memory.rs:280
 msgid "Shared memory, including files in tmpfs."
 msgstr "tmpfs のファイルを含む共有メモリ。"
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buff"
 msgstr "バッファー"
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buffers of block devices."
 msgstr "ブロックデバイスのバッファー。"
 
-#: crates/mc-ui/src/win10/memory.rs:302
+#: crates/mc-ui/src/win10/memory.rs:306
 #, rust-format
 msgid ""
 "Free in blocks of {}: {}\n"
@@ -2946,7 +2946,7 @@ msgstr ""
 "\n"
 "空きメモリの合計: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:334
+#: crates/mc-ui/src/win10/memory.rs:338
 #, rust-format
 msgid ""
 "Free blocks of {}: {}\n"
@@ -2955,7 +2955,7 @@ msgstr ""
 "{} の空きブロック: {}\n"
 "合計: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:364
+#: crates/mc-ui/src/win10/memory.rs:368
 #, rust-format
 msgid ""
 "Zone {} of node {}. A request is served from one zone, so the zones do not "
@@ -2964,24 +2964,24 @@ msgstr ""
 "ゾーン {} (ノード {})。要求は 1 つのゾーンから満たされるため、ゾーンの値は合"
 "算できません。"
 
-#: crates/mc-ui/src/win10/memory.rs:371
+#: crates/mc-ui/src/win10/memory.rs:375
 #, rust-format
 msgid "{} of its free memory is in blocks of {} or more"
 msgstr "このゾーンの空きメモリの {} は {} 以上のブロックにあります"
 
-#: crates/mc-ui/src/win10/memory.rs:388
+#: crates/mc-ui/src/win10/memory.rs:392
 msgid "Compactions since start (succeeded / failed):"
 msgstr "起動後のコンパクション (成功 / 失敗):"
 
-#: crates/mc-ui/src/win10/memory.rs:396
+#: crates/mc-ui/src/win10/memory.rs:400
 msgid "Huge pages replaced by small ones:"
 msgstr "小さいページに置き換えられたヒュージページ:"
 
-#: crates/mc-ui/src/win10/memory.rs:400
+#: crates/mc-ui/src/win10/memory.rs:404
 msgid "Background compaction (0 to 100):"
 msgstr "バックグラウンドのコンパクション (0～100):"
 
-#: crates/mc-ui/src/win10/memory.rs:435
+#: crates/mc-ui/src/win10/memory.rs:447
 msgid ""
 "How often a program had to wait while the kernel moved pages together to get "
 "a large block. This is the harm done by fragmentation."
@@ -2989,7 +2989,7 @@ msgstr ""
 "大きなブロックを得るためにカーネルがページを詰めている間、プログラムが待たさ"
 "れた頻度。これが断片化による害です。"
 
-#: crates/mc-ui/src/win10/memory.rs:438
+#: crates/mc-ui/src/win10/memory.rs:450
 msgid ""
 "How often a program had to wait while the kernel freed memory for it. This "
 "happens when memory is short, with or without fragmentation."
@@ -2997,7 +2997,7 @@ msgstr ""
 "カーネルがメモリを解放している間、プログラムが待たされた頻度。断片化の有無に"
 "かかわらず、メモリ不足のときに起こります。"
 
-#: crates/mc-ui/src/win10/memory.rs:441
+#: crates/mc-ui/src/win10/memory.rs:453
 msgid ""
 "Share of the time in which programs waited for memory.\n"
 "Solid: at least one program waited. Dashed: all of them did."
@@ -3005,65 +3005,78 @@ msgstr ""
 "プログラムがメモリを待っていた時間の割合。\n"
 "実線: 少なくとも 1 つのプログラムが待機。破線: すべてが待機。"
 
-#: crates/mc-ui/src/win10/memory.rs:443
+#: crates/mc-ui/src/win10/memory.rs:455
 msgid "Solid: read from swap. Dashed: written to swap."
 msgstr "実線: スワップからの読み取り。破線: スワップへの書き込み。"
 
+#: crates/mc-ui/src/win10/memory.rs:457
+msgid ""
+"Files the kernel dropped from memory and soon had to read again. Much of it "
+"for long: memory is too small for the files in use.\n"
+"Solid: all of them. Dashed: those in active use when dropped."
+msgstr ""
+"カーネルがメモリから外し、すぐに読み直す必要があったファイル。長く多い場合、使用中のファイルに対してメモリが不足しています。\n"
+"実線: すべて。破線: 外したときに使用中だったもの。"
+
 #. What RAM is taken by, the free part shaded by block size
-#: crates/mc-ui/src/win10/memory.rs:491
+#: crates/mc-ui/src/win10/memory.rs:506
 #: crates/mc-ui/src/win10/performance.rs:2644
 msgid "Physical memory composition"
 msgstr "物理メモリの構成"
 
-#: crates/mc-ui/src/win10/memory.rs:501
+#: crates/mc-ui/src/win10/memory.rs:516
 msgid "Free in blocks of:"
 msgstr "空きブロックのサイズ:"
 
-#: crates/mc-ui/src/win10/memory.rs:536
+#: crates/mc-ui/src/win10/memory.rs:551
 msgid "Free memory by block size"
 msgstr "ブロックサイズ別の空きメモリ"
 
-#: crates/mc-ui/src/win10/memory.rs:541
+#: crates/mc-ui/src/win10/memory.rs:556
 msgid "Free memory available for a request of"
 msgstr "次のサイズの要求に利用可能な空きメモリ"
 
-#: crates/mc-ui/src/win10/memory.rs:563
+#: crates/mc-ui/src/win10/memory.rs:578
 #, rust-format
 msgid "Free memory by block size over {}"
 msgstr "ブロックサイズ別の空きメモリ ({})"
 
-#: crates/mc-ui/src/win10/memory.rs:567
+#: crates/mc-ui/src/win10/memory.rs:582
 #, rust-format
 msgid "Available for a request of this size over {}"
 msgstr "このサイズの要求に利用可能 ({})"
 
 #. The note gives way to the title in a narrow window
-#: crates/mc-ui/src/win10/memory.rs:571
+#: crates/mc-ui/src/win10/memory.rs:586
 msgid "Orange: little available"
 msgstr "オレンジ: 利用可能分が少ない"
 
-#: crates/mc-ui/src/win10/memory.rs:592
+#: crates/mc-ui/src/win10/memory.rs:607
 msgid "Waits for memory compaction"
 msgstr "メモリコンパクションの待ち"
 
-#: crates/mc-ui/src/win10/memory.rs:593
+#: crates/mc-ui/src/win10/memory.rs:608
 msgid "Waits for memory to be freed"
 msgstr "メモリ解放の待ち"
 
-#: crates/mc-ui/src/win10/memory.rs:595
+#: crates/mc-ui/src/win10/memory.rs:610
 msgid "Swap in / out"
 msgstr "スワップイン / アウト"
 
-#: crates/mc-ui/src/win10/memory.rs:686
+#: crates/mc-ui/src/win10/memory.rs:611
+msgid "Cache read from a disk again / in active use"
+msgstr "ディスクから再度読み取ったキャッシュ / 使用中だった分"
+
+#: crates/mc-ui/src/win10/memory.rs:705
 #, rust-format
 msgid "{} of the free memory was in blocks of {} or more"
 msgstr "空きメモリの {} は {} 以上のブロックにありました"
 
-#: crates/mc-ui/src/win10/memory.rs:800
+#: crates/mc-ui/src/win10/memory.rs:819
 msgid "The kernel does not report free blocks"
 msgstr "カーネルは空きブロックを報告していません"
 
-#: crates/mc-ui/src/win10/memory.rs:887
+#: crates/mc-ui/src/win10/memory.rs:906
 msgid "Zone"
 msgstr "ゾーン"
 

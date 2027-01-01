@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: missioncenter\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 20:35+0000\n"
+"POT-Creation-Date: 2027-01-01 20:39+0000\n"
 "PO-Revision-Date: 2026-09-07 15:13+0000\n"
 "Last-Translator: Cabbar Hayıroğlu <halil48efe@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/mission-center/"
@@ -249,7 +249,7 @@ msgstr "Zram ayırıcı belleği"
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
 #: crates/mc-ui/src/win10/cpu.rs:160 crates/mc-ui/src/win10/cpu.rs:167
 #: crates/mc-ui/src/win10/cpu.rs:179 crates/mc-ui/src/win10/details.rs:133
-#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:232
+#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:236
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
@@ -536,7 +536,7 @@ msgstr ""
 "Kurulu bir hizmet olmadan yardımcı program yalnızca Görev Yöneticisi "
 "kapanana dek çalışır. Yeniden başlatmalarda kalıcı erişim için hizmeti kurun."
 
-#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:402
+#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:406
 msgid "Off"
 msgstr "Kapalı"
 
@@ -625,7 +625,7 @@ msgstr "Hizmetler"
 #: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
 #: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
 #: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
-#: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
+#: crates/mc-ui/src/win10/memory.rs:498 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "Bellek"
 
@@ -2888,58 +2888,58 @@ msgstr "{} ve üzeri"
 msgid "{} to {}"
 msgstr "{} - {}"
 
-#: crates/mc-ui/src/win10/memory.rs:241 crates/mc-ui/src/win10/memory.rs:314
-#: crates/mc-ui/src/win10/memory.rs:316 crates/mc-ui/src/win10/memory.rs:896
+#: crates/mc-ui/src/win10/memory.rs:245 crates/mc-ui/src/win10/memory.rs:318
+#: crates/mc-ui/src/win10/memory.rs:320 crates/mc-ui/src/win10/memory.rs:915
 msgid "Free"
 msgstr "Boş"
 
-#: crates/mc-ui/src/win10/memory.rs:243
+#: crates/mc-ui/src/win10/memory.rs:247
 #, rust-format
 msgid "Free in blocks of {} or more"
 msgstr "{} ve üzeri bloklarda boş"
 
-#: crates/mc-ui/src/win10/memory.rs:249
+#: crates/mc-ui/src/win10/memory.rs:253
 #, rust-format
 msgid "Available for a request of {}"
 msgstr "{} isteği için kullanılabilir"
 
-#: crates/mc-ui/src/win10/memory.rs:253 crates/mc-ui/src/win10/memory.rs:594
+#: crates/mc-ui/src/win10/memory.rs:257 crates/mc-ui/src/win10/memory.rs:609
 msgid "Time spent waiting for memory"
 msgstr "Bellek bekleme süresi"
 
-#: crates/mc-ui/src/win10/memory.rs:264
+#: crates/mc-ui/src/win10/memory.rs:268
 msgid "Other"
 msgstr "Diğer"
 
-#: crates/mc-ui/src/win10/memory.rs:266
+#: crates/mc-ui/src/win10/memory.rs:270
 msgid "Programs, the kernel and everything not listed separately."
 msgstr "Programlar, çekirdek ve ayrıca listelenmeyen her şey."
 
-#: crates/mc-ui/src/win10/memory.rs:269
+#: crates/mc-ui/src/win10/memory.rs:273
 msgid "Cache"
 msgstr "Önbellek"
 
-#: crates/mc-ui/src/win10/memory.rs:271
+#: crates/mc-ui/src/win10/memory.rs:275
 msgid "Files kept in memory. The kernel can take most of it back at once."
 msgstr "Bellekte tutulan dosyalar. Çekirdek çoğunu hemen geri alabilir."
 
-#: crates/mc-ui/src/win10/memory.rs:274
+#: crates/mc-ui/src/win10/memory.rs:278
 msgid "Shared"
 msgstr "Paylaşılan"
 
-#: crates/mc-ui/src/win10/memory.rs:276
+#: crates/mc-ui/src/win10/memory.rs:280
 msgid "Shared memory, including files in tmpfs."
 msgstr "tmpfs içindeki dosyalar dahil paylaşılan bellek."
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buff"
 msgstr "Arabellekler"
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buffers of block devices."
 msgstr "Blok aygıtlarının arabellekleri."
 
-#: crates/mc-ui/src/win10/memory.rs:302
+#: crates/mc-ui/src/win10/memory.rs:306
 #, rust-format
 msgid ""
 "Free in blocks of {}: {}\n"
@@ -2950,7 +2950,7 @@ msgstr ""
 "\n"
 "Toplam boş bellek: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:334
+#: crates/mc-ui/src/win10/memory.rs:338
 #, rust-format
 msgid ""
 "Free blocks of {}: {}\n"
@@ -2959,7 +2959,7 @@ msgstr ""
 "{} boyutundaki boş bloklar: {}\n"
 "Toplam: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:364
+#: crates/mc-ui/src/win10/memory.rs:368
 #, rust-format
 msgid ""
 "Zone {} of node {}. A request is served from one zone, so the zones do not "
@@ -2968,24 +2968,24 @@ msgstr ""
 "Bölge {}, düğüm {}. Bir istek tek bir bölgeden karşılanır, bu yüzden "
 "bölgeler toplanmaz."
 
-#: crates/mc-ui/src/win10/memory.rs:371
+#: crates/mc-ui/src/win10/memory.rs:375
 #, rust-format
 msgid "{} of its free memory is in blocks of {} or more"
 msgstr "Boş belleğinin {} kadarı {} ve üzeri bloklarda"
 
-#: crates/mc-ui/src/win10/memory.rs:388
+#: crates/mc-ui/src/win10/memory.rs:392
 msgid "Compactions since start (succeeded / failed):"
 msgstr "Başlangıçtan beri sıkıştırmalar (başarılı / başarısız):"
 
-#: crates/mc-ui/src/win10/memory.rs:396
+#: crates/mc-ui/src/win10/memory.rs:400
 msgid "Huge pages replaced by small ones:"
 msgstr "Küçükleriyle değiştirilen büyük sayfalar:"
 
-#: crates/mc-ui/src/win10/memory.rs:400
+#: crates/mc-ui/src/win10/memory.rs:404
 msgid "Background compaction (0 to 100):"
 msgstr "Arka planda sıkıştırma (0 - 100):"
 
-#: crates/mc-ui/src/win10/memory.rs:435
+#: crates/mc-ui/src/win10/memory.rs:447
 msgid ""
 "How often a program had to wait while the kernel moved pages together to get "
 "a large block. This is the harm done by fragmentation."
@@ -2993,7 +2993,7 @@ msgstr ""
 "Çekirdek büyük bir blok elde etmek için sayfaları bir araya getirirken bir "
 "programın ne sıklıkta beklediği. Parçalanmanın verdiği zarar budur."
 
-#: crates/mc-ui/src/win10/memory.rs:438
+#: crates/mc-ui/src/win10/memory.rs:450
 msgid ""
 "How often a program had to wait while the kernel freed memory for it. This "
 "happens when memory is short, with or without fragmentation."
@@ -3001,7 +3001,7 @@ msgstr ""
 "Çekirdek bir program için bellek boşaltırken programın ne sıklıkta "
 "beklediği. Parçalanma olsun ya da olmasın, bellek yetersiz kaldığında olur."
 
-#: crates/mc-ui/src/win10/memory.rs:441
+#: crates/mc-ui/src/win10/memory.rs:453
 msgid ""
 "Share of the time in which programs waited for memory.\n"
 "Solid: at least one program waited. Dashed: all of them did."
@@ -3009,65 +3009,78 @@ msgstr ""
 "Programların bellek beklediği sürenin oranı.\n"
 "Düz çizgi: en az bir program bekledi. Kesikli çizgi: hepsi bekledi."
 
-#: crates/mc-ui/src/win10/memory.rs:443
+#: crates/mc-ui/src/win10/memory.rs:455
 msgid "Solid: read from swap. Dashed: written to swap."
 msgstr "Düz çizgi: takastan okunan. Kesikli çizgi: takasa yazılan."
 
+#: crates/mc-ui/src/win10/memory.rs:457
+msgid ""
+"Files the kernel dropped from memory and soon had to read again. Much of it "
+"for long: memory is too small for the files in use.\n"
+"Solid: all of them. Dashed: those in active use when dropped."
+msgstr ""
+"Sistemin bellekten attığı ve kısa süre sonra yeniden okumak zorunda kaldığı dosyalar. Uzun süre çoksa bellek, kullanılan dosyalar için küçük.\n"
+"Düz: tümü. Kesikli: atıldığında etkin kullanılanlar."
+
 #. What RAM is taken by, the free part shaded by block size
-#: crates/mc-ui/src/win10/memory.rs:491
+#: crates/mc-ui/src/win10/memory.rs:506
 #: crates/mc-ui/src/win10/performance.rs:2644
 msgid "Physical memory composition"
 msgstr "Fiziksel bellek bileşimi"
 
-#: crates/mc-ui/src/win10/memory.rs:501
+#: crates/mc-ui/src/win10/memory.rs:516
 msgid "Free in blocks of:"
 msgstr "Boş bloklar:"
 
-#: crates/mc-ui/src/win10/memory.rs:536
+#: crates/mc-ui/src/win10/memory.rs:551
 msgid "Free memory by block size"
 msgstr "Blok boyutuna göre boş bellek"
 
-#: crates/mc-ui/src/win10/memory.rs:541
+#: crates/mc-ui/src/win10/memory.rs:556
 msgid "Free memory available for a request of"
 msgstr "Şu boyutta bir istek için kullanılabilir boş bellek"
 
-#: crates/mc-ui/src/win10/memory.rs:563
+#: crates/mc-ui/src/win10/memory.rs:578
 #, rust-format
 msgid "Free memory by block size over {}"
 msgstr "Blok boyutuna göre boş bellek, {}"
 
-#: crates/mc-ui/src/win10/memory.rs:567
+#: crates/mc-ui/src/win10/memory.rs:582
 #, rust-format
 msgid "Available for a request of this size over {}"
 msgstr "Bu boyutta bir istek için kullanılabilir, {}"
 
 #. The note gives way to the title in a narrow window
-#: crates/mc-ui/src/win10/memory.rs:571
+#: crates/mc-ui/src/win10/memory.rs:586
 msgid "Orange: little available"
 msgstr "Turuncu: az kullanılabilir"
 
-#: crates/mc-ui/src/win10/memory.rs:592
+#: crates/mc-ui/src/win10/memory.rs:607
 msgid "Waits for memory compaction"
 msgstr "Bellek sıkıştırma beklemeleri"
 
-#: crates/mc-ui/src/win10/memory.rs:593
+#: crates/mc-ui/src/win10/memory.rs:608
 msgid "Waits for memory to be freed"
 msgstr "Bellek boşaltma beklemeleri"
 
-#: crates/mc-ui/src/win10/memory.rs:595
+#: crates/mc-ui/src/win10/memory.rs:610
 msgid "Swap in / out"
 msgstr "Takas giriş / çıkış"
 
-#: crates/mc-ui/src/win10/memory.rs:686
+#: crates/mc-ui/src/win10/memory.rs:611
+msgid "Cache read from a disk again / in active use"
+msgstr "Diskten yeniden okunan önbellek / etkin kullanılan"
+
+#: crates/mc-ui/src/win10/memory.rs:705
 #, rust-format
 msgid "{} of the free memory was in blocks of {} or more"
 msgstr "Boş belleğin {} kadarı {} ve üzeri bloklardaydı"
 
-#: crates/mc-ui/src/win10/memory.rs:800
+#: crates/mc-ui/src/win10/memory.rs:819
 msgid "The kernel does not report free blocks"
 msgstr "Çekirdek boş blokları bildirmiyor"
 
-#: crates/mc-ui/src/win10/memory.rs:887
+#: crates/mc-ui/src/win10/memory.rs:906
 msgid "Zone"
 msgstr "Bölge"
 

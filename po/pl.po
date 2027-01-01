@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: missioncenter\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 20:35+0000\n"
+"POT-Creation-Date: 2027-01-01 20:39+0000\n"
 "PO-Revision-Date: 2026-07-14 07:01+0000\n"
 "Last-Translator: NooB9496 <noob9496@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/mission-center/"
@@ -258,7 +258,7 @@ msgstr "Pamięć alokatora zram"
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
 #: crates/mc-ui/src/win10/cpu.rs:160 crates/mc-ui/src/win10/cpu.rs:167
 #: crates/mc-ui/src/win10/cpu.rs:179 crates/mc-ui/src/win10/details.rs:133
-#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:232
+#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:236
 msgid "Unknown"
 msgstr "Nieznane"
 
@@ -551,7 +551,7 @@ msgstr ""
 "Menedżera zadań. Zainstaluj usługę, aby zachować dostęp po ponownym "
 "uruchomieniu."
 
-#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:402
+#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:406
 msgid "Off"
 msgstr "Wył."
 
@@ -640,7 +640,7 @@ msgstr "Serwisy"
 #: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
 #: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
 #: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
-#: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
+#: crates/mc-ui/src/win10/memory.rs:498 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "Pamięć"
 
@@ -2910,58 +2910,58 @@ msgstr "{} i więcej"
 msgid "{} to {}"
 msgstr "od {} do {}"
 
-#: crates/mc-ui/src/win10/memory.rs:241 crates/mc-ui/src/win10/memory.rs:314
-#: crates/mc-ui/src/win10/memory.rs:316 crates/mc-ui/src/win10/memory.rs:896
+#: crates/mc-ui/src/win10/memory.rs:245 crates/mc-ui/src/win10/memory.rs:318
+#: crates/mc-ui/src/win10/memory.rs:320 crates/mc-ui/src/win10/memory.rs:915
 msgid "Free"
 msgstr "Wolna"
 
-#: crates/mc-ui/src/win10/memory.rs:243
+#: crates/mc-ui/src/win10/memory.rs:247
 #, rust-format
 msgid "Free in blocks of {} or more"
 msgstr "Wolna w blokach od {}"
 
-#: crates/mc-ui/src/win10/memory.rs:249
+#: crates/mc-ui/src/win10/memory.rs:253
 #, rust-format
 msgid "Available for a request of {}"
 msgstr "Dostępna dla żądania {}"
 
-#: crates/mc-ui/src/win10/memory.rs:253 crates/mc-ui/src/win10/memory.rs:594
+#: crates/mc-ui/src/win10/memory.rs:257 crates/mc-ui/src/win10/memory.rs:609
 msgid "Time spent waiting for memory"
 msgstr "Czas oczekiwania na pamięć"
 
-#: crates/mc-ui/src/win10/memory.rs:264
+#: crates/mc-ui/src/win10/memory.rs:268
 msgid "Other"
 msgstr "Inne"
 
-#: crates/mc-ui/src/win10/memory.rs:266
+#: crates/mc-ui/src/win10/memory.rs:270
 msgid "Programs, the kernel and everything not listed separately."
 msgstr "Programy, jądro i wszystko, czego nie wymieniono osobno."
 
-#: crates/mc-ui/src/win10/memory.rs:269
+#: crates/mc-ui/src/win10/memory.rs:273
 msgid "Cache"
 msgstr "Pamięć podręczna"
 
-#: crates/mc-ui/src/win10/memory.rs:271
+#: crates/mc-ui/src/win10/memory.rs:275
 msgid "Files kept in memory. The kernel can take most of it back at once."
 msgstr "Pliki przechowywane w pamięci. Większość jądro może odzyskać od razu."
 
-#: crates/mc-ui/src/win10/memory.rs:274
+#: crates/mc-ui/src/win10/memory.rs:278
 msgid "Shared"
 msgstr "Współdzielona"
 
-#: crates/mc-ui/src/win10/memory.rs:276
+#: crates/mc-ui/src/win10/memory.rs:280
 msgid "Shared memory, including files in tmpfs."
 msgstr "Pamięć współdzielona, w tym pliki w tmpfs."
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buff"
 msgstr "Bufory"
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buffers of block devices."
 msgstr "Bufory urządzeń blokowych."
 
-#: crates/mc-ui/src/win10/memory.rs:302
+#: crates/mc-ui/src/win10/memory.rs:306
 #, rust-format
 msgid ""
 "Free in blocks of {}: {}\n"
@@ -2972,7 +2972,7 @@ msgstr ""
 "\n"
 "Wolna pamięć łącznie: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:334
+#: crates/mc-ui/src/win10/memory.rs:338
 #, rust-format
 msgid ""
 "Free blocks of {}: {}\n"
@@ -2981,7 +2981,7 @@ msgstr ""
 "Wolne bloki po {}: {}\n"
 "Razem: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:364
+#: crates/mc-ui/src/win10/memory.rs:368
 #, rust-format
 msgid ""
 "Zone {} of node {}. A request is served from one zone, so the zones do not "
@@ -2990,24 +2990,24 @@ msgstr ""
 "Strefa {} węzła {}. Żądanie jest obsługiwane z jednej strefy, więc stref nie "
 "można sumować."
 
-#: crates/mc-ui/src/win10/memory.rs:371
+#: crates/mc-ui/src/win10/memory.rs:375
 #, rust-format
 msgid "{} of its free memory is in blocks of {} or more"
 msgstr "{} jej wolnej pamięci jest w blokach od {}"
 
-#: crates/mc-ui/src/win10/memory.rs:388
+#: crates/mc-ui/src/win10/memory.rs:392
 msgid "Compactions since start (succeeded / failed):"
 msgstr "Kompaktowania (udane / nieudane):"
 
-#: crates/mc-ui/src/win10/memory.rs:396
+#: crates/mc-ui/src/win10/memory.rs:400
 msgid "Huge pages replaced by small ones:"
 msgstr "Duże strony zastąpione małymi:"
 
-#: crates/mc-ui/src/win10/memory.rs:400
+#: crates/mc-ui/src/win10/memory.rs:404
 msgid "Background compaction (0 to 100):"
 msgstr "Kompaktowanie w tle (od 0 do 100):"
 
-#: crates/mc-ui/src/win10/memory.rs:435
+#: crates/mc-ui/src/win10/memory.rs:447
 msgid ""
 "How often a program had to wait while the kernel moved pages together to get "
 "a large block. This is the harm done by fragmentation."
@@ -3015,7 +3015,7 @@ msgstr ""
 "Jak często program musiał czekać, aż jądro zsunie strony, aby uzyskać duży "
 "blok. To szkoda wyrządzana przez fragmentację."
 
-#: crates/mc-ui/src/win10/memory.rs:438
+#: crates/mc-ui/src/win10/memory.rs:450
 msgid ""
 "How often a program had to wait while the kernel freed memory for it. This "
 "happens when memory is short, with or without fragmentation."
@@ -3023,7 +3023,7 @@ msgstr ""
 "Jak często program musiał czekać, aż jądro zwolni dla niego pamięć. Dzieje "
 "się tak przy braku pamięci, z fragmentacją lub bez niej."
 
-#: crates/mc-ui/src/win10/memory.rs:441
+#: crates/mc-ui/src/win10/memory.rs:453
 msgid ""
 "Share of the time in which programs waited for memory.\n"
 "Solid: at least one program waited. Dashed: all of them did."
@@ -3031,66 +3031,79 @@ msgstr ""
 "Część czasu, w której programy czekały na pamięć.\n"
 "Ciągła: czekał co najmniej jeden program. Przerywana: czekały wszystkie."
 
-#: crates/mc-ui/src/win10/memory.rs:443
+#: crates/mc-ui/src/win10/memory.rs:455
 msgid "Solid: read from swap. Dashed: written to swap."
 msgstr ""
 "Ciągła: odczyt z pamięci wymiany. Przerywana: zapis do pamięci wymiany."
 
+#: crates/mc-ui/src/win10/memory.rs:457
+msgid ""
+"Files the kernel dropped from memory and soon had to read again. Much of it "
+"for long: memory is too small for the files in use.\n"
+"Solid: all of them. Dashed: those in active use when dropped."
+msgstr ""
+"Pliki, które system usunął z pamięci i wkrótce musiał odczytać ponownie. Dużo przez dłuższy czas: pamięci jest za mało na używane pliki.\n"
+"Ciągła: wszystkie. Przerywana: aktywnie używane w chwili usunięcia."
+
 #. What RAM is taken by, the free part shaded by block size
-#: crates/mc-ui/src/win10/memory.rs:491
+#: crates/mc-ui/src/win10/memory.rs:506
 #: crates/mc-ui/src/win10/performance.rs:2644
 msgid "Physical memory composition"
 msgstr "Struktura pamięci fizycznej"
 
-#: crates/mc-ui/src/win10/memory.rs:501
+#: crates/mc-ui/src/win10/memory.rs:516
 msgid "Free in blocks of:"
 msgstr "Wolna w blokach:"
 
-#: crates/mc-ui/src/win10/memory.rs:536
+#: crates/mc-ui/src/win10/memory.rs:551
 msgid "Free memory by block size"
 msgstr "Wolna pamięć według rozmiaru bloku"
 
-#: crates/mc-ui/src/win10/memory.rs:541
+#: crates/mc-ui/src/win10/memory.rs:556
 msgid "Free memory available for a request of"
 msgstr "Wolna pamięć dostępna dla żądania"
 
-#: crates/mc-ui/src/win10/memory.rs:563
+#: crates/mc-ui/src/win10/memory.rs:578
 #, rust-format
 msgid "Free memory by block size over {}"
 msgstr "Wolna pamięć według rozmiaru bloku przez {}"
 
-#: crates/mc-ui/src/win10/memory.rs:567
+#: crates/mc-ui/src/win10/memory.rs:582
 #, rust-format
 msgid "Available for a request of this size over {}"
 msgstr "Dostępna dla żądania tego rozmiaru przez {}"
 
 #. The note gives way to the title in a narrow window
-#: crates/mc-ui/src/win10/memory.rs:571
+#: crates/mc-ui/src/win10/memory.rs:586
 msgid "Orange: little available"
 msgstr "Pomarańczowy: mało dostępnej"
 
-#: crates/mc-ui/src/win10/memory.rs:592
+#: crates/mc-ui/src/win10/memory.rs:607
 msgid "Waits for memory compaction"
 msgstr "Oczekiwania na kompaktowanie pamięci"
 
-#: crates/mc-ui/src/win10/memory.rs:593
+#: crates/mc-ui/src/win10/memory.rs:608
 msgid "Waits for memory to be freed"
 msgstr "Oczekiwania na zwolnienie pamięci"
 
-#: crates/mc-ui/src/win10/memory.rs:595
+#: crates/mc-ui/src/win10/memory.rs:610
 msgid "Swap in / out"
 msgstr "Wymiana: odczyt / zapis"
 
-#: crates/mc-ui/src/win10/memory.rs:686
+#: crates/mc-ui/src/win10/memory.rs:611
+msgid "Cache read from a disk again / in active use"
+msgstr "Pamięć podręczna ponownie czytana z dysku / aktywnie używana"
+
+#: crates/mc-ui/src/win10/memory.rs:705
 #, rust-format
 msgid "{} of the free memory was in blocks of {} or more"
 msgstr "{} wolnej pamięci było w blokach od {}"
 
-#: crates/mc-ui/src/win10/memory.rs:800
+#: crates/mc-ui/src/win10/memory.rs:819
 msgid "The kernel does not report free blocks"
 msgstr "Jądro nie podaje wolnych bloków"
 
-#: crates/mc-ui/src/win10/memory.rs:887
+#: crates/mc-ui/src/win10/memory.rs:906
 msgid "Zone"
 msgstr "Strefa"
 

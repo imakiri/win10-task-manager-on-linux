@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: missioncenter\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 20:35+0000\n"
+"POT-Creation-Date: 2027-01-01 20:39+0000\n"
 "PO-Revision-Date: 2026-08-01 07:01+0000\n"
 "Last-Translator: Doyoung Park <doyoungp.00@gmail.com>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/mission-center/"
@@ -243,7 +243,7 @@ msgstr "zram 할당자 메모리"
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
 #: crates/mc-ui/src/win10/cpu.rs:160 crates/mc-ui/src/win10/cpu.rs:167
 #: crates/mc-ui/src/win10/cpu.rs:179 crates/mc-ui/src/win10/details.rs:133
-#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:232
+#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:236
 msgid "Unknown"
 msgstr "알 수 없음"
 
@@ -529,7 +529,7 @@ msgstr ""
 "서비스가 설치되지 않은 경우 도우미는 작업 관리자를 닫을 때까지만 실행됩니다. "
 "다시 시작한 후에도 액세스하려면 서비스를 설치하세요."
 
-#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:402
+#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:406
 msgid "Off"
 msgstr "꺼짐"
 
@@ -617,7 +617,7 @@ msgstr "서비스"
 #: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
 #: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
 #: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
-#: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
+#: crates/mc-ui/src/win10/memory.rs:498 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "메모리"
 
@@ -2868,58 +2868,58 @@ msgstr "{} 이상"
 msgid "{} to {}"
 msgstr "{}~{}"
 
-#: crates/mc-ui/src/win10/memory.rs:241 crates/mc-ui/src/win10/memory.rs:314
-#: crates/mc-ui/src/win10/memory.rs:316 crates/mc-ui/src/win10/memory.rs:896
+#: crates/mc-ui/src/win10/memory.rs:245 crates/mc-ui/src/win10/memory.rs:318
+#: crates/mc-ui/src/win10/memory.rs:320 crates/mc-ui/src/win10/memory.rs:915
 msgid "Free"
 msgstr "여유"
 
-#: crates/mc-ui/src/win10/memory.rs:243
+#: crates/mc-ui/src/win10/memory.rs:247
 #, rust-format
 msgid "Free in blocks of {} or more"
 msgstr "{} 이상 블록의 여유"
 
-#: crates/mc-ui/src/win10/memory.rs:249
+#: crates/mc-ui/src/win10/memory.rs:253
 #, rust-format
 msgid "Available for a request of {}"
 msgstr "{} 요청에 사용 가능"
 
-#: crates/mc-ui/src/win10/memory.rs:253 crates/mc-ui/src/win10/memory.rs:594
+#: crates/mc-ui/src/win10/memory.rs:257 crates/mc-ui/src/win10/memory.rs:609
 msgid "Time spent waiting for memory"
 msgstr "메모리 대기 시간"
 
-#: crates/mc-ui/src/win10/memory.rs:264
+#: crates/mc-ui/src/win10/memory.rs:268
 msgid "Other"
 msgstr "기타"
 
-#: crates/mc-ui/src/win10/memory.rs:266
+#: crates/mc-ui/src/win10/memory.rs:270
 msgid "Programs, the kernel and everything not listed separately."
 msgstr "프로그램, 커널 및 따로 표시되지 않은 모든 항목입니다."
 
-#: crates/mc-ui/src/win10/memory.rs:269
+#: crates/mc-ui/src/win10/memory.rs:273
 msgid "Cache"
 msgstr "캐시"
 
-#: crates/mc-ui/src/win10/memory.rs:271
+#: crates/mc-ui/src/win10/memory.rs:275
 msgid "Files kept in memory. The kernel can take most of it back at once."
 msgstr "메모리에 보관된 파일입니다. 커널이 대부분을 즉시 회수할 수 있습니다."
 
-#: crates/mc-ui/src/win10/memory.rs:274
+#: crates/mc-ui/src/win10/memory.rs:278
 msgid "Shared"
 msgstr "공유"
 
-#: crates/mc-ui/src/win10/memory.rs:276
+#: crates/mc-ui/src/win10/memory.rs:280
 msgid "Shared memory, including files in tmpfs."
 msgstr "tmpfs의 파일을 포함한 공유 메모리입니다."
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buff"
 msgstr "버퍼"
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buffers of block devices."
 msgstr "블록 장치의 버퍼입니다."
 
-#: crates/mc-ui/src/win10/memory.rs:302
+#: crates/mc-ui/src/win10/memory.rs:306
 #, rust-format
 msgid ""
 "Free in blocks of {}: {}\n"
@@ -2930,7 +2930,7 @@ msgstr ""
 "\n"
 "전체 여유 메모리: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:334
+#: crates/mc-ui/src/win10/memory.rs:338
 #, rust-format
 msgid ""
 "Free blocks of {}: {}\n"
@@ -2939,7 +2939,7 @@ msgstr ""
 "{} 여유 블록: {}\n"
 "합계: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:364
+#: crates/mc-ui/src/win10/memory.rs:368
 #, rust-format
 msgid ""
 "Zone {} of node {}. A request is served from one zone, so the zones do not "
@@ -2947,24 +2947,24 @@ msgid ""
 msgstr ""
 "영역 {}, 노드 {}. 요청은 한 영역에서 처리되므로 영역끼리 합산되지 않습니다."
 
-#: crates/mc-ui/src/win10/memory.rs:371
+#: crates/mc-ui/src/win10/memory.rs:375
 #, rust-format
 msgid "{} of its free memory is in blocks of {} or more"
 msgstr "이 영역 여유 메모리의 {}이(가) {} 이상 블록에 있음"
 
-#: crates/mc-ui/src/win10/memory.rs:388
+#: crates/mc-ui/src/win10/memory.rs:392
 msgid "Compactions since start (succeeded / failed):"
 msgstr "시작 이후 압축(성공 / 실패):"
 
-#: crates/mc-ui/src/win10/memory.rs:396
+#: crates/mc-ui/src/win10/memory.rs:400
 msgid "Huge pages replaced by small ones:"
 msgstr "작은 페이지로 대체된 큰 페이지:"
 
-#: crates/mc-ui/src/win10/memory.rs:400
+#: crates/mc-ui/src/win10/memory.rs:404
 msgid "Background compaction (0 to 100):"
 msgstr "백그라운드 압축(0~100):"
 
-#: crates/mc-ui/src/win10/memory.rs:435
+#: crates/mc-ui/src/win10/memory.rs:447
 msgid ""
 "How often a program had to wait while the kernel moved pages together to get "
 "a large block. This is the harm done by fragmentation."
@@ -2972,7 +2972,7 @@ msgstr ""
 "큰 블록을 얻기 위해 커널이 페이지를 모으는 동안 프로그램이 기다린 빈도입니"
 "다. 이것이 단편화로 인한 피해입니다."
 
-#: crates/mc-ui/src/win10/memory.rs:438
+#: crates/mc-ui/src/win10/memory.rs:450
 msgid ""
 "How often a program had to wait while the kernel freed memory for it. This "
 "happens when memory is short, with or without fragmentation."
@@ -2980,7 +2980,7 @@ msgstr ""
 "커널이 메모리를 확보하는 동안 프로그램이 기다린 빈도입니다. 단편화와 관계없"
 "이 메모리가 부족할 때 발생합니다."
 
-#: crates/mc-ui/src/win10/memory.rs:441
+#: crates/mc-ui/src/win10/memory.rs:453
 msgid ""
 "Share of the time in which programs waited for memory.\n"
 "Solid: at least one program waited. Dashed: all of them did."
@@ -2988,65 +2988,78 @@ msgstr ""
 "프로그램이 메모리를 기다린 시간의 비율입니다.\n"
 "실선: 하나 이상의 프로그램이 대기. 점선: 모두 대기."
 
-#: crates/mc-ui/src/win10/memory.rs:443
+#: crates/mc-ui/src/win10/memory.rs:455
 msgid "Solid: read from swap. Dashed: written to swap."
 msgstr "실선: 스왑에서 읽음. 점선: 스왑에 씀."
 
+#: crates/mc-ui/src/win10/memory.rs:457
+msgid ""
+"Files the kernel dropped from memory and soon had to read again. Much of it "
+"for long: memory is too small for the files in use.\n"
+"Solid: all of them. Dashed: those in active use when dropped."
+msgstr ""
+"커널이 메모리에서 내보낸 뒤 곧 다시 읽어야 했던 파일입니다. 오랫동안 많으면 사용 중인 파일에 비해 메모리가 부족합니다.\n"
+"실선: 전체. 점선: 내보낼 때 사용 중이던 파일."
+
 #. What RAM is taken by, the free part shaded by block size
-#: crates/mc-ui/src/win10/memory.rs:491
+#: crates/mc-ui/src/win10/memory.rs:506
 #: crates/mc-ui/src/win10/performance.rs:2644
 msgid "Physical memory composition"
 msgstr "물리적 메모리 구성"
 
-#: crates/mc-ui/src/win10/memory.rs:501
+#: crates/mc-ui/src/win10/memory.rs:516
 msgid "Free in blocks of:"
 msgstr "여유 블록 크기:"
 
-#: crates/mc-ui/src/win10/memory.rs:536
+#: crates/mc-ui/src/win10/memory.rs:551
 msgid "Free memory by block size"
 msgstr "블록 크기별 여유 메모리"
 
-#: crates/mc-ui/src/win10/memory.rs:541
+#: crates/mc-ui/src/win10/memory.rs:556
 msgid "Free memory available for a request of"
 msgstr "다음 크기의 요청에 사용 가능한 여유 메모리"
 
-#: crates/mc-ui/src/win10/memory.rs:563
+#: crates/mc-ui/src/win10/memory.rs:578
 #, rust-format
 msgid "Free memory by block size over {}"
 msgstr "블록 크기별 여유 메모리({})"
 
-#: crates/mc-ui/src/win10/memory.rs:567
+#: crates/mc-ui/src/win10/memory.rs:582
 #, rust-format
 msgid "Available for a request of this size over {}"
 msgstr "이 크기의 요청에 사용 가능({})"
 
 #. The note gives way to the title in a narrow window
-#: crates/mc-ui/src/win10/memory.rs:571
+#: crates/mc-ui/src/win10/memory.rs:586
 msgid "Orange: little available"
 msgstr "주황색: 사용 가능량 적음"
 
-#: crates/mc-ui/src/win10/memory.rs:592
+#: crates/mc-ui/src/win10/memory.rs:607
 msgid "Waits for memory compaction"
 msgstr "메모리 압축 대기"
 
-#: crates/mc-ui/src/win10/memory.rs:593
+#: crates/mc-ui/src/win10/memory.rs:608
 msgid "Waits for memory to be freed"
 msgstr "메모리 확보 대기"
 
-#: crates/mc-ui/src/win10/memory.rs:595
+#: crates/mc-ui/src/win10/memory.rs:610
 msgid "Swap in / out"
 msgstr "스왑 인 / 아웃"
 
-#: crates/mc-ui/src/win10/memory.rs:686
+#: crates/mc-ui/src/win10/memory.rs:611
+msgid "Cache read from a disk again / in active use"
+msgstr "디스크에서 다시 읽은 캐시 / 사용 중이던 캐시"
+
+#: crates/mc-ui/src/win10/memory.rs:705
 #, rust-format
 msgid "{} of the free memory was in blocks of {} or more"
 msgstr "여유 메모리의 {}이(가) {} 이상 블록에 있었음"
 
-#: crates/mc-ui/src/win10/memory.rs:800
+#: crates/mc-ui/src/win10/memory.rs:819
 msgid "The kernel does not report free blocks"
 msgstr "커널이 여유 블록을 보고하지 않음"
 
-#: crates/mc-ui/src/win10/memory.rs:887
+#: crates/mc-ui/src/win10/memory.rs:906
 msgid "Zone"
 msgstr "영역"
 

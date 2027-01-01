@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: missioncenter\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 20:35+0000\n"
+"POT-Creation-Date: 2027-01-01 20:39+0000\n"
 "PO-Revision-Date: 2026-09-10 01:51+0000\n"
 "Last-Translator: ZhangPeng <scbeta@qq.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -241,7 +241,7 @@ msgstr "zram 分配器内存"
 #: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
 #: crates/mc-ui/src/win10/cpu.rs:160 crates/mc-ui/src/win10/cpu.rs:167
 #: crates/mc-ui/src/win10/cpu.rs:179 crates/mc-ui/src/win10/details.rs:133
-#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:232
+#: crates/mc-ui/src/win10/memory.rs:151 crates/mc-ui/src/win10/memory.rs:236
 msgid "Unknown"
 msgstr "未知"
 
@@ -523,7 +523,7 @@ msgstr ""
 "如果未安装服务，辅助程序仅运行至任务管理器关闭。安装服务可在重启后保持访问权"
 "限。"
 
-#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:402
+#: crates/mc-ui/src/app.rs:1943 crates/mc-ui/src/win10/memory.rs:406
 msgid "Off"
 msgstr "关闭"
 
@@ -611,7 +611,7 @@ msgstr "服务"
 #: crates/mc-ui/src/dialogs.rs:454 crates/mc-ui/src/perf/memory.rs:82
 #: crates/mc-ui/src/perf/memory.rs:317 crates/mc-ui/src/perf/memory.rs:614
 #: crates/mc-ui/src/perf/system.rs:167 crates/mc-ui/src/win10/details.rs:274
-#: crates/mc-ui/src/win10/memory.rs:483 crates/mc-ui/src/win10/processes.rs:86
+#: crates/mc-ui/src/win10/memory.rs:498 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "内存"
 
@@ -2840,58 +2840,58 @@ msgstr "{} 及以上"
 msgid "{} to {}"
 msgstr "{} 至 {}"
 
-#: crates/mc-ui/src/win10/memory.rs:241 crates/mc-ui/src/win10/memory.rs:314
-#: crates/mc-ui/src/win10/memory.rs:316 crates/mc-ui/src/win10/memory.rs:896
+#: crates/mc-ui/src/win10/memory.rs:245 crates/mc-ui/src/win10/memory.rs:318
+#: crates/mc-ui/src/win10/memory.rs:320 crates/mc-ui/src/win10/memory.rs:915
 msgid "Free"
 msgstr "空闲"
 
-#: crates/mc-ui/src/win10/memory.rs:243
+#: crates/mc-ui/src/win10/memory.rs:247
 #, rust-format
 msgid "Free in blocks of {} or more"
 msgstr "{} 及以上块中的空闲内存"
 
-#: crates/mc-ui/src/win10/memory.rs:249
+#: crates/mc-ui/src/win10/memory.rs:253
 #, rust-format
 msgid "Available for a request of {}"
 msgstr "可用于 {} 的请求"
 
-#: crates/mc-ui/src/win10/memory.rs:253 crates/mc-ui/src/win10/memory.rs:594
+#: crates/mc-ui/src/win10/memory.rs:257 crates/mc-ui/src/win10/memory.rs:609
 msgid "Time spent waiting for memory"
 msgstr "等待内存的时间"
 
-#: crates/mc-ui/src/win10/memory.rs:264
+#: crates/mc-ui/src/win10/memory.rs:268
 msgid "Other"
 msgstr "其他"
 
-#: crates/mc-ui/src/win10/memory.rs:266
+#: crates/mc-ui/src/win10/memory.rs:270
 msgid "Programs, the kernel and everything not listed separately."
 msgstr "程序、内核以及所有未单独列出的内容。"
 
-#: crates/mc-ui/src/win10/memory.rs:269
+#: crates/mc-ui/src/win10/memory.rs:273
 msgid "Cache"
 msgstr "缓存"
 
-#: crates/mc-ui/src/win10/memory.rs:271
+#: crates/mc-ui/src/win10/memory.rs:275
 msgid "Files kept in memory. The kernel can take most of it back at once."
 msgstr "保留在内存中的文件。内核可以立即收回其中的大部分。"
 
-#: crates/mc-ui/src/win10/memory.rs:274
+#: crates/mc-ui/src/win10/memory.rs:278
 msgid "Shared"
 msgstr "共享"
 
-#: crates/mc-ui/src/win10/memory.rs:276
+#: crates/mc-ui/src/win10/memory.rs:280
 msgid "Shared memory, including files in tmpfs."
 msgstr "共享内存，包括 tmpfs 中的文件。"
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buff"
 msgstr "缓冲区"
 
-#: crates/mc-ui/src/win10/memory.rs:278
+#: crates/mc-ui/src/win10/memory.rs:282
 msgid "Buffers of block devices."
 msgstr "块设备的缓冲区。"
 
-#: crates/mc-ui/src/win10/memory.rs:302
+#: crates/mc-ui/src/win10/memory.rs:306
 #, rust-format
 msgid ""
 "Free in blocks of {}: {}\n"
@@ -2902,7 +2902,7 @@ msgstr ""
 "\n"
 "空闲内存总计: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:334
+#: crates/mc-ui/src/win10/memory.rs:338
 #, rust-format
 msgid ""
 "Free blocks of {}: {}\n"
@@ -2911,38 +2911,38 @@ msgstr ""
 "{} 的空闲块: {}\n"
 "合计: {}"
 
-#: crates/mc-ui/src/win10/memory.rs:364
+#: crates/mc-ui/src/win10/memory.rs:368
 #, rust-format
 msgid ""
 "Zone {} of node {}. A request is served from one zone, so the zones do not "
 "add up."
 msgstr "区域 {}，节点 {}。一个请求只由一个区域满足，因此各区域不能相加。"
 
-#: crates/mc-ui/src/win10/memory.rs:371
+#: crates/mc-ui/src/win10/memory.rs:375
 #, rust-format
 msgid "{} of its free memory is in blocks of {} or more"
 msgstr "其空闲内存的 {} 位于 {} 及以上的块中"
 
-#: crates/mc-ui/src/win10/memory.rs:388
+#: crates/mc-ui/src/win10/memory.rs:392
 msgid "Compactions since start (succeeded / failed):"
 msgstr "启动以来的内存规整（成功 / 失败）:"
 
-#: crates/mc-ui/src/win10/memory.rs:396
+#: crates/mc-ui/src/win10/memory.rs:400
 msgid "Huge pages replaced by small ones:"
 msgstr "被小页替代的大页:"
 
-#: crates/mc-ui/src/win10/memory.rs:400
+#: crates/mc-ui/src/win10/memory.rs:404
 msgid "Background compaction (0 to 100):"
 msgstr "后台内存规整（0 至 100）:"
 
-#: crates/mc-ui/src/win10/memory.rs:435
+#: crates/mc-ui/src/win10/memory.rs:447
 msgid ""
 "How often a program had to wait while the kernel moved pages together to get "
 "a large block. This is the harm done by fragmentation."
 msgstr ""
 "内核为获得大块而移动页面时，程序不得不等待的频率。这就是碎片化造成的危害。"
 
-#: crates/mc-ui/src/win10/memory.rs:438
+#: crates/mc-ui/src/win10/memory.rs:450
 msgid ""
 "How often a program had to wait while the kernel freed memory for it. This "
 "happens when memory is short, with or without fragmentation."
@@ -2950,7 +2950,7 @@ msgstr ""
 "内核为程序释放内存时，程序不得不等待的频率。内存不足时会发生，与是否碎片化无"
 "关。"
 
-#: crates/mc-ui/src/win10/memory.rs:441
+#: crates/mc-ui/src/win10/memory.rs:453
 msgid ""
 "Share of the time in which programs waited for memory.\n"
 "Solid: at least one program waited. Dashed: all of them did."
@@ -2958,65 +2958,78 @@ msgstr ""
 "程序等待内存的时间占比。\n"
 "实线: 至少一个程序在等待。虚线: 所有程序都在等待。"
 
-#: crates/mc-ui/src/win10/memory.rs:443
+#: crates/mc-ui/src/win10/memory.rs:455
 msgid "Solid: read from swap. Dashed: written to swap."
 msgstr "实线: 从交换空间读取。虚线: 写入交换空间。"
 
+#: crates/mc-ui/src/win10/memory.rs:457
+msgid ""
+"Files the kernel dropped from memory and soon had to read again. Much of it "
+"for long: memory is too small for the files in use.\n"
+"Solid: all of them. Dashed: those in active use when dropped."
+msgstr ""
+"内核从内存中移除后很快又必须重新读取的文件。长时间较多：内存对于正在使用的文件来说太小。\n"
+"实线：全部。虚线：移除时正在使用的文件。"
+
 #. What RAM is taken by, the free part shaded by block size
-#: crates/mc-ui/src/win10/memory.rs:491
+#: crates/mc-ui/src/win10/memory.rs:506
 #: crates/mc-ui/src/win10/performance.rs:2644
 msgid "Physical memory composition"
 msgstr "物理内存组成"
 
-#: crates/mc-ui/src/win10/memory.rs:501
+#: crates/mc-ui/src/win10/memory.rs:516
 msgid "Free in blocks of:"
 msgstr "空闲块大小:"
 
-#: crates/mc-ui/src/win10/memory.rs:536
+#: crates/mc-ui/src/win10/memory.rs:551
 msgid "Free memory by block size"
 msgstr "按块大小划分的空闲内存"
 
-#: crates/mc-ui/src/win10/memory.rs:541
+#: crates/mc-ui/src/win10/memory.rs:556
 msgid "Free memory available for a request of"
 msgstr "可用于以下大小请求的空闲内存"
 
-#: crates/mc-ui/src/win10/memory.rs:563
+#: crates/mc-ui/src/win10/memory.rs:578
 #, rust-format
 msgid "Free memory by block size over {}"
 msgstr "按块大小划分的空闲内存（{}）"
 
-#: crates/mc-ui/src/win10/memory.rs:567
+#: crates/mc-ui/src/win10/memory.rs:582
 #, rust-format
 msgid "Available for a request of this size over {}"
 msgstr "可用于此大小的请求（{}）"
 
 #. The note gives way to the title in a narrow window
-#: crates/mc-ui/src/win10/memory.rs:571
+#: crates/mc-ui/src/win10/memory.rs:586
 msgid "Orange: little available"
 msgstr "橙色: 可用较少"
 
-#: crates/mc-ui/src/win10/memory.rs:592
+#: crates/mc-ui/src/win10/memory.rs:607
 msgid "Waits for memory compaction"
 msgstr "等待内存规整"
 
-#: crates/mc-ui/src/win10/memory.rs:593
+#: crates/mc-ui/src/win10/memory.rs:608
 msgid "Waits for memory to be freed"
 msgstr "等待内存释放"
 
-#: crates/mc-ui/src/win10/memory.rs:595
+#: crates/mc-ui/src/win10/memory.rs:610
 msgid "Swap in / out"
 msgstr "换入 / 换出"
 
-#: crates/mc-ui/src/win10/memory.rs:686
+#: crates/mc-ui/src/win10/memory.rs:611
+msgid "Cache read from a disk again / in active use"
+msgstr "从磁盘重新读取的缓存 / 正在使用的缓存"
+
+#: crates/mc-ui/src/win10/memory.rs:705
 #, rust-format
 msgid "{} of the free memory was in blocks of {} or more"
 msgstr "空闲内存的 {} 位于 {} 及以上的块中"
 
-#: crates/mc-ui/src/win10/memory.rs:800
+#: crates/mc-ui/src/win10/memory.rs:819
 msgid "The kernel does not report free blocks"
 msgstr "内核未报告空闲块"
 
-#: crates/mc-ui/src/win10/memory.rs:887
+#: crates/mc-ui/src/win10/memory.rs:906
 msgid "Zone"
 msgstr "区域"
 

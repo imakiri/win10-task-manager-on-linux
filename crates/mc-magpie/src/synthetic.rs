@@ -91,6 +91,8 @@ fn synthetic_memory_events(step: usize) -> MemoryEvents {
         pswpout: Some(sum(17., 1., 2500.)),
         pressure_some_us: Some(sum(17., 1., 120_000.)),
         pressure_full_us: Some(sum(17., 1., 50_000.)),
+        refault_file: Some(sum(17., 2., 1800.)),
+        refault_file_active: Some(sum(17., 2., 500.)),
     }
 }
 

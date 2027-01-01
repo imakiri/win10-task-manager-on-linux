@@ -205,6 +205,11 @@ fn parse_vmstat(vmstat: &str) -> MemoryEvents {
             "thp_fault_fallback" => events.thp_fault_fallback = Some(value),
             "pswpin" => events.pswpin = Some(value),
             "pswpout" => events.pswpout = Some(value),
+            // Without the suffix before Linux 5.9, when anonymous pages were not counted
+            "workingset_refault_file" | "workingset_refault" => events.refault_file = Some(value),
+            "workingset_restore_file" | "workingset_restore" => {
+                events.refault_file_active = Some(value)
+            }
             // One counter per zone; a single `allocstall` before Linux 4.10
             _ if key == "allocstall" || key.starts_with("allocstall_") => {
                 events.allocstall = Some(events.allocstall.unwrap_or(0).saturating_add(value));
@@ -667,7 +672,8 @@ mod tests {
         let events = parse_vmstat(
             "pswpin 7\nallocstall_dma 0\nallocstall_normal 57394\nallocstall_movable 111104\n\
              compact_stall 26907\ncompact_fail 19814\ncompact_success 7093\n\
-             thp_fault_fallback 26692\nthp_fault_fallback_charge 5\n",
+             thp_fault_fallback 26692\nthp_fault_fallback_charge 5\n\
+             workingset_refault_anon 1\nworkingset_refault_file 90\nworkingset_restore_file 4\n",
         );
         assert_eq!(events.allocstall, Some(168498));
         assert_eq!(events.compact_stall, Some(26907));
@@ -676,6 +682,13 @@ mod tests {
         assert_eq!(events.thp_fault_fallback, Some(26692));
         assert_eq!(events.pswpin, Some(7));
         assert_eq!(events.pswpout, None);
+        assert_eq!(events.refault_file, Some(90));
+        assert_eq!(events.refault_file_active, Some(4));
+        let old = parse_vmstat("workingset_refault 8\nworkingset_restore 2\n");
+        assert_eq!(
+            (old.refault_file, old.refault_file_active),
+            (Some(8), Some(2))
+        );
         assert_eq!(parse_vmstat("allocstall 3\n").allocstall, Some(3));
         assert_eq!(parse_vmstat("").allocstall, None);
     }

@@ -676,7 +676,8 @@ Reasons: `docs/decisions/2026-12-31-memory-tab.md`. Sizes: `metrics::BLOCKS_*`,
 - One scrolled column with 20 px margins; blocks side by side are 24 px apart. Order: title with the
   size of RAM and four statistics; composition bar with a legend; histogram of free memory by block
   size | table of zones and three facts; history of free memory by block size | history of its
-  available share; graphs of waits for compaction | for freed memory; time spent waiting | swap traffic.
+  available share; graphs of waits for compaction | for freed memory; time spent waiting | swap traffic;
+  cache read from a disk again, in full width.
 - Available share for a request: free memory in blocks of its size or more / all free memory. Shares
   between 99 % and 100 % read ">99%", between 0 % and 1 % "<1%".
 - Block size classes: below 64 KiB, to 1 MiB, to 2 MiB, 2 MiB and larger; `palette::FREE_BLOCKS`

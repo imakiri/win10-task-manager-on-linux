@@ -77,8 +77,8 @@ struct Labels {
     bars: Vec<Bar>,
     zones: Vec<ZoneRow>,
     facts: Vec<(String, String)>,
-    graph_right: [String; 4],
-    graph_tooltips: [String; 4],
+    graph_right: [String; 5],
+    graph_tooltips: [String; 5],
     history_right: String,
     duration: String,
 }
@@ -94,7 +94,7 @@ pub struct MemoryTab {
     history: VecDeque<FreeSample>,
     generation: u64,
     /// Compactions, reclaims, pressure, swap traffic
-    graphs: [Graph; 4],
+    graphs: [Graph; 5],
     labels: Labels,
     stack: CachedMesh,
     map: CachedMesh,
@@ -109,7 +109,7 @@ impl Default for MemoryTab {
             rates: None,
             history: VecDeque::with_capacity(HISTORY),
             generation: 0,
-            graphs: [graph(1), graph(1), graph(2), graph(2)],
+            graphs: [graph(1), graph(1), graph(2), graph(2), graph(2)],
             labels: Labels::default(),
             stack: CachedMesh::default(),
             map: CachedMesh::default(),
@@ -198,7 +198,7 @@ impl MemoryTab {
         let point = |value: Option<f64>, factor: f64| {
             vec![value.map_or(f32::NAN, |value| (value * factor) as f32)]
         };
-        let [compactions, reclaims, pressure, swap] = &mut self.graphs;
+        let [compactions, reclaims, pressure, swap, refaults] = &mut self.graphs;
         compactions.add_data_point(vec![point(r.compact_stall, 1.)]);
         reclaims.add_data_point(vec![point(r.allocstall, 1.)]);
         pressure.add_data_point(vec![
@@ -209,7 +209,11 @@ impl MemoryTab {
             point(r.swap_in_bytes, 1.),
             point(r.swap_out_bytes, 1.),
         ]);
-        for (graph, floor) in self.graphs.iter_mut().zip([10., 10., 10., 0.]) {
+        refaults.add_data_point(vec![
+            point(r.refault_bytes, 1.),
+            point(r.refault_active_bytes, 1.),
+        ]);
+        for (graph, floor) in self.graphs.iter_mut().zip([10., 10., 10., 0., 0.]) {
             let max = blocks::graph_max(graph);
             let scale = if floor > 0. {
                 round_scale(max, floor)
@@ -429,6 +433,14 @@ impl MemoryTab {
                 ),
                 bytes_rate_text(Some(scale(&self.graphs[3]))),
             ),
+            with_scale(
+                format!(
+                    "{} / {}",
+                    bytes_rate_text(rates.refault_bytes),
+                    bytes_rate_text(rates.refault_active_bytes)
+                ),
+                bytes_rate_text(Some(scale(&self.graphs[4]))),
+            ),
         ];
         l.graph_tooltips = [
             i18n(n_(
@@ -441,6 +453,9 @@ impl MemoryTab {
                 "Share of the time in which programs waited for memory.\nSolid: at least one program waited. Dashed: all of them did.",
             )),
             i18n(n_("Solid: read from swap. Dashed: written to swap.")),
+            i18n(n_(
+                "Files the kernel dropped from memory and soon had to read again. Much of it for long: memory is too small for the files in use.\nSolid: all of them. Dashed: those in active use when dropped.",
+            )),
         ];
     }
 
@@ -469,7 +484,7 @@ impl MemoryTab {
             + (caption + m::MEMORY_COMPOSITION_H + m::MEMORY_TAB_LEGEND_H + gap)
             + (caption + blocks_h + gap)
             + (caption + m::MEMORY_TAB_HISTORY_H + gap)
-            + 2. * (caption + m::BLOCKS_GRAPH_H + gap);
+            + 3. * (caption + m::BLOCKS_GRAPH_H + gap);
         let child = performance::scrolled_page(ui, page, "memory-tab", &mut self.scroll, total_h);
         let ui = &child;
         let painter = ui.painter().clone();
@@ -593,9 +608,13 @@ impl MemoryTab {
             i18n("Waits for memory to be freed"),
             i18n("Time spent waiting for memory"),
             i18n("Swap in / out"),
+            i18n("Cache read from a disk again / in active use"),
         ];
+        let last = self.graphs.len() - 1;
         for (i, graph) in self.graphs.iter_mut().enumerate() {
-            let (gx0, gx1) = if i % 2 == 0 {
+            let (gx0, gx1) = if i == last {
+                (x0, x1)
+            } else if i % 2 == 0 {
                 (x0, left_x1)
             } else {
                 (right_x0, x1)

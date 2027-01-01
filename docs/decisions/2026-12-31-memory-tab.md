@@ -18,6 +18,9 @@ waits. The window showed only how much is free.
 - Size classes are bounds in bytes, not orders: the page is 16 KiB on some ARM machines.
 - Waits for compaction and waits for freed memory are two graphs. `allocstall_*` also grows when
   memory is simply short, so their sum would blame fragmentation for it.
+- Files read again after they were dropped (`workingset_refault_file`, 2027-01-02) have a graph of
+  their own: swap traffic can be zero while programs wait for their own code to be read again. The
+  part in active use (`workingset_restore_file`) is the harmful one, the rest is normal for a cache.
 - Shares say how much of the free memory is available for a request, not how much is too
   fragmented for it (2027-01-02): "94%" under "too small for" was read as occupied memory.
 - Unknown is not zero: the first sample, a counter that went back and an old backend leave gaps.

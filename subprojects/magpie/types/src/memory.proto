@@ -132,6 +132,10 @@ message MemoryEvents {
   // /proc/pressure/memory totals: time some / all runnable tasks waited for memory
   optional uint64 pressure_some_us = 9;
   optional uint64 pressure_full_us = 10;
+  // Pages of files read again after they were dropped from the cache, and those of them that
+  // were in active use when dropped
+  optional uint64 refault_file = 11;
+  optional uint64 refault_file_active = 12;
 }
 
 message ZramStats {
