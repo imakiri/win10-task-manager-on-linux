@@ -20,6 +20,7 @@
 
 //! Win10 Task Manager look (clean room, docs/win10-spec/spec.md).
 
+pub mod blocks;
 pub mod chrome;
 pub mod details;
 pub mod dialog;

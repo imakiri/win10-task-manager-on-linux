@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: missioncenter\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:07+0000\n"
+"POT-Creation-Date: 2027-01-01 20:35+0000\n"
 "PO-Revision-Date: 2026-09-07 15:13+0000\n"
 "Last-Translator: Cabbar Hayıroğlu <halil48efe@gmail.com>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/mission-center/"
@@ -164,8 +164,8 @@ msgid "Driver-reported allocation; not a resident-memory total"
 msgstr "Sürücünün bildirdiği ayırma; yerleşik bellek toplamı değildir"
 
 #: crates/mc-core/src/i18n.rs:640 crates/mc-core/src/i18n.rs:645
-#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2502
-#: crates/mc-ui/src/app.rs:2510 crates/mc-ui/src/cx.rs:66
+#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2529
+#: crates/mc-ui/src/app.rs:2537 crates/mc-ui/src/cx.rs:66
 #: crates/mc-ui/src/perf/cpu.rs:569 crates/mc-ui/src/table.rs:211
 msgid "Processes"
 msgstr "Süreçler"
@@ -227,6 +227,7 @@ msgid "Zram allocator memory"
 msgstr "Zram ayırıcı belleği"
 
 #. Synthetic bucket: a real cgroup's literal name is never localized.
+#. / Share of time; small waits keep a digit, they are what the graph is for.
 #: crates/mc-core/src/table.rs:701 crates/mc-ui/src/dialogs.rs:290
 #: crates/mc-ui/src/perf/batteries.rs:208 crates/mc-ui/src/perf/battery.rs:59
 #: crates/mc-ui/src/perf/battery.rs:370 crates/mc-ui/src/perf/cpu.rs:243
@@ -245,6 +246,7 @@ msgstr "Zram ayırıcı belleği"
 #: crates/mc-ui/src/perf/network.rs:199 crates/mc-ui/src/perf/network.rs:341
 #: crates/mc-ui/src/perf/network.rs:342 crates/mc-ui/src/smart.rs:140
 #: crates/mc-ui/src/smart.rs:380 crates/mc-ui/src/table.rs:225
+#: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
 #: crates/mc-ui/src/win10/details.rs:133
 msgid "Unknown"
 msgstr "Bilinmiyor"
@@ -261,12 +263,12 @@ msgstr "Uygulamalar"
 msgid "Control groups"
 msgstr "Denetim grupları"
 
-#: crates/mc-core/src/table.rs:971 crates/mc-ui/src/service_impact.rs:144
+#: crates/mc-core/src/table.rs:971 crates/mc-ui/src/service_impact.rs:216
 #: crates/mc-ui/src/table.rs:213
 msgid "User Services"
 msgstr "Kullanıcı Hizmetleri"
 
-#: crates/mc-core/src/table.rs:977 crates/mc-ui/src/service_impact.rs:144
+#: crates/mc-core/src/table.rs:977 crates/mc-ui/src/service_impact.rs:216
 #: crates/mc-ui/src/table.rs:214
 msgid "System Services"
 msgstr "Sistem Hizmetleri"
@@ -275,95 +277,95 @@ msgstr "Sistem Hizmetleri"
 msgid "Launch shortcuts saved in the desktop settings."
 msgstr "Başlatma kısayolları masaüstü ayarlarına kaydedildi."
 
-#: crates/mc-ui/src/app.rs:686
+#: crates/mc-ui/src/app.rs:688
 msgid "Hardware access enabled."
 msgstr "Donanım erişimi etkinleştirildi."
 
-#: crates/mc-ui/src/app.rs:689
+#: crates/mc-ui/src/app.rs:691
 msgid "Local monitoring stopped; permanent access revoked."
 msgstr "Yerel izleme durduruldu; kalıcı erişim iptal edildi."
 
-#: crates/mc-ui/src/app.rs:1050
+#: crates/mc-ui/src/app.rs:1052
 msgid "Cancelling the pending operation before revoking access…"
 msgstr "Erişim iptal edilmeden önce bekleyen işlem iptal ediliyor…"
 
-#: crates/mc-ui/src/app.rs:1072
+#: crates/mc-ui/src/app.rs:1074
 msgid "Cancellation requested; waiting for the authorized operation to finish."
 msgstr "İptal istendi; yetkilendirilmiş işlemin tamamlanması bekleniyor."
 
-#: crates/mc-ui/src/app.rs:1127
+#: crates/mc-ui/src/app.rs:1129
 msgid "The hardware request could not be queued. Try again."
 msgstr "Donanım isteği kuyruğa alınamadı. Yeniden deneyin."
 
-#: crates/mc-ui/src/app.rs:1144
+#: crates/mc-ui/src/app.rs:1146
 msgid "Waiting for hardware authorization…"
 msgstr "Donanım erişimi için yetkilendirme bekleniyor…"
 
-#: crates/mc-ui/src/app.rs:1146
+#: crates/mc-ui/src/app.rs:1148
 msgid "Disabling hardware access…"
 msgstr "Donanım erişimi devre dışı bırakılıyor…"
 
-#: crates/mc-ui/src/app.rs:1148
+#: crates/mc-ui/src/app.rs:1150
 msgid "Waiting for service installation authorization…"
 msgstr "Hizmet kurulumu için yetkilendirme bekleniyor…"
 
-#: crates/mc-ui/src/app.rs:1150 crates/mc-ui/src/perf/mem_slots.rs:426
+#: crates/mc-ui/src/app.rs:1152 crates/mc-ui/src/perf/mem_slots.rs:426
 msgid "Reading SPD…"
 msgstr "SPD okunuyor…"
 
-#: crates/mc-ui/src/app.rs:1220 crates/mc-ui/src/app.rs:1498
-#: crates/mc-ui/src/app.rs:3443 crates/mc-ui/src/app.rs:3452
-#: crates/mc-ui/src/app.rs:3481 crates/mc-ui/src/app.rs:3505
+#: crates/mc-ui/src/app.rs:1222 crates/mc-ui/src/app.rs:1525
+#: crates/mc-ui/src/app.rs:3835 crates/mc-ui/src/app.rs:3844
+#: crates/mc-ui/src/app.rs:3873 crates/mc-ui/src/app.rs:3897
 #: crates/mc-ui/src/dialogs.rs:531 crates/mc-ui/src/dialogs.rs:541
 msgid "Search"
 msgstr "Ara"
 
-#: crates/mc-ui/src/app.rs:1227 crates/mc-ui/src/app.rs:1897
+#: crates/mc-ui/src/app.rs:1229 crates/mc-ui/src/app.rs:1924
 #: crates/mc-ui/src/perf/mem_slots.rs:437
-#: crates/mc-ui/src/service_impact.rs:108 crates/mc-ui/src/smart.rs:278
+#: crates/mc-ui/src/service_impact.rs:156 crates/mc-ui/src/smart.rs:278
 #: crates/mc-ui/src/smart.rs:352 crates/mc-ui/src/win10/language_picker.rs:256
 msgid "Close"
 msgstr "Kapat"
 
-#: crates/mc-ui/src/app.rs:1385
+#: crates/mc-ui/src/app.rs:1412
 msgid "Run new task"
 msgstr "Yeni görev çalıştır"
 
-#: crates/mc-ui/src/app.rs:1389
+#: crates/mc-ui/src/app.rs:1416
 msgid "Exit"
 msgstr "Çıkış"
 
-#: crates/mc-ui/src/app.rs:1404
+#: crates/mc-ui/src/app.rs:1431
 msgid "Waiting for the window manager to confirm always on top."
 msgstr "Pencere yöneticisinin her zaman üstte durumunu onaylaması bekleniyor."
 
-#: crates/mc-ui/src/app.rs:1409
+#: crates/mc-ui/src/app.rs:1436
 msgid "Always on top is unavailable on this desktop."
 msgstr "Her zaman üstte özelliği bu masaüstünde kullanılamıyor."
 
-#: crates/mc-ui/src/app.rs:1412
+#: crates/mc-ui/src/app.rs:1439
 msgid "The window manager could not find the Task Manager window."
 msgstr "Pencere yöneticisi Görev Yöneticisi penceresini bulamadı."
 
-#: crates/mc-ui/src/app.rs:1415
+#: crates/mc-ui/src/app.rs:1442
 msgid "The window manager could not identify a unique Task Manager window."
 msgstr "Pencere yöneticisi tek bir Görev Yöneticisi penceresi belirleyemedi."
 
-#: crates/mc-ui/src/app.rs:1418
+#: crates/mc-ui/src/app.rs:1445
 msgid "The window manager did not apply the requested always-on-top state."
 msgstr "Pencere yöneticisi istenen her zaman üstte durumunu uygulamadı."
 
-#: crates/mc-ui/src/app.rs:1421
+#: crates/mc-ui/src/app.rs:1448
 msgid "The window manager did not confirm always on top in time."
 msgstr "Pencere yöneticisi her zaman üstte durumunu zamanında onaylamadı."
 
-#: crates/mc-ui/src/app.rs:1424
+#: crates/mc-ui/src/app.rs:1451
 msgid "Could not communicate with the window manager to set always on top."
 msgstr ""
 "Her zaman üstte durumunu ayarlamak için pencere yöneticisiyle iletişim "
 "kurulamadı."
 
-#: crates/mc-ui/src/app.rs:1427
+#: crates/mc-ui/src/app.rs:1454
 msgid ""
 "Could not remove the window manager script. Further always-on-top changes "
 "are disabled."
@@ -371,160 +373,160 @@ msgstr ""
 "Pencere yöneticisi betiği kaldırılamadı. Her zaman üstte özelliğine ilişkin "
 "sonraki değişiklikler devre dışı bırakıldı."
 
-#: crates/mc-ui/src/app.rs:1433
+#: crates/mc-ui/src/app.rs:1460
 msgid "Always on top"
 msgstr "Her zaman üstte"
 
-#: crates/mc-ui/src/app.rs:1441
+#: crates/mc-ui/src/app.rs:1468
 msgid "Language…"
 msgstr "Dil…"
 
-#: crates/mc-ui/src/app.rs:1444 crates/mc-ui/src/dialogs.rs:552
+#: crates/mc-ui/src/app.rs:1471 crates/mc-ui/src/dialogs.rs:552
 msgid "Keyboard Shortcuts"
 msgstr "Klavye Kısayolları"
 
-#: crates/mc-ui/src/app.rs:1463 crates/mc-ui/src/dialogs.rs:511
+#: crates/mc-ui/src/app.rs:1490 crates/mc-ui/src/dialogs.rs:511
 msgid "Show Keyboard Shortcuts"
 msgstr "Klavye Kısayollarını Göster"
 
-#: crates/mc-ui/src/app.rs:1469 crates/mc-ui/src/app.rs:1870
+#: crates/mc-ui/src/app.rs:1496 crates/mc-ui/src/app.rs:1897
 msgid "Extended hardware monitoring"
 msgstr "Gelişmiş donanım izleme"
 
-#: crates/mc-ui/src/app.rs:1480
+#: crates/mc-ui/src/app.rs:1507
 msgid "Install hardware monitoring service…"
 msgstr "Donanım izleme hizmetini kur…"
 
-#: crates/mc-ui/src/app.rs:1489
+#: crates/mc-ui/src/app.rs:1516
 #, rust-format
 msgid "About {}"
 msgstr "{} hakkında"
 
-#: crates/mc-ui/src/app.rs:1504
+#: crates/mc-ui/src/app.rs:1531
 msgid "Theme"
 msgstr "Tema"
 
-#: crates/mc-ui/src/app.rs:1507
+#: crates/mc-ui/src/app.rs:1534
 msgid "Light"
 msgstr "Açık"
 
-#: crates/mc-ui/src/app.rs:1508
+#: crates/mc-ui/src/app.rs:1535
 msgid "Dark"
 msgstr "Koyu"
 
-#: crates/mc-ui/src/app.rs:1509 crates/mc-ui/src/perf/system.rs:54
+#: crates/mc-ui/src/app.rs:1536 crates/mc-ui/src/perf/system.rs:54
 #: crates/mc-ui/src/perf/system.rs:71 crates/mc-ui/src/perf/system.rs:141
 #: crates/mc-ui/src/perf/system.rs:271
 msgid "System"
 msgstr "Sistem"
 
-#: crates/mc-ui/src/app.rs:1517
+#: crates/mc-ui/src/app.rs:1544
 msgid "Refresh now"
 msgstr "Şimdi yenile"
 
-#: crates/mc-ui/src/app.rs:1523
+#: crates/mc-ui/src/app.rs:1550
 msgid "Group by type"
 msgstr "Türe göre grupla"
 
-#: crates/mc-ui/src/app.rs:1529
+#: crates/mc-ui/src/app.rs:1556
 msgid "Expand all"
 msgstr "Tümünü genişlet"
 
-#: crates/mc-ui/src/app.rs:1532
+#: crates/mc-ui/src/app.rs:1559
 msgid "Collapse all"
 msgstr "Tümünü daralt"
 
-#: crates/mc-ui/src/app.rs:1539
+#: crates/mc-ui/src/app.rs:1566
 msgid "Show virtual network adapters"
 msgstr "Sanal ağ bağdaştırıcılarını göster"
 
-#: crates/mc-ui/src/app.rs:1548
+#: crates/mc-ui/src/app.rs:1575
 msgid "Animate fans"
 msgstr "Fanları canlandır"
 
-#: crates/mc-ui/src/app.rs:1554
+#: crates/mc-ui/src/app.rs:1581
 msgid "Update speed"
 msgstr "Güncelleme hızı"
 
-#: crates/mc-ui/src/app.rs:1555 crates/mc-ui/src/perf/cooling.rs:396
+#: crates/mc-ui/src/app.rs:1582 crates/mc-ui/src/perf/cooling.rs:396
 msgid "High"
 msgstr "Yüksek"
 
-#: crates/mc-ui/src/app.rs:1555
+#: crates/mc-ui/src/app.rs:1582
 msgid "Normal"
 msgstr "Normal"
 
-#: crates/mc-ui/src/app.rs:1555
+#: crates/mc-ui/src/app.rs:1582
 msgid "Low"
 msgstr "Düşük"
 
-#: crates/mc-ui/src/app.rs:1564
+#: crates/mc-ui/src/app.rs:1591
 msgid "Paused"
 msgstr "Duraklatıldı"
 
-#: crates/mc-ui/src/app.rs:1600
+#: crates/mc-ui/src/app.rs:1627
 msgid "Create new task"
 msgstr "Yeni görev oluştur"
 
-#: crates/mc-ui/src/app.rs:1608
+#: crates/mc-ui/src/app.rs:1635
 msgid "Type the name of a program and Task Manager will start it."
 msgstr "Bir programın adını girin; Görev Yöneticisi programı başlatsın."
 
-#: crates/mc-ui/src/app.rs:1612
+#: crates/mc-ui/src/app.rs:1639
 msgid "Open:"
 msgstr "Aç:"
 
-#: crates/mc-ui/src/app.rs:1625 crates/mc-ui/src/service_impact.rs:175
+#: crates/mc-ui/src/app.rs:1652 crates/mc-ui/src/service_impact.rs:246
 msgid "Cancel"
 msgstr "İptal"
 
-#: crates/mc-ui/src/app.rs:1630
+#: crates/mc-ui/src/app.rs:1657
 msgid "OK"
 msgstr "Tamam"
 
-#: crates/mc-ui/src/app.rs:1653
+#: crates/mc-ui/src/app.rs:1680
 msgid "Applying language…"
 msgstr "Dil uygulanıyor…"
 
-#: crates/mc-ui/src/app.rs:1656
+#: crates/mc-ui/src/app.rs:1683
 msgid "The selected translation is unavailable; English is shown."
 msgstr "Seçilen çeviri kullanılamıyor; İngilizce gösteriliyor."
 
-#: crates/mc-ui/src/app.rs:1661
+#: crates/mc-ui/src/app.rs:1688
 msgid ""
 "A font for the selected language was not found. Some characters may be "
 "missing."
 msgstr ""
 "Seçilen dil için yazı tipi bulunamadı. Bazı karakterler görüntülenemeyebilir."
 
-#: crates/mc-ui/src/app.rs:1727
+#: crates/mc-ui/src/app.rs:1755
 msgid "File"
 msgstr "Dosya"
 
-#: crates/mc-ui/src/app.rs:1727
+#: crates/mc-ui/src/app.rs:1755
 msgid "Options"
 msgstr "Seçenekler"
 
-#: crates/mc-ui/src/app.rs:1727 crates/mc-ui/src/app.rs:3500
-#: crates/mc-ui/src/app.rs:3709 crates/mc-ui/src/win10/performance.rs:408
+#: crates/mc-ui/src/app.rs:1755 crates/mc-ui/src/app.rs:3892
+#: crates/mc-ui/src/app.rs:4101 crates/mc-ui/src/win10/performance.rs:409
 msgid "View"
 msgstr "Görünüm"
 
-#: crates/mc-ui/src/app.rs:1750
+#: crates/mc-ui/src/app.rs:1778
 msgid "Fewer details"
 msgstr "Daha az ayrıntı"
 
-#: crates/mc-ui/src/app.rs:1752
+#: crates/mc-ui/src/app.rs:1780
 msgid "More details"
 msgstr "Daha fazla ayrıntı"
 
-#: crates/mc-ui/src/app.rs:1760 crates/mc-ui/src/app.rs:1826
+#: crates/mc-ui/src/app.rs:1788 crates/mc-ui/src/app.rs:1854
 #: crates/mc-ui/src/win10/details.rs:328
-#: crates/mc-ui/src/win10/processes.rs:824
+#: crates/mc-ui/src/win10/processes.rs:825
 msgid "End task"
 msgstr "Görevi sonlandır"
 
-#: crates/mc-ui/src/app.rs:1873
+#: crates/mc-ui/src/app.rs:1900
 msgid ""
 "Without an installed service, the helper runs only until Task Manager "
 "closes. Install the service for persistent access across restarts."
@@ -532,39 +534,39 @@ msgstr ""
 "Kurulu bir hizmet olmadan yardımcı program yalnızca Görev Yöneticisi "
 "kapanana dek çalışır. Yeniden başlatmalarda kalıcı erişim için hizmeti kurun."
 
-#: crates/mc-ui/src/app.rs:1875
+#: crates/mc-ui/src/app.rs:1902
 msgid "Off"
 msgstr "Kapalı"
 
-#: crates/mc-ui/src/app.rs:1876
+#: crates/mc-ui/src/app.rs:1903
 msgid "Temporary"
 msgstr "Geçici"
 
-#: crates/mc-ui/src/app.rs:1877
+#: crates/mc-ui/src/app.rs:1904
 msgid "Persistent"
 msgstr "Kalıcı"
 
-#: crates/mc-ui/src/app.rs:1880
+#: crates/mc-ui/src/app.rs:1907
 msgid "Revoked"
 msgstr "İptal edildi"
 
-#: crates/mc-ui/src/app.rs:1881
+#: crates/mc-ui/src/app.rs:1908
 msgid "Granted"
 msgstr "Verildi"
 
-#: crates/mc-ui/src/app.rs:1882
+#: crates/mc-ui/src/app.rs:1909
 msgid "Unconfirmed"
 msgstr "Onaylanmadı"
 
-#: crates/mc-ui/src/app.rs:1884
+#: crates/mc-ui/src/app.rs:1911
 msgid "Access"
 msgstr "Erişim"
 
-#: crates/mc-ui/src/app.rs:1884
+#: crates/mc-ui/src/app.rs:1911
 msgid "Permanent grant"
 msgstr "Kalıcı yetki"
 
-#: crates/mc-ui/src/app.rs:1886
+#: crates/mc-ui/src/app.rs:1913
 msgid ""
 "Without an installed helper, authorization runs administrator code embedded "
 "in this build. Installed-helper authorization does not fall back after "
@@ -574,32 +576,32 @@ msgstr ""
 "kodunu çalıştırır. Kurulu yardımcı program üzerinden yetkilendirme "
 "reddedilirse yedek yönteme geçilmez."
 
-#: crates/mc-ui/src/app.rs:1887
+#: crates/mc-ui/src/app.rs:1914
 msgid "Retry hardware access…"
 msgstr "Donanım erişimini yeniden dene…"
 
-#: crates/mc-ui/src/app.rs:1890
+#: crates/mc-ui/src/app.rs:1917
 msgid "Revoke permanent access"
 msgstr "Kalıcı erişimi iptal et"
 
-#: crates/mc-ui/src/app.rs:1893
+#: crates/mc-ui/src/app.rs:1920
 msgid "Cancel operation"
 msgstr "İşlemi iptal et"
 
-#: crates/mc-ui/src/app.rs:1894
+#: crates/mc-ui/src/app.rs:1921
 msgid "Install service…"
 msgstr "Hizmeti kur…"
 
-#: crates/mc-ui/src/app.rs:3485 crates/mc-ui/src/dialogs.rs:222
+#: crates/mc-ui/src/app.rs:3877 crates/mc-ui/src/dialogs.rs:222
 #: crates/mc-ui/src/dialogs.rs:408 crates/mc-ui/src/smart.rs:387
 #: crates/mc-ui/src/smart.rs:409 crates/mc-ui/src/win10/details.rs:269
-#: crates/mc-ui/src/win10/processes.rs:82
-#: crates/mc-ui/src/win10/services.rs:230
+#: crates/mc-ui/src/win10/processes.rs:83
+#: crates/mc-ui/src/win10/services.rs:245
 msgid "Name"
 msgstr "Ad"
 
-#: crates/mc-ui/src/app.rs:3666 crates/mc-ui/src/app.rs:3671
-#: crates/mc-ui/src/app.rs:3680 crates/mc-ui/src/app.rs:3701
+#: crates/mc-ui/src/app.rs:4058 crates/mc-ui/src/app.rs:4063
+#: crates/mc-ui/src/app.rs:4072 crates/mc-ui/src/app.rs:4093
 #: crates/mc-ui/src/perf/cpu.rs:565 crates/mc-ui/src/perf/gpu.rs:586
 #: crates/mc-ui/src/perf/gpu.rs:1125
 msgid "Utilization"
@@ -609,7 +611,7 @@ msgstr "Kullanım"
 msgid "Performance"
 msgstr "Başarım"
 
-#: crates/mc-ui/src/cx.rs:68 crates/mc-ui/src/win10/services.rs:284
+#: crates/mc-ui/src/cx.rs:68 crates/mc-ui/src/win10/services.rs:299
 msgid "Details"
 msgstr "Ayrıntılar"
 
@@ -630,11 +632,11 @@ msgstr "Durum"
 msgid "The current state of the service"
 msgstr "Hizmetin geçerli durumu"
 
-#: crates/mc-ui/src/dialogs.rs:189 crates/mc-ui/src/service_impact.rs:130
+#: crates/mc-ui/src/dialogs.rs:189 crates/mc-ui/src/service_impact.rs:199
 msgid "Restart service"
 msgstr "Hizmeti yeniden başlat"
 
-#: crates/mc-ui/src/dialogs.rs:196 crates/mc-ui/src/service_impact.rs:132
+#: crates/mc-ui/src/dialogs.rs:196 crates/mc-ui/src/service_impact.rs:201
 msgid "Stop service"
 msgstr "Hizmeti durdur"
 
@@ -656,12 +658,12 @@ msgstr "Başarısız"
 msgid "Stopped"
 msgstr "Durdu"
 
-#: crates/mc-ui/src/dialogs.rs:232 crates/mc-ui/src/win10/services.rs:232
+#: crates/mc-ui/src/dialogs.rs:232 crates/mc-ui/src/win10/services.rs:247
 msgid "Description"
 msgstr "Açıklama"
 
 #: crates/mc-ui/src/dialogs.rs:242 crates/mc-ui/src/win10/details.rs:271
-#: crates/mc-ui/src/win10/services.rs:233
+#: crates/mc-ui/src/win10/services.rs:248
 msgid "Status"
 msgstr "Durum"
 
@@ -685,7 +687,7 @@ msgstr "Süreç Kimliği"
 msgid "User"
 msgstr "Kullanıcı"
 
-#: crates/mc-ui/src/dialogs.rs:280 crates/mc-ui/src/win10/services.rs:234
+#: crates/mc-ui/src/dialogs.rs:280 crates/mc-ui/src/win10/services.rs:249
 msgid "Group"
 msgstr "Grup"
 
@@ -732,7 +734,7 @@ msgstr "Denetim grubu"
 #: crates/mc-ui/src/dialogs.rs:404 crates/mc-ui/src/dialogs.rs:454
 #: crates/mc-ui/src/perf/memory.rs:82 crates/mc-ui/src/perf/memory.rs:317
 #: crates/mc-ui/src/perf/memory.rs:614 crates/mc-ui/src/perf/system.rs:167
-#: crates/mc-ui/src/win10/details.rs:274 crates/mc-ui/src/win10/processes.rs:85
+#: crates/mc-ui/src/win10/details.rs:274 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "Bellek"
 
@@ -741,8 +743,8 @@ msgid "App ID"
 msgstr "Uygulama Kimliği"
 
 #: crates/mc-ui/src/dialogs.rs:409 crates/mc-ui/src/win10/details.rs:270
-#: crates/mc-ui/src/win10/processes.rs:83
-#: crates/mc-ui/src/win10/services.rs:231
+#: crates/mc-ui/src/win10/processes.rs:84
+#: crates/mc-ui/src/win10/services.rs:246
 msgid "PID"
 msgstr "PID"
 
@@ -762,11 +764,11 @@ msgstr "Kaynak Kullanımı"
 #: crates/mc-ui/src/dialogs.rs:452 crates/mc-ui/src/perf/cooling.rs:115
 #: crates/mc-ui/src/perf/cpu.rs:108 crates/mc-ui/src/perf/cpu.rs:340
 #: crates/mc-ui/src/perf/cpu.rs:639 crates/mc-ui/src/win10/details.rs:273
-#: crates/mc-ui/src/win10/processes.rs:84
+#: crates/mc-ui/src/win10/processes.rs:85
 msgid "CPU"
 msgstr "CPU"
 
-#: crates/mc-ui/src/dialogs.rs:457 crates/mc-ui/src/win10/processes.rs:86
+#: crates/mc-ui/src/dialogs.rs:457 crates/mc-ui/src/win10/processes.rs:87
 msgid "Swap"
 msgstr "Takas"
 
@@ -775,26 +777,26 @@ msgid "Drives"
 msgstr "Sürücüler"
 
 #: crates/mc-ui/src/dialogs.rs:463 crates/mc-ui/src/perf/battery.rs:80
-#: crates/mc-ui/src/win10/processes.rs:88
+#: crates/mc-ui/src/win10/processes.rs:89
 msgid "Network"
 msgstr "Ağ"
 
 #: crates/mc-ui/src/dialogs.rs:466 crates/mc-ui/src/perf/cooling.rs:110
-#: crates/mc-ui/src/win10/details.rs:275 crates/mc-ui/src/win10/processes.rs:89
+#: crates/mc-ui/src/win10/details.rs:275 crates/mc-ui/src/win10/processes.rs:90
 msgid "GPU"
 msgstr "GPU"
 
 #: crates/mc-ui/src/dialogs.rs:467 crates/mc-ui/src/win10/details.rs:276
-#: crates/mc-ui/src/win10/processes.rs:90
+#: crates/mc-ui/src/win10/processes.rs:91
 msgid "GPU engine"
 msgstr "GPU motoru"
 
-#: crates/mc-ui/src/dialogs.rs:477 crates/mc-ui/src/win10/processes.rs:91
+#: crates/mc-ui/src/dialogs.rs:477 crates/mc-ui/src/win10/processes.rs:92
 msgid "GPU Memory"
 msgstr "GPU Belleği"
 
 #: crates/mc-ui/src/dialogs.rs:483 crates/mc-ui/src/perf/gpu.rs:603
-#: crates/mc-ui/src/win10/details.rs:277 crates/mc-ui/src/win10/processes.rs:92
+#: crates/mc-ui/src/win10/details.rs:277 crates/mc-ui/src/win10/processes.rs:93
 msgid "Dedicated GPU memory"
 msgstr "Ayrılmış GPU belleği"
 
@@ -886,11 +888,11 @@ msgstr "Duraklatmak için basılı tutun"
 msgid "translator-credits"
 msgstr "Sabri Ünal <yakushabb@gmail.com>"
 
-#: crates/mc-ui/src/dialogs.rs:597
+#: crates/mc-ui/src/dialogs.rs:602
 msgid "Based on Mission Center"
 msgstr "Mission Center tabanlı"
 
-#: crates/mc-ui/src/dialogs.rs:600
+#: crates/mc-ui/src/dialogs.rs:605
 msgid ""
 "Uses the Mission Center statistics backend (magpie) and code from the "
 "Mission Center project."
@@ -898,19 +900,19 @@ msgstr ""
 "Mission Center istatistik arka ucunu (magpie) ve Mission Center projesinin "
 "kodunu kullanır."
 
-#: crates/mc-ui/src/dialogs.rs:609
+#: crates/mc-ui/src/dialogs.rs:614
 msgid "Standing on the shoulders of giants"
 msgstr "Devlerin omuzlarında"
 
-#: crates/mc-ui/src/dialogs.rs:614
+#: crates/mc-ui/src/dialogs.rs:619
 msgid "And many more... Thank you all!"
 msgstr "Ve daha niceleri… Herkese teşekkürler!"
 
-#: crates/mc-ui/src/dialogs.rs:632
+#: crates/mc-ui/src/dialogs.rs:637
 msgid "System Information"
 msgstr "Sistem bilgileri"
 
-#: crates/mc-ui/src/dialogs.rs:634
+#: crates/mc-ui/src/dialogs.rs:639
 msgid "Copy All"
 msgstr "Tümünü kopyala"
 
@@ -1489,7 +1491,7 @@ msgid "VRAM temperature"
 msgstr "VRAM sıcaklığı"
 
 #: crates/mc-ui/src/perf/gpu.rs:608 crates/mc-ui/src/win10/details.rs:278
-#: crates/mc-ui/src/win10/processes.rs:93
+#: crates/mc-ui/src/win10/processes.rs:94
 msgid "Shared GPU memory"
 msgstr "Paylaşılan GPU belleği"
 
@@ -2244,7 +2246,7 @@ msgstr "Yüksek sınır:"
 msgid "Critical limit:"
 msgstr "Kritik sınır:"
 
-#: crates/mc-ui/src/service_impact.rs:107
+#: crates/mc-ui/src/service_impact.rs:155
 msgid ""
 "The service action was not acknowledged. Refresh the service state before "
 "trying again."
@@ -2252,15 +2254,19 @@ msgstr ""
 "Hizmet işleminin alındığı onaylanmadı. Yeniden denemeden önce hizmet "
 "durumunu yenileyin."
 
-#: crates/mc-ui/src/service_impact.rs:135
+#: crates/mc-ui/src/service_impact.rs:179 crates/mc-ui/src/win10/details.rs:130
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#: crates/mc-ui/src/service_impact.rs:204
 msgid "Restart anyway"
 msgstr "Yine de yeniden başlat"
 
-#: crates/mc-ui/src/service_impact.rs:137
+#: crates/mc-ui/src/service_impact.rs:206
 msgid "Stop anyway"
 msgstr "Yine de durdur"
 
-#: crates/mc-ui/src/service_impact.rs:147
+#: crates/mc-ui/src/service_impact.rs:219
 msgid ""
 "Other services or applications may stop, and your desktop session may end. "
 "Unsaved work may be lost."
@@ -2268,23 +2274,23 @@ msgstr ""
 "Diğer hizmetler veya uygulamalar durabilir ve masaüstü oturumunuz sona "
 "erebilir. Kaydedilmemiş çalışmalar kaybolabilir."
 
-#: crates/mc-ui/src/service_impact.rs:150
+#: crates/mc-ui/src/service_impact.rs:222
 msgid "Checking service dependencies…"
 msgstr "Hizmet bağımlılıkları denetleniyor…"
 
-#: crates/mc-ui/src/service_impact.rs:154
+#: crates/mc-ui/src/service_impact.rs:226
 msgid "Potentially affected systemd units:"
 msgstr "Etkilenebilecek systemd birimleri:"
 
-#: crates/mc-ui/src/service_impact.rs:162
+#: crates/mc-ui/src/service_impact.rs:232
 msgid "Service dependency information is unavailable or incomplete."
 msgstr "Hizmet bağımlılığı bilgileri kullanılamıyor veya eksik."
 
-#: crates/mc-ui/src/service_impact.rs:164
+#: crates/mc-ui/src/service_impact.rs:234
 msgid "No active stop-propagation dependencies were found."
 msgstr "Durdurma işleminin yayıldığı etkin bağımlılık bulunamadı."
 
-#: crates/mc-ui/src/service_impact.rs:168
+#: crates/mc-ui/src/service_impact.rs:238
 msgid ""
 "This check cannot identify every affected application or predict whether a "
 "restart will succeed."
@@ -2292,13 +2298,13 @@ msgstr ""
 "Bu denetim, etkilenen tüm uygulamaları belirleyemez veya yeniden başlatmanın "
 "başarılı olup olmayacağını öngöremez."
 
-#: crates/mc-ui/src/service_impact.rs:169
+#: crates/mc-ui/src/service_impact.rs:239
 msgid "If this service manages your desktop session, log out normally instead."
 msgstr ""
 "Bu hizmet masaüstü oturumunuzu yönetiyorsa bunun yerine normal şekilde "
 "oturumu kapatın."
 
-#: crates/mc-ui/src/service_impact.rs:171
+#: crates/mc-ui/src/service_impact.rs:241
 msgid ""
 "Restarting a stopped service may start it and stop conflicting services."
 msgstr ""
@@ -2472,7 +2478,7 @@ msgid "Failed To Eject"
 msgstr "Çıkartılamadı"
 
 #: crates/mc-ui/src/smart.rs:338 crates/mc-ui/src/win10/details.rs:331
-#: crates/mc-ui/src/win10/processes.rs:828
+#: crates/mc-ui/src/win10/processes.rs:829
 msgid "Kill"
 msgstr "Zorla sonlandır"
 
@@ -2516,13 +2522,14 @@ msgstr "Pencere Sistemi"
 msgid "Virtual Terminal"
 msgstr "Sanal Uçbirim"
 
+#: crates/mc-ui/src/win10/blocks.rs:96 crates/mc-ui/src/win10/blocks.rs:97
+#, rust-format
+msgid "{}/s"
+msgstr "{}/sn"
+
 #: crates/mc-ui/src/win10/details.rs:129
 msgid "Sleeping"
 msgstr "Uykuda"
-
-#: crates/mc-ui/src/win10/details.rs:130
-msgid "Waiting"
-msgstr "Bekliyor"
 
 #: crates/mc-ui/src/win10/details.rs:131
 msgid "Suspended"
@@ -2560,36 +2567,36 @@ msgstr "Kopyalandı"
 msgid "Click to copy"
 msgstr "Kopyalamak için tıklayın"
 
-#: crates/mc-ui/src/win10/performance.rs:405
+#: crates/mc-ui/src/win10/performance.rs:406
 msgid "Graph summary view"
 msgstr "Grafik özet görünümü"
 
-#: crates/mc-ui/src/win10/performance.rs:418
+#: crates/mc-ui/src/win10/performance.rs:419
 msgid "_Copy"
 msgstr "K_opyala"
 
-#: crates/mc-ui/src/win10/performance.rs:1560
+#: crates/mc-ui/src/win10/performance.rs:1647
 msgid "Fans"
 msgstr "Fanlar"
 
-#: crates/mc-ui/src/win10/performance.rs:1578
+#: crates/mc-ui/src/win10/performance.rs:1665
 msgid "Temperatures"
 msgstr "Sıcaklıklar"
 
-#: crates/mc-ui/src/win10/performance.rs:2462
+#: crates/mc-ui/src/win10/performance.rs:2543
 msgid "More details…"
 msgstr "Daha fazla ayrıntı…"
 
-#: crates/mc-ui/src/win10/performance.rs:2563
+#: crates/mc-ui/src/win10/performance.rs:2644
 msgid "Physical memory composition"
 msgstr "Fiziksel bellek bileşimi"
 
-#: crates/mc-ui/src/win10/performance.rs:2583
+#: crates/mc-ui/src/win10/performance.rs:2664
 msgid "Swap usage"
 msgstr "Takas kullanımı"
 
 #. / Network column: what the per-process values (TCP socket counters) include
-#: crates/mc-ui/src/win10/processes.rs:43
+#: crates/mc-ui/src/win10/processes.rs:44
 msgid ""
 "Per-process values count TCP traffic of your processes; UDP (such as QUIC) "
 "and other users' processes are not visible."
@@ -2598,7 +2605,7 @@ msgstr ""
 "diğer kullanıcıların süreçleri görülemez."
 
 #. / Network column while the kernel's socket statistics cannot be read
-#: crates/mc-ui/src/win10/processes.rs:47
+#: crates/mc-ui/src/win10/processes.rs:48
 msgid ""
 "Per-process network usage is unavailable: the kernel's socket statistics "
 "could not be read. The column total shows all network interfaces."
@@ -2606,7 +2613,7 @@ msgstr ""
 "Süreç başına ağ kullanımı kullanılamıyor: çekirdeğin soket istatistikleri "
 "okunamadı. Sütun toplamı tüm ağ arayüzlerini gösterir."
 
-#: crates/mc-ui/src/win10/processes.rs:50
+#: crates/mc-ui/src/win10/processes.rs:51
 msgid ""
 "Utilization is relative to the reported local link speed, not your Internet "
 "plan's speed."
@@ -2614,25 +2621,25 @@ msgstr ""
 "Kullanım, internet paketinizin hızına değil, bildirilen yerel bağlantı "
 "hızına göredir."
 
-#: crates/mc-ui/src/win10/processes.rs:52
+#: crates/mc-ui/src/win10/processes.rs:53
 msgid "Link utilization is unavailable: no usable link speed data."
 msgstr ""
 "Bağlantı kullanımı kullanılamıyor: kullanılabilir bağlantı hızı verisi yok."
 
-#: crates/mc-ui/src/win10/processes.rs:87
+#: crates/mc-ui/src/win10/processes.rs:88
 msgid "Disk"
 msgstr "Disk"
 
-#: crates/mc-ui/src/win10/processes.rs:528
+#: crates/mc-ui/src/win10/processes.rs:529
 #, rust-format
 msgid "All network interfaces: {}"
 msgstr "Tüm ağ arayüzleri: {}"
 
-#: crates/mc-ui/src/win10/processes.rs:833
+#: crates/mc-ui/src/win10/processes.rs:834
 msgid "Go to service"
 msgstr "Hizmete git"
 
-#: crates/mc-ui/src/win10/processes.rs:838
+#: crates/mc-ui/src/win10/processes.rs:839
 msgid "Properties"
 msgstr "Özellikler"
 
@@ -2640,19 +2647,19 @@ msgstr "Özellikler"
 msgid "Disabled"
 msgstr "Devre dışı"
 
-#: crates/mc-ui/src/win10/services.rs:271
+#: crates/mc-ui/src/win10/services.rs:286
 msgid "Start"
 msgstr "Başlat"
 
-#: crates/mc-ui/src/win10/services.rs:274
+#: crates/mc-ui/src/win10/services.rs:289
 msgid "Stop"
 msgstr "Durdur"
 
-#: crates/mc-ui/src/win10/services.rs:277
+#: crates/mc-ui/src/win10/services.rs:292
 msgid "Restart"
 msgstr "Yeniden Başlat"
 
-#: crates/mc-ui/src/win10/services.rs:281
+#: crates/mc-ui/src/win10/services.rs:296
 msgid "Go to processes"
 msgstr "Süreçlere git"
 

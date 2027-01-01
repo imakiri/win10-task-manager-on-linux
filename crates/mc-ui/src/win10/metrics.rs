@@ -136,6 +136,13 @@ pub const DISK_TRANSFER_H: f32 = 66.;
 pub const MEMORY_COMPOSITION_H: f32 = 52.;
 pub const MEMORY_GRAPH_MIN_H: f32 = 52.;
 
+/// Own: tabs that are a scrolled column of blocks, some of them side by side.
+pub const BLOCKS_MARGIN: f32 = 20.;
+pub const BLOCKS_HEAD_H: f32 = 114.;
+pub const BLOCKS_CAPTION_H: f32 = 13.;
+pub const BLOCKS_GAP: f32 = 20.;
+pub const BLOCKS_GRAPH_H: f32 = 80.;
+
 /// Own metadata adaptation, shared by System and the overflow popup.
 pub const METADATA_VALUE_GAP: f32 = 12.;
 pub const METADATA_MORE_W: f32 = 100.;

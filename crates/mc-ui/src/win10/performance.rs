@@ -163,7 +163,7 @@ pub fn device_colors(kind: DeviceType) -> pal::DeviceColors {
     }
 }
 
-fn style_graph(graph: &mut Graph, colors: pal::DeviceColors) {
+pub(super) fn style_graph(graph: &mut Graph, colors: pal::DeviceColors) {
     graph.set_base_color(colors.line);
     graph.set_fill(colors.fill);
 }
@@ -1072,7 +1072,7 @@ fn card_response(
 }
 
 /// The page's own vertical scroll: wheel, clamping and the scrollbar lane.
-fn scrolled_page(
+pub(super) fn scrolled_page(
     ui: &mut Ui,
     page: Rect,
     salt: &str,

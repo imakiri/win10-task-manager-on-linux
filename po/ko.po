@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: missioncenter\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:07+0000\n"
+"POT-Creation-Date: 2027-01-01 20:35+0000\n"
 "PO-Revision-Date: 2026-08-01 07:01+0000\n"
 "Last-Translator: Doyoung Park <doyoungp.00@gmail.com>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/mission-center/"
@@ -158,8 +158,8 @@ msgid "Driver-reported allocation; not a resident-memory total"
 msgstr "드라이버가 보고한 할당량으로, 상주 메모리 합계가 아닙니다"
 
 #: crates/mc-core/src/i18n.rs:640 crates/mc-core/src/i18n.rs:645
-#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2502
-#: crates/mc-ui/src/app.rs:2510 crates/mc-ui/src/cx.rs:66
+#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2529
+#: crates/mc-ui/src/app.rs:2537 crates/mc-ui/src/cx.rs:66
 #: crates/mc-ui/src/perf/cpu.rs:569 crates/mc-ui/src/table.rs:211
 msgid "Processes"
 msgstr "프로세스"
@@ -221,6 +221,7 @@ msgid "Zram allocator memory"
 msgstr "zram 할당자 메모리"
 
 #. Synthetic bucket: a real cgroup's literal name is never localized.
+#. / Share of time; small waits keep a digit, they are what the graph is for.
 #: crates/mc-core/src/table.rs:701 crates/mc-ui/src/dialogs.rs:290
 #: crates/mc-ui/src/perf/batteries.rs:208 crates/mc-ui/src/perf/battery.rs:59
 #: crates/mc-ui/src/perf/battery.rs:370 crates/mc-ui/src/perf/cpu.rs:243
@@ -239,6 +240,7 @@ msgstr "zram 할당자 메모리"
 #: crates/mc-ui/src/perf/network.rs:199 crates/mc-ui/src/perf/network.rs:341
 #: crates/mc-ui/src/perf/network.rs:342 crates/mc-ui/src/smart.rs:140
 #: crates/mc-ui/src/smart.rs:380 crates/mc-ui/src/table.rs:225
+#: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
 #: crates/mc-ui/src/win10/details.rs:133
 msgid "Unknown"
 msgstr "알 수 없음"
@@ -255,12 +257,12 @@ msgstr "앱"
 msgid "Control groups"
 msgstr "제어 그룹"
 
-#: crates/mc-core/src/table.rs:971 crates/mc-ui/src/service_impact.rs:144
+#: crates/mc-core/src/table.rs:971 crates/mc-ui/src/service_impact.rs:216
 #: crates/mc-ui/src/table.rs:213
 msgid "User Services"
 msgstr "사용자 서비스"
 
-#: crates/mc-core/src/table.rs:977 crates/mc-ui/src/service_impact.rs:144
+#: crates/mc-core/src/table.rs:977 crates/mc-ui/src/service_impact.rs:216
 #: crates/mc-ui/src/table.rs:214
 msgid "System Services"
 msgstr "시스템 서비스"
@@ -269,93 +271,93 @@ msgstr "시스템 서비스"
 msgid "Launch shortcuts saved in the desktop settings."
 msgstr "실행 바로 가기가 데스크톱 설정에 저장되었습니다."
 
-#: crates/mc-ui/src/app.rs:686
+#: crates/mc-ui/src/app.rs:688
 msgid "Hardware access enabled."
 msgstr "하드웨어 액세스가 활성화되었습니다."
 
-#: crates/mc-ui/src/app.rs:689
+#: crates/mc-ui/src/app.rs:691
 msgid "Local monitoring stopped; permanent access revoked."
 msgstr "로컬 모니터링이 중지되었으며 영구 액세스 권한이 취소되었습니다."
 
-#: crates/mc-ui/src/app.rs:1050
+#: crates/mc-ui/src/app.rs:1052
 msgid "Cancelling the pending operation before revoking access…"
 msgstr "액세스 권한을 취소하기 전에 보류 중인 작업을 취소하는 중…"
 
-#: crates/mc-ui/src/app.rs:1072
+#: crates/mc-ui/src/app.rs:1074
 msgid "Cancellation requested; waiting for the authorized operation to finish."
 msgstr "취소를 요청했습니다. 승인된 작업이 완료될 때까지 기다리는 중입니다."
 
-#: crates/mc-ui/src/app.rs:1127
+#: crates/mc-ui/src/app.rs:1129
 msgid "The hardware request could not be queued. Try again."
 msgstr "하드웨어 요청을 대기열에 추가할 수 없습니다. 다시 시도하세요."
 
-#: crates/mc-ui/src/app.rs:1144
+#: crates/mc-ui/src/app.rs:1146
 msgid "Waiting for hardware authorization…"
 msgstr "하드웨어 액세스 승인을 기다리는 중…"
 
-#: crates/mc-ui/src/app.rs:1146
+#: crates/mc-ui/src/app.rs:1148
 msgid "Disabling hardware access…"
 msgstr "하드웨어 액세스를 비활성화하는 중…"
 
-#: crates/mc-ui/src/app.rs:1148
+#: crates/mc-ui/src/app.rs:1150
 msgid "Waiting for service installation authorization…"
 msgstr "서비스 설치 승인을 기다리는 중…"
 
-#: crates/mc-ui/src/app.rs:1150 crates/mc-ui/src/perf/mem_slots.rs:426
+#: crates/mc-ui/src/app.rs:1152 crates/mc-ui/src/perf/mem_slots.rs:426
 msgid "Reading SPD…"
 msgstr "SPD 읽는 중…"
 
-#: crates/mc-ui/src/app.rs:1220 crates/mc-ui/src/app.rs:1498
-#: crates/mc-ui/src/app.rs:3443 crates/mc-ui/src/app.rs:3452
-#: crates/mc-ui/src/app.rs:3481 crates/mc-ui/src/app.rs:3505
+#: crates/mc-ui/src/app.rs:1222 crates/mc-ui/src/app.rs:1525
+#: crates/mc-ui/src/app.rs:3835 crates/mc-ui/src/app.rs:3844
+#: crates/mc-ui/src/app.rs:3873 crates/mc-ui/src/app.rs:3897
 #: crates/mc-ui/src/dialogs.rs:531 crates/mc-ui/src/dialogs.rs:541
 msgid "Search"
 msgstr "검색"
 
-#: crates/mc-ui/src/app.rs:1227 crates/mc-ui/src/app.rs:1897
+#: crates/mc-ui/src/app.rs:1229 crates/mc-ui/src/app.rs:1924
 #: crates/mc-ui/src/perf/mem_slots.rs:437
-#: crates/mc-ui/src/service_impact.rs:108 crates/mc-ui/src/smart.rs:278
+#: crates/mc-ui/src/service_impact.rs:156 crates/mc-ui/src/smart.rs:278
 #: crates/mc-ui/src/smart.rs:352 crates/mc-ui/src/win10/language_picker.rs:256
 msgid "Close"
 msgstr "닫기"
 
-#: crates/mc-ui/src/app.rs:1385
+#: crates/mc-ui/src/app.rs:1412
 msgid "Run new task"
 msgstr "새 작업 실행"
 
-#: crates/mc-ui/src/app.rs:1389
+#: crates/mc-ui/src/app.rs:1416
 msgid "Exit"
 msgstr "종료"
 
-#: crates/mc-ui/src/app.rs:1404
+#: crates/mc-ui/src/app.rs:1431
 msgid "Waiting for the window manager to confirm always on top."
 msgstr "창 관리자가 항상 위 상태를 확인할 때까지 기다리는 중입니다."
 
-#: crates/mc-ui/src/app.rs:1409
+#: crates/mc-ui/src/app.rs:1436
 msgid "Always on top is unavailable on this desktop."
 msgstr "이 데스크톱에서는 항상 위 기능을 사용할 수 없습니다."
 
-#: crates/mc-ui/src/app.rs:1412
+#: crates/mc-ui/src/app.rs:1439
 msgid "The window manager could not find the Task Manager window."
 msgstr "창 관리자가 작업 관리자 창을 찾을 수 없습니다."
 
-#: crates/mc-ui/src/app.rs:1415
+#: crates/mc-ui/src/app.rs:1442
 msgid "The window manager could not identify a unique Task Manager window."
 msgstr "창 관리자가 고유한 작업 관리자 창을 식별할 수 없습니다."
 
-#: crates/mc-ui/src/app.rs:1418
+#: crates/mc-ui/src/app.rs:1445
 msgid "The window manager did not apply the requested always-on-top state."
 msgstr "창 관리자가 요청한 항상 위 상태를 적용하지 않았습니다."
 
-#: crates/mc-ui/src/app.rs:1421
+#: crates/mc-ui/src/app.rs:1448
 msgid "The window manager did not confirm always on top in time."
 msgstr "창 관리자가 제한 시간 내에 항상 위 상태를 확인하지 않았습니다."
 
-#: crates/mc-ui/src/app.rs:1424
+#: crates/mc-ui/src/app.rs:1451
 msgid "Could not communicate with the window manager to set always on top."
 msgstr "항상 위 설정을 위해 창 관리자와 통신할 수 없습니다."
 
-#: crates/mc-ui/src/app.rs:1427
+#: crates/mc-ui/src/app.rs:1454
 msgid ""
 "Could not remove the window manager script. Further always-on-top changes "
 "are disabled."
@@ -363,126 +365,126 @@ msgstr ""
 "창 관리자 스크립트를 제거할 수 없습니다. 항상 위 상태를 더 이상 변경할 수 없"
 "습니다."
 
-#: crates/mc-ui/src/app.rs:1433
+#: crates/mc-ui/src/app.rs:1460
 msgid "Always on top"
 msgstr "항상 위"
 
-#: crates/mc-ui/src/app.rs:1441
+#: crates/mc-ui/src/app.rs:1468
 msgid "Language…"
 msgstr "언어…"
 
-#: crates/mc-ui/src/app.rs:1444 crates/mc-ui/src/dialogs.rs:552
+#: crates/mc-ui/src/app.rs:1471 crates/mc-ui/src/dialogs.rs:552
 msgid "Keyboard Shortcuts"
 msgstr "키보드 단축키"
 
-#: crates/mc-ui/src/app.rs:1463 crates/mc-ui/src/dialogs.rs:511
+#: crates/mc-ui/src/app.rs:1490 crates/mc-ui/src/dialogs.rs:511
 msgid "Show Keyboard Shortcuts"
 msgstr "단축키 보이기"
 
-#: crates/mc-ui/src/app.rs:1469 crates/mc-ui/src/app.rs:1870
+#: crates/mc-ui/src/app.rs:1496 crates/mc-ui/src/app.rs:1897
 msgid "Extended hardware monitoring"
 msgstr "확장 하드웨어 모니터링"
 
-#: crates/mc-ui/src/app.rs:1480
+#: crates/mc-ui/src/app.rs:1507
 msgid "Install hardware monitoring service…"
 msgstr "하드웨어 모니터링 서비스 설치…"
 
-#: crates/mc-ui/src/app.rs:1489
+#: crates/mc-ui/src/app.rs:1516
 #, rust-format
 msgid "About {}"
 msgstr "{} 정보"
 
-#: crates/mc-ui/src/app.rs:1504
+#: crates/mc-ui/src/app.rs:1531
 msgid "Theme"
 msgstr "테마"
 
-#: crates/mc-ui/src/app.rs:1507
+#: crates/mc-ui/src/app.rs:1534
 msgid "Light"
 msgstr "밝게"
 
-#: crates/mc-ui/src/app.rs:1508
+#: crates/mc-ui/src/app.rs:1535
 msgid "Dark"
 msgstr "어둡게"
 
-#: crates/mc-ui/src/app.rs:1509 crates/mc-ui/src/perf/system.rs:54
+#: crates/mc-ui/src/app.rs:1536 crates/mc-ui/src/perf/system.rs:54
 #: crates/mc-ui/src/perf/system.rs:71 crates/mc-ui/src/perf/system.rs:141
 #: crates/mc-ui/src/perf/system.rs:271
 msgid "System"
 msgstr "시스템"
 
-#: crates/mc-ui/src/app.rs:1517
+#: crates/mc-ui/src/app.rs:1544
 msgid "Refresh now"
 msgstr "지금 새로 고침"
 
-#: crates/mc-ui/src/app.rs:1523
+#: crates/mc-ui/src/app.rs:1550
 msgid "Group by type"
 msgstr "유형별 그룹화"
 
-#: crates/mc-ui/src/app.rs:1529
+#: crates/mc-ui/src/app.rs:1556
 msgid "Expand all"
 msgstr "모두 확장"
 
-#: crates/mc-ui/src/app.rs:1532
+#: crates/mc-ui/src/app.rs:1559
 msgid "Collapse all"
 msgstr "모두 축소"
 
-#: crates/mc-ui/src/app.rs:1539
+#: crates/mc-ui/src/app.rs:1566
 msgid "Show virtual network adapters"
 msgstr "가상 네트워크 어댑터 표시"
 
-#: crates/mc-ui/src/app.rs:1548
+#: crates/mc-ui/src/app.rs:1575
 msgid "Animate fans"
 msgstr "팬 애니메이션 표시"
 
-#: crates/mc-ui/src/app.rs:1554
+#: crates/mc-ui/src/app.rs:1581
 msgid "Update speed"
 msgstr "업데이트 속도"
 
-#: crates/mc-ui/src/app.rs:1555 crates/mc-ui/src/perf/cooling.rs:396
+#: crates/mc-ui/src/app.rs:1582 crates/mc-ui/src/perf/cooling.rs:396
 msgid "High"
 msgstr "높음"
 
-#: crates/mc-ui/src/app.rs:1555
+#: crates/mc-ui/src/app.rs:1582
 msgid "Normal"
 msgstr "보통"
 
-#: crates/mc-ui/src/app.rs:1555
+#: crates/mc-ui/src/app.rs:1582
 msgid "Low"
 msgstr "낮음"
 
-#: crates/mc-ui/src/app.rs:1564
+#: crates/mc-ui/src/app.rs:1591
 msgid "Paused"
 msgstr "일시 중지"
 
-#: crates/mc-ui/src/app.rs:1600
+#: crates/mc-ui/src/app.rs:1627
 msgid "Create new task"
 msgstr "새 작업 만들기"
 
-#: crates/mc-ui/src/app.rs:1608
+#: crates/mc-ui/src/app.rs:1635
 msgid "Type the name of a program and Task Manager will start it."
 msgstr "프로그램 이름을 입력하면 작업 관리자가 해당 프로그램을 시작합니다."
 
-#: crates/mc-ui/src/app.rs:1612
+#: crates/mc-ui/src/app.rs:1639
 msgid "Open:"
 msgstr "열기:"
 
-#: crates/mc-ui/src/app.rs:1625 crates/mc-ui/src/service_impact.rs:175
+#: crates/mc-ui/src/app.rs:1652 crates/mc-ui/src/service_impact.rs:246
 msgid "Cancel"
 msgstr "취소"
 
-#: crates/mc-ui/src/app.rs:1630
+#: crates/mc-ui/src/app.rs:1657
 msgid "OK"
 msgstr "확인"
 
-#: crates/mc-ui/src/app.rs:1653
+#: crates/mc-ui/src/app.rs:1680
 msgid "Applying language…"
 msgstr "언어 적용 중…"
 
-#: crates/mc-ui/src/app.rs:1656
+#: crates/mc-ui/src/app.rs:1683
 msgid "The selected translation is unavailable; English is shown."
 msgstr "선택한 언어의 번역을 사용할 수 없어 영어로 표시합니다."
 
-#: crates/mc-ui/src/app.rs:1661
+#: crates/mc-ui/src/app.rs:1688
 msgid ""
 "A font for the selected language was not found. Some characters may be "
 "missing."
@@ -490,34 +492,34 @@ msgstr ""
 "선택한 언어를 지원하는 글꼴을 찾지 못했습니다. 일부 문자가 표시되지 않을 수 "
 "있습니다."
 
-#: crates/mc-ui/src/app.rs:1727
+#: crates/mc-ui/src/app.rs:1755
 msgid "File"
 msgstr "파일"
 
-#: crates/mc-ui/src/app.rs:1727
+#: crates/mc-ui/src/app.rs:1755
 msgid "Options"
 msgstr "옵션"
 
-#: crates/mc-ui/src/app.rs:1727 crates/mc-ui/src/app.rs:3500
-#: crates/mc-ui/src/app.rs:3709 crates/mc-ui/src/win10/performance.rs:408
+#: crates/mc-ui/src/app.rs:1755 crates/mc-ui/src/app.rs:3892
+#: crates/mc-ui/src/app.rs:4101 crates/mc-ui/src/win10/performance.rs:409
 msgid "View"
 msgstr "보기"
 
-#: crates/mc-ui/src/app.rs:1750
+#: crates/mc-ui/src/app.rs:1778
 msgid "Fewer details"
 msgstr "간단히"
 
-#: crates/mc-ui/src/app.rs:1752
+#: crates/mc-ui/src/app.rs:1780
 msgid "More details"
 msgstr "자세히"
 
-#: crates/mc-ui/src/app.rs:1760 crates/mc-ui/src/app.rs:1826
+#: crates/mc-ui/src/app.rs:1788 crates/mc-ui/src/app.rs:1854
 #: crates/mc-ui/src/win10/details.rs:328
-#: crates/mc-ui/src/win10/processes.rs:824
+#: crates/mc-ui/src/win10/processes.rs:825
 msgid "End task"
 msgstr "작업 끝내기"
 
-#: crates/mc-ui/src/app.rs:1873
+#: crates/mc-ui/src/app.rs:1900
 msgid ""
 "Without an installed service, the helper runs only until Task Manager "
 "closes. Install the service for persistent access across restarts."
@@ -525,39 +527,39 @@ msgstr ""
 "서비스가 설치되지 않은 경우 도우미는 작업 관리자를 닫을 때까지만 실행됩니다. "
 "다시 시작한 후에도 액세스하려면 서비스를 설치하세요."
 
-#: crates/mc-ui/src/app.rs:1875
+#: crates/mc-ui/src/app.rs:1902
 msgid "Off"
 msgstr "꺼짐"
 
-#: crates/mc-ui/src/app.rs:1876
+#: crates/mc-ui/src/app.rs:1903
 msgid "Temporary"
 msgstr "임시"
 
-#: crates/mc-ui/src/app.rs:1877
+#: crates/mc-ui/src/app.rs:1904
 msgid "Persistent"
 msgstr "영구"
 
-#: crates/mc-ui/src/app.rs:1880
+#: crates/mc-ui/src/app.rs:1907
 msgid "Revoked"
 msgstr "취소됨"
 
-#: crates/mc-ui/src/app.rs:1881
+#: crates/mc-ui/src/app.rs:1908
 msgid "Granted"
 msgstr "허용됨"
 
-#: crates/mc-ui/src/app.rs:1882
+#: crates/mc-ui/src/app.rs:1909
 msgid "Unconfirmed"
 msgstr "미확인"
 
-#: crates/mc-ui/src/app.rs:1884
+#: crates/mc-ui/src/app.rs:1911
 msgid "Access"
 msgstr "액세스"
 
-#: crates/mc-ui/src/app.rs:1884
+#: crates/mc-ui/src/app.rs:1911
 msgid "Permanent grant"
 msgstr "영구 승인"
 
-#: crates/mc-ui/src/app.rs:1886
+#: crates/mc-ui/src/app.rs:1913
 msgid ""
 "Without an installed helper, authorization runs administrator code embedded "
 "in this build. Installed-helper authorization does not fall back after "
@@ -566,32 +568,32 @@ msgstr ""
 "도우미가 설치되지 않은 경우 승인 시 이 빌드에 내장된 관리자 코드가 실행됩니"
 "다. 설치된 도우미의 승인이 거부되면 대체 방식으로 전환하지 않습니다."
 
-#: crates/mc-ui/src/app.rs:1887
+#: crates/mc-ui/src/app.rs:1914
 msgid "Retry hardware access…"
 msgstr "하드웨어 액세스 다시 시도…"
 
-#: crates/mc-ui/src/app.rs:1890
+#: crates/mc-ui/src/app.rs:1917
 msgid "Revoke permanent access"
 msgstr "영구 액세스 권한 취소"
 
-#: crates/mc-ui/src/app.rs:1893
+#: crates/mc-ui/src/app.rs:1920
 msgid "Cancel operation"
 msgstr "작업 취소"
 
-#: crates/mc-ui/src/app.rs:1894
+#: crates/mc-ui/src/app.rs:1921
 msgid "Install service…"
 msgstr "서비스 설치…"
 
-#: crates/mc-ui/src/app.rs:3485 crates/mc-ui/src/dialogs.rs:222
+#: crates/mc-ui/src/app.rs:3877 crates/mc-ui/src/dialogs.rs:222
 #: crates/mc-ui/src/dialogs.rs:408 crates/mc-ui/src/smart.rs:387
 #: crates/mc-ui/src/smart.rs:409 crates/mc-ui/src/win10/details.rs:269
-#: crates/mc-ui/src/win10/processes.rs:82
-#: crates/mc-ui/src/win10/services.rs:230
+#: crates/mc-ui/src/win10/processes.rs:83
+#: crates/mc-ui/src/win10/services.rs:245
 msgid "Name"
 msgstr "이름"
 
-#: crates/mc-ui/src/app.rs:3666 crates/mc-ui/src/app.rs:3671
-#: crates/mc-ui/src/app.rs:3680 crates/mc-ui/src/app.rs:3701
+#: crates/mc-ui/src/app.rs:4058 crates/mc-ui/src/app.rs:4063
+#: crates/mc-ui/src/app.rs:4072 crates/mc-ui/src/app.rs:4093
 #: crates/mc-ui/src/perf/cpu.rs:565 crates/mc-ui/src/perf/gpu.rs:586
 #: crates/mc-ui/src/perf/gpu.rs:1125
 msgid "Utilization"
@@ -601,7 +603,7 @@ msgstr "사용률"
 msgid "Performance"
 msgstr "성능"
 
-#: crates/mc-ui/src/cx.rs:68 crates/mc-ui/src/win10/services.rs:284
+#: crates/mc-ui/src/cx.rs:68 crates/mc-ui/src/win10/services.rs:299
 msgid "Details"
 msgstr "세부정보"
 
@@ -622,11 +624,11 @@ msgstr "상태"
 msgid "The current state of the service"
 msgstr "서비스의 현재 상태"
 
-#: crates/mc-ui/src/dialogs.rs:189 crates/mc-ui/src/service_impact.rs:130
+#: crates/mc-ui/src/dialogs.rs:189 crates/mc-ui/src/service_impact.rs:199
 msgid "Restart service"
 msgstr "서비스 재시작"
 
-#: crates/mc-ui/src/dialogs.rs:196 crates/mc-ui/src/service_impact.rs:132
+#: crates/mc-ui/src/dialogs.rs:196 crates/mc-ui/src/service_impact.rs:201
 msgid "Stop service"
 msgstr "서비스 중단"
 
@@ -648,12 +650,12 @@ msgstr "실패함"
 msgid "Stopped"
 msgstr "중단됨"
 
-#: crates/mc-ui/src/dialogs.rs:232 crates/mc-ui/src/win10/services.rs:232
+#: crates/mc-ui/src/dialogs.rs:232 crates/mc-ui/src/win10/services.rs:247
 msgid "Description"
 msgstr "설명"
 
 #: crates/mc-ui/src/dialogs.rs:242 crates/mc-ui/src/win10/details.rs:271
-#: crates/mc-ui/src/win10/services.rs:233
+#: crates/mc-ui/src/win10/services.rs:248
 msgid "Status"
 msgstr "상태"
 
@@ -677,7 +679,7 @@ msgstr "프로세스 ID"
 msgid "User"
 msgstr "사용자"
 
-#: crates/mc-ui/src/dialogs.rs:280 crates/mc-ui/src/win10/services.rs:234
+#: crates/mc-ui/src/dialogs.rs:280 crates/mc-ui/src/win10/services.rs:249
 msgid "Group"
 msgstr "그룹"
 
@@ -724,7 +726,7 @@ msgstr "제어 그룹"
 #: crates/mc-ui/src/dialogs.rs:404 crates/mc-ui/src/dialogs.rs:454
 #: crates/mc-ui/src/perf/memory.rs:82 crates/mc-ui/src/perf/memory.rs:317
 #: crates/mc-ui/src/perf/memory.rs:614 crates/mc-ui/src/perf/system.rs:167
-#: crates/mc-ui/src/win10/details.rs:274 crates/mc-ui/src/win10/processes.rs:85
+#: crates/mc-ui/src/win10/details.rs:274 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "메모리"
 
@@ -733,8 +735,8 @@ msgid "App ID"
 msgstr "앱 ID"
 
 #: crates/mc-ui/src/dialogs.rs:409 crates/mc-ui/src/win10/details.rs:270
-#: crates/mc-ui/src/win10/processes.rs:83
-#: crates/mc-ui/src/win10/services.rs:231
+#: crates/mc-ui/src/win10/processes.rs:84
+#: crates/mc-ui/src/win10/services.rs:246
 msgid "PID"
 msgstr "프로세스 ID"
 
@@ -754,11 +756,11 @@ msgstr "리소스 사용량"
 #: crates/mc-ui/src/dialogs.rs:452 crates/mc-ui/src/perf/cooling.rs:115
 #: crates/mc-ui/src/perf/cpu.rs:108 crates/mc-ui/src/perf/cpu.rs:340
 #: crates/mc-ui/src/perf/cpu.rs:639 crates/mc-ui/src/win10/details.rs:273
-#: crates/mc-ui/src/win10/processes.rs:84
+#: crates/mc-ui/src/win10/processes.rs:85
 msgid "CPU"
 msgstr "CPU"
 
-#: crates/mc-ui/src/dialogs.rs:457 crates/mc-ui/src/win10/processes.rs:86
+#: crates/mc-ui/src/dialogs.rs:457 crates/mc-ui/src/win10/processes.rs:87
 msgid "Swap"
 msgstr "스왑"
 
@@ -767,26 +769,26 @@ msgid "Drives"
 msgstr "드라이브"
 
 #: crates/mc-ui/src/dialogs.rs:463 crates/mc-ui/src/perf/battery.rs:80
-#: crates/mc-ui/src/win10/processes.rs:88
+#: crates/mc-ui/src/win10/processes.rs:89
 msgid "Network"
 msgstr "네트워크"
 
 #: crates/mc-ui/src/dialogs.rs:466 crates/mc-ui/src/perf/cooling.rs:110
-#: crates/mc-ui/src/win10/details.rs:275 crates/mc-ui/src/win10/processes.rs:89
+#: crates/mc-ui/src/win10/details.rs:275 crates/mc-ui/src/win10/processes.rs:90
 msgid "GPU"
 msgstr "GPU"
 
 #: crates/mc-ui/src/dialogs.rs:467 crates/mc-ui/src/win10/details.rs:276
-#: crates/mc-ui/src/win10/processes.rs:90
+#: crates/mc-ui/src/win10/processes.rs:91
 msgid "GPU engine"
 msgstr "GPU 엔진"
 
-#: crates/mc-ui/src/dialogs.rs:477 crates/mc-ui/src/win10/processes.rs:91
+#: crates/mc-ui/src/dialogs.rs:477 crates/mc-ui/src/win10/processes.rs:92
 msgid "GPU Memory"
 msgstr "GPU 메모리"
 
 #: crates/mc-ui/src/dialogs.rs:483 crates/mc-ui/src/perf/gpu.rs:603
-#: crates/mc-ui/src/win10/details.rs:277 crates/mc-ui/src/win10/processes.rs:92
+#: crates/mc-ui/src/win10/details.rs:277 crates/mc-ui/src/win10/processes.rs:93
 msgid "Dedicated GPU memory"
 msgstr "전용 GPU 메모리"
 
@@ -880,29 +882,29 @@ msgstr ""
 "Doyoung Park <doyoungp.00@gmail.com>\n"
 "Seong-ho Cho <shcho@gnome.org>"
 
-#: crates/mc-ui/src/dialogs.rs:597
+#: crates/mc-ui/src/dialogs.rs:602
 msgid "Based on Mission Center"
 msgstr "Mission Center 기반"
 
-#: crates/mc-ui/src/dialogs.rs:600
+#: crates/mc-ui/src/dialogs.rs:605
 msgid ""
 "Uses the Mission Center statistics backend (magpie) and code from the "
 "Mission Center project."
 msgstr "Mission Center의 통계 백엔드(magpie)와 프로젝트 코드를 사용합니다."
 
-#: crates/mc-ui/src/dialogs.rs:609
+#: crates/mc-ui/src/dialogs.rs:614
 msgid "Standing on the shoulders of giants"
 msgstr "거인의 어깨 위에 서서"
 
-#: crates/mc-ui/src/dialogs.rs:614
+#: crates/mc-ui/src/dialogs.rs:619
 msgid "And many more... Thank you all!"
 msgstr "그 외에도 수많은 분들께 감사드립니다!"
 
-#: crates/mc-ui/src/dialogs.rs:632
+#: crates/mc-ui/src/dialogs.rs:637
 msgid "System Information"
 msgstr "시스템 정보"
 
-#: crates/mc-ui/src/dialogs.rs:634
+#: crates/mc-ui/src/dialogs.rs:639
 msgid "Copy All"
 msgstr "모두 복사"
 
@@ -1478,7 +1480,7 @@ msgid "VRAM temperature"
 msgstr "VRAM 온도"
 
 #: crates/mc-ui/src/perf/gpu.rs:608 crates/mc-ui/src/win10/details.rs:278
-#: crates/mc-ui/src/win10/processes.rs:93
+#: crates/mc-ui/src/win10/processes.rs:94
 msgid "Shared GPU memory"
 msgstr "공유 GPU 메모리"
 
@@ -2229,7 +2231,7 @@ msgstr "고온 한계:"
 msgid "Critical limit:"
 msgstr "위험 온도 한계:"
 
-#: crates/mc-ui/src/service_impact.rs:107
+#: crates/mc-ui/src/service_impact.rs:155
 msgid ""
 "The service action was not acknowledged. Refresh the service state before "
 "trying again."
@@ -2237,15 +2239,19 @@ msgstr ""
 "서비스 작업 요청에 대한 수신 확인이 없습니다. 다시 시도하기 전에 서비스 상태"
 "를 새로 고치세요."
 
-#: crates/mc-ui/src/service_impact.rs:135
+#: crates/mc-ui/src/service_impact.rs:179 crates/mc-ui/src/win10/details.rs:130
+msgid "Waiting"
+msgstr "대기 중"
+
+#: crates/mc-ui/src/service_impact.rs:204
 msgid "Restart anyway"
 msgstr "그래도 재시작"
 
-#: crates/mc-ui/src/service_impact.rs:137
+#: crates/mc-ui/src/service_impact.rs:206
 msgid "Stop anyway"
 msgstr "그래도 중단"
 
-#: crates/mc-ui/src/service_impact.rs:147
+#: crates/mc-ui/src/service_impact.rs:219
 msgid ""
 "Other services or applications may stop, and your desktop session may end. "
 "Unsaved work may be lost."
@@ -2253,23 +2259,23 @@ msgstr ""
 "다른 서비스나 애플리케이션이 중단되고 데스크톱 세션이 종료될 수 있습니다. 저"
 "장하지 않은 작업이 손실될 수 있습니다."
 
-#: crates/mc-ui/src/service_impact.rs:150
+#: crates/mc-ui/src/service_impact.rs:222
 msgid "Checking service dependencies…"
 msgstr "서비스 종속 관계 확인 중…"
 
-#: crates/mc-ui/src/service_impact.rs:154
+#: crates/mc-ui/src/service_impact.rs:226
 msgid "Potentially affected systemd units:"
 msgstr "영향을 받을 수 있는 systemd 유닛:"
 
-#: crates/mc-ui/src/service_impact.rs:162
+#: crates/mc-ui/src/service_impact.rs:232
 msgid "Service dependency information is unavailable or incomplete."
 msgstr "서비스 종속 관계 정보를 사용할 수 없거나 불완전합니다."
 
-#: crates/mc-ui/src/service_impact.rs:164
+#: crates/mc-ui/src/service_impact.rs:234
 msgid "No active stop-propagation dependencies were found."
 msgstr "중단이 전파되는 활성 종속 관계를 찾지 못했습니다."
 
-#: crates/mc-ui/src/service_impact.rs:168
+#: crates/mc-ui/src/service_impact.rs:238
 msgid ""
 "This check cannot identify every affected application or predict whether a "
 "restart will succeed."
@@ -2277,11 +2283,11 @@ msgstr ""
 "이 확인으로 영향을 받는 모든 애플리케이션을 식별하거나 재시작의 성공 여부를 "
 "예측할 수는 없습니다."
 
-#: crates/mc-ui/src/service_impact.rs:169
+#: crates/mc-ui/src/service_impact.rs:239
 msgid "If this service manages your desktop session, log out normally instead."
 msgstr "이 서비스가 데스크톱 세션을 관리한다면 대신 정상적으로 로그아웃하세요."
 
-#: crates/mc-ui/src/service_impact.rs:171
+#: crates/mc-ui/src/service_impact.rs:241
 msgid ""
 "Restarting a stopped service may start it and stop conflicting services."
 msgstr ""
@@ -2455,7 +2461,7 @@ msgid "Failed To Eject"
 msgstr "꺼내기 실패"
 
 #: crates/mc-ui/src/smart.rs:338 crates/mc-ui/src/win10/details.rs:331
-#: crates/mc-ui/src/win10/processes.rs:828
+#: crates/mc-ui/src/win10/processes.rs:829
 msgid "Kill"
 msgstr "강제 종료"
 
@@ -2499,13 +2505,14 @@ msgstr "윈도잉 시스템"
 msgid "Virtual Terminal"
 msgstr "가상 터미널"
 
+#: crates/mc-ui/src/win10/blocks.rs:96 crates/mc-ui/src/win10/blocks.rs:97
+#, rust-format
+msgid "{}/s"
+msgstr "{}/초"
+
 #: crates/mc-ui/src/win10/details.rs:129
 msgid "Sleeping"
 msgstr "휴면 중"
-
-#: crates/mc-ui/src/win10/details.rs:130
-msgid "Waiting"
-msgstr "대기 중"
 
 #: crates/mc-ui/src/win10/details.rs:131
 msgid "Suspended"
@@ -2543,36 +2550,36 @@ msgstr "복사됨"
 msgid "Click to copy"
 msgstr "클릭하여 복사"
 
-#: crates/mc-ui/src/win10/performance.rs:405
+#: crates/mc-ui/src/win10/performance.rs:406
 msgid "Graph summary view"
 msgstr "그래프 요약 보기"
 
-#: crates/mc-ui/src/win10/performance.rs:418
+#: crates/mc-ui/src/win10/performance.rs:419
 msgid "_Copy"
 msgstr "복사(_C)"
 
-#: crates/mc-ui/src/win10/performance.rs:1560
+#: crates/mc-ui/src/win10/performance.rs:1647
 msgid "Fans"
 msgstr "팬"
 
-#: crates/mc-ui/src/win10/performance.rs:1578
+#: crates/mc-ui/src/win10/performance.rs:1665
 msgid "Temperatures"
 msgstr "온도"
 
-#: crates/mc-ui/src/win10/performance.rs:2462
+#: crates/mc-ui/src/win10/performance.rs:2543
 msgid "More details…"
 msgstr "자세히…"
 
-#: crates/mc-ui/src/win10/performance.rs:2563
+#: crates/mc-ui/src/win10/performance.rs:2644
 msgid "Physical memory composition"
 msgstr "물리적 메모리 구성"
 
-#: crates/mc-ui/src/win10/performance.rs:2583
+#: crates/mc-ui/src/win10/performance.rs:2664
 msgid "Swap usage"
 msgstr "스왑 사용량"
 
 #. / Network column: what the per-process values (TCP socket counters) include
-#: crates/mc-ui/src/win10/processes.rs:43
+#: crates/mc-ui/src/win10/processes.rs:44
 msgid ""
 "Per-process values count TCP traffic of your processes; UDP (such as QUIC) "
 "and other users' processes are not visible."
@@ -2581,7 +2588,7 @@ msgstr ""
 "및 다른 사용자의 프로세스는 확인할 수 없습니다."
 
 #. / Network column while the kernel's socket statistics cannot be read
-#: crates/mc-ui/src/win10/processes.rs:47
+#: crates/mc-ui/src/win10/processes.rs:48
 msgid ""
 "Per-process network usage is unavailable: the kernel's socket statistics "
 "could not be read. The column total shows all network interfaces."
@@ -2589,32 +2596,32 @@ msgstr ""
 "프로세스별 네트워크 사용량을 확인할 수 없습니다. 커널 소켓 통계를 읽을 수 없"
 "습니다. 열의 합계는 모든 네트워크 인터페이스를 표시합니다."
 
-#: crates/mc-ui/src/win10/processes.rs:50
+#: crates/mc-ui/src/win10/processes.rs:51
 msgid ""
 "Utilization is relative to the reported local link speed, not your Internet "
 "plan's speed."
 msgstr ""
 "사용률은 인터넷 요금제의 속도가 아닌 보고된 로컬 링크 속도를 기준으로 합니다."
 
-#: crates/mc-ui/src/win10/processes.rs:52
+#: crates/mc-ui/src/win10/processes.rs:53
 msgid "Link utilization is unavailable: no usable link speed data."
 msgstr ""
 "링크 사용률을 확인할 수 없습니다. 사용할 수 있는 링크 속도 데이터가 없습니다."
 
-#: crates/mc-ui/src/win10/processes.rs:87
+#: crates/mc-ui/src/win10/processes.rs:88
 msgid "Disk"
 msgstr "디스크"
 
-#: crates/mc-ui/src/win10/processes.rs:528
+#: crates/mc-ui/src/win10/processes.rs:529
 #, rust-format
 msgid "All network interfaces: {}"
 msgstr "모든 네트워크 인터페이스: {}"
 
-#: crates/mc-ui/src/win10/processes.rs:833
+#: crates/mc-ui/src/win10/processes.rs:834
 msgid "Go to service"
 msgstr "서비스로 이동"
 
-#: crates/mc-ui/src/win10/processes.rs:838
+#: crates/mc-ui/src/win10/processes.rs:839
 msgid "Properties"
 msgstr "속성"
 
@@ -2622,19 +2629,19 @@ msgstr "속성"
 msgid "Disabled"
 msgstr "비활성화됨"
 
-#: crates/mc-ui/src/win10/services.rs:271
+#: crates/mc-ui/src/win10/services.rs:286
 msgid "Start"
 msgstr "시작"
 
-#: crates/mc-ui/src/win10/services.rs:274
+#: crates/mc-ui/src/win10/services.rs:289
 msgid "Stop"
 msgstr "중단"
 
-#: crates/mc-ui/src/win10/services.rs:277
+#: crates/mc-ui/src/win10/services.rs:292
 msgid "Restart"
 msgstr "재시작"
 
-#: crates/mc-ui/src/win10/services.rs:281
+#: crates/mc-ui/src/win10/services.rs:296
 msgid "Go to processes"
 msgstr "프로세스로 이동"
 

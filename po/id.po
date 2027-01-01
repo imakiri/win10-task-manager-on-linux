@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: missioncenter\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 13:07+0000\n"
+"POT-Creation-Date: 2027-01-01 20:35+0000\n"
 "PO-Revision-Date: 2026-08-09 12:40+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/mission-"
@@ -158,8 +158,8 @@ msgid "Driver-reported allocation; not a resident-memory total"
 msgstr "Alokasi yang dilaporkan driver; bukan total memori residen"
 
 #: crates/mc-core/src/i18n.rs:640 crates/mc-core/src/i18n.rs:645
-#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2502
-#: crates/mc-ui/src/app.rs:2510 crates/mc-ui/src/cx.rs:66
+#: crates/mc-core/src/table.rs:860 crates/mc-ui/src/app.rs:2529
+#: crates/mc-ui/src/app.rs:2537 crates/mc-ui/src/cx.rs:66
 #: crates/mc-ui/src/perf/cpu.rs:569 crates/mc-ui/src/table.rs:211
 msgid "Processes"
 msgstr "Proses"
@@ -221,6 +221,7 @@ msgid "Zram allocator memory"
 msgstr "Memori pengalokasi zram"
 
 #. Synthetic bucket: a real cgroup's literal name is never localized.
+#. / Share of time; small waits keep a digit, they are what the graph is for.
 #: crates/mc-core/src/table.rs:701 crates/mc-ui/src/dialogs.rs:290
 #: crates/mc-ui/src/perf/batteries.rs:208 crates/mc-ui/src/perf/battery.rs:59
 #: crates/mc-ui/src/perf/battery.rs:370 crates/mc-ui/src/perf/cpu.rs:243
@@ -239,6 +240,7 @@ msgstr "Memori pengalokasi zram"
 #: crates/mc-ui/src/perf/network.rs:199 crates/mc-ui/src/perf/network.rs:341
 #: crates/mc-ui/src/perf/network.rs:342 crates/mc-ui/src/smart.rs:140
 #: crates/mc-ui/src/smart.rs:380 crates/mc-ui/src/table.rs:225
+#: crates/mc-ui/src/win10/blocks.rs:95 crates/mc-ui/src/win10/blocks.rs:103
 #: crates/mc-ui/src/win10/details.rs:133
 msgid "Unknown"
 msgstr "Tak diketahui"
@@ -255,12 +257,12 @@ msgstr "Aplikasi"
 msgid "Control groups"
 msgstr "Grup kontrol"
 
-#: crates/mc-core/src/table.rs:971 crates/mc-ui/src/service_impact.rs:144
+#: crates/mc-core/src/table.rs:971 crates/mc-ui/src/service_impact.rs:216
 #: crates/mc-ui/src/table.rs:213
 msgid "User Services"
 msgstr "Layanan Pengguna"
 
-#: crates/mc-core/src/table.rs:977 crates/mc-ui/src/service_impact.rs:144
+#: crates/mc-core/src/table.rs:977 crates/mc-ui/src/service_impact.rs:216
 #: crates/mc-ui/src/table.rs:214
 msgid "System Services"
 msgstr "Layanan Sistem"
@@ -269,98 +271,98 @@ msgstr "Layanan Sistem"
 msgid "Launch shortcuts saved in the desktop settings."
 msgstr "Pintasan peluncuran disimpan dalam pengaturan desktop."
 
-#: crates/mc-ui/src/app.rs:686
+#: crates/mc-ui/src/app.rs:688
 msgid "Hardware access enabled."
 msgstr "Akses perangkat keras diaktifkan."
 
-#: crates/mc-ui/src/app.rs:689
+#: crates/mc-ui/src/app.rs:691
 msgid "Local monitoring stopped; permanent access revoked."
 msgstr "Pemantauan lokal dihentikan; akses permanen dicabut."
 
-#: crates/mc-ui/src/app.rs:1050
+#: crates/mc-ui/src/app.rs:1052
 msgid "Cancelling the pending operation before revoking access…"
 msgstr "Membatalkan operasi tertunda sebelum mencabut akses…"
 
-#: crates/mc-ui/src/app.rs:1072
+#: crates/mc-ui/src/app.rs:1074
 msgid "Cancellation requested; waiting for the authorized operation to finish."
 msgstr "Pembatalan diminta; menunggu operasi yang telah diotorisasi selesai."
 
-#: crates/mc-ui/src/app.rs:1127
+#: crates/mc-ui/src/app.rs:1129
 msgid "The hardware request could not be queued. Try again."
 msgstr ""
 "Permintaan perangkat keras tidak dapat dimasukkan ke antrean. Coba lagi."
 
-#: crates/mc-ui/src/app.rs:1144
+#: crates/mc-ui/src/app.rs:1146
 msgid "Waiting for hardware authorization…"
 msgstr "Menunggu otorisasi perangkat keras…"
 
-#: crates/mc-ui/src/app.rs:1146
+#: crates/mc-ui/src/app.rs:1148
 msgid "Disabling hardware access…"
 msgstr "Menonaktifkan akses perangkat keras…"
 
-#: crates/mc-ui/src/app.rs:1148
+#: crates/mc-ui/src/app.rs:1150
 msgid "Waiting for service installation authorization…"
 msgstr "Menunggu otorisasi penginstalan layanan…"
 
-#: crates/mc-ui/src/app.rs:1150 crates/mc-ui/src/perf/mem_slots.rs:426
+#: crates/mc-ui/src/app.rs:1152 crates/mc-ui/src/perf/mem_slots.rs:426
 msgid "Reading SPD…"
 msgstr "Membaca SPD…"
 
-#: crates/mc-ui/src/app.rs:1220 crates/mc-ui/src/app.rs:1498
-#: crates/mc-ui/src/app.rs:3443 crates/mc-ui/src/app.rs:3452
-#: crates/mc-ui/src/app.rs:3481 crates/mc-ui/src/app.rs:3505
+#: crates/mc-ui/src/app.rs:1222 crates/mc-ui/src/app.rs:1525
+#: crates/mc-ui/src/app.rs:3835 crates/mc-ui/src/app.rs:3844
+#: crates/mc-ui/src/app.rs:3873 crates/mc-ui/src/app.rs:3897
 #: crates/mc-ui/src/dialogs.rs:531 crates/mc-ui/src/dialogs.rs:541
 msgid "Search"
 msgstr "Cari"
 
-#: crates/mc-ui/src/app.rs:1227 crates/mc-ui/src/app.rs:1897
+#: crates/mc-ui/src/app.rs:1229 crates/mc-ui/src/app.rs:1924
 #: crates/mc-ui/src/perf/mem_slots.rs:437
-#: crates/mc-ui/src/service_impact.rs:108 crates/mc-ui/src/smart.rs:278
+#: crates/mc-ui/src/service_impact.rs:156 crates/mc-ui/src/smart.rs:278
 #: crates/mc-ui/src/smart.rs:352 crates/mc-ui/src/win10/language_picker.rs:256
 msgid "Close"
 msgstr "Tutup"
 
-#: crates/mc-ui/src/app.rs:1385
+#: crates/mc-ui/src/app.rs:1412
 msgid "Run new task"
 msgstr "Jalankan tugas baru"
 
-#: crates/mc-ui/src/app.rs:1389
+#: crates/mc-ui/src/app.rs:1416
 msgid "Exit"
 msgstr "Keluar"
 
-#: crates/mc-ui/src/app.rs:1404
+#: crates/mc-ui/src/app.rs:1431
 msgid "Waiting for the window manager to confirm always on top."
 msgstr "Menunggu manajer jendela mengonfirmasi selalu di atas."
 
-#: crates/mc-ui/src/app.rs:1409
+#: crates/mc-ui/src/app.rs:1436
 msgid "Always on top is unavailable on this desktop."
 msgstr "Selalu di atas tidak tersedia pada desktop ini."
 
-#: crates/mc-ui/src/app.rs:1412
+#: crates/mc-ui/src/app.rs:1439
 msgid "The window manager could not find the Task Manager window."
 msgstr "Manajer jendela tidak dapat menemukan jendela Task Manager."
 
-#: crates/mc-ui/src/app.rs:1415
+#: crates/mc-ui/src/app.rs:1442
 msgid "The window manager could not identify a unique Task Manager window."
 msgstr ""
 "Manajer jendela tidak dapat mengidentifikasi satu jendela Task Manager "
 "secara pasti."
 
-#: crates/mc-ui/src/app.rs:1418
+#: crates/mc-ui/src/app.rs:1445
 msgid "The window manager did not apply the requested always-on-top state."
 msgstr "Manajer jendela tidak menerapkan status selalu di atas yang diminta."
 
-#: crates/mc-ui/src/app.rs:1421
+#: crates/mc-ui/src/app.rs:1448
 msgid "The window manager did not confirm always on top in time."
 msgstr "Manajer jendela tidak mengonfirmasi selalu di atas tepat waktu."
 
-#: crates/mc-ui/src/app.rs:1424
+#: crates/mc-ui/src/app.rs:1451
 msgid "Could not communicate with the window manager to set always on top."
 msgstr ""
 "Tidak dapat berkomunikasi dengan manajer jendela untuk mengatur selalu di "
 "atas."
 
-#: crates/mc-ui/src/app.rs:1427
+#: crates/mc-ui/src/app.rs:1454
 msgid ""
 "Could not remove the window manager script. Further always-on-top changes "
 "are disabled."
@@ -368,126 +370,126 @@ msgstr ""
 "Tidak dapat menghapus skrip manajer jendela. Perubahan berikutnya pada "
 "selalu di atas dinonaktifkan."
 
-#: crates/mc-ui/src/app.rs:1433
+#: crates/mc-ui/src/app.rs:1460
 msgid "Always on top"
 msgstr "Selalu di atas"
 
-#: crates/mc-ui/src/app.rs:1441
+#: crates/mc-ui/src/app.rs:1468
 msgid "Language…"
 msgstr "Bahasa…"
 
-#: crates/mc-ui/src/app.rs:1444 crates/mc-ui/src/dialogs.rs:552
+#: crates/mc-ui/src/app.rs:1471 crates/mc-ui/src/dialogs.rs:552
 msgid "Keyboard Shortcuts"
 msgstr "Pintasan Keyboard"
 
-#: crates/mc-ui/src/app.rs:1463 crates/mc-ui/src/dialogs.rs:511
+#: crates/mc-ui/src/app.rs:1490 crates/mc-ui/src/dialogs.rs:511
 msgid "Show Keyboard Shortcuts"
 msgstr "Tampilkan Pintasan Keyboard"
 
-#: crates/mc-ui/src/app.rs:1469 crates/mc-ui/src/app.rs:1870
+#: crates/mc-ui/src/app.rs:1496 crates/mc-ui/src/app.rs:1897
 msgid "Extended hardware monitoring"
 msgstr "Pemantauan perangkat keras lanjutan"
 
-#: crates/mc-ui/src/app.rs:1480
+#: crates/mc-ui/src/app.rs:1507
 msgid "Install hardware monitoring service…"
 msgstr "Instal layanan pemantauan perangkat keras…"
 
-#: crates/mc-ui/src/app.rs:1489
+#: crates/mc-ui/src/app.rs:1516
 #, rust-format
 msgid "About {}"
 msgstr "Tentang {}"
 
-#: crates/mc-ui/src/app.rs:1504
+#: crates/mc-ui/src/app.rs:1531
 msgid "Theme"
 msgstr "Tema"
 
-#: crates/mc-ui/src/app.rs:1507
+#: crates/mc-ui/src/app.rs:1534
 msgid "Light"
 msgstr "Terang"
 
-#: crates/mc-ui/src/app.rs:1508
+#: crates/mc-ui/src/app.rs:1535
 msgid "Dark"
 msgstr "Gelap"
 
-#: crates/mc-ui/src/app.rs:1509 crates/mc-ui/src/perf/system.rs:54
+#: crates/mc-ui/src/app.rs:1536 crates/mc-ui/src/perf/system.rs:54
 #: crates/mc-ui/src/perf/system.rs:71 crates/mc-ui/src/perf/system.rs:141
 #: crates/mc-ui/src/perf/system.rs:271
 msgid "System"
 msgstr "Sistem"
 
-#: crates/mc-ui/src/app.rs:1517
+#: crates/mc-ui/src/app.rs:1544
 msgid "Refresh now"
 msgstr "Muat ulang sekarang"
 
-#: crates/mc-ui/src/app.rs:1523
+#: crates/mc-ui/src/app.rs:1550
 msgid "Group by type"
 msgstr "Kelompokkan menurut jenis"
 
-#: crates/mc-ui/src/app.rs:1529
+#: crates/mc-ui/src/app.rs:1556
 msgid "Expand all"
 msgstr "Perluas semua"
 
-#: crates/mc-ui/src/app.rs:1532
+#: crates/mc-ui/src/app.rs:1559
 msgid "Collapse all"
 msgstr "Ciutkan semua"
 
-#: crates/mc-ui/src/app.rs:1539
+#: crates/mc-ui/src/app.rs:1566
 msgid "Show virtual network adapters"
 msgstr "Tampilkan adaptor jaringan virtual"
 
-#: crates/mc-ui/src/app.rs:1548
+#: crates/mc-ui/src/app.rs:1575
 msgid "Animate fans"
 msgstr "Animasikan kipas"
 
-#: crates/mc-ui/src/app.rs:1554
+#: crates/mc-ui/src/app.rs:1581
 msgid "Update speed"
 msgstr "Kecepatan pembaruan"
 
-#: crates/mc-ui/src/app.rs:1555 crates/mc-ui/src/perf/cooling.rs:396
+#: crates/mc-ui/src/app.rs:1582 crates/mc-ui/src/perf/cooling.rs:396
 msgid "High"
 msgstr "Tinggi"
 
-#: crates/mc-ui/src/app.rs:1555
+#: crates/mc-ui/src/app.rs:1582
 msgid "Normal"
 msgstr "Normal"
 
-#: crates/mc-ui/src/app.rs:1555
+#: crates/mc-ui/src/app.rs:1582
 msgid "Low"
 msgstr "Rendah"
 
-#: crates/mc-ui/src/app.rs:1564
+#: crates/mc-ui/src/app.rs:1591
 msgid "Paused"
 msgstr "Dijeda"
 
-#: crates/mc-ui/src/app.rs:1600
+#: crates/mc-ui/src/app.rs:1627
 msgid "Create new task"
 msgstr "Buat tugas baru"
 
-#: crates/mc-ui/src/app.rs:1608
+#: crates/mc-ui/src/app.rs:1635
 msgid "Type the name of a program and Task Manager will start it."
 msgstr "Ketik nama program dan Task Manager akan menjalankannya."
 
-#: crates/mc-ui/src/app.rs:1612
+#: crates/mc-ui/src/app.rs:1639
 msgid "Open:"
 msgstr "Buka:"
 
-#: crates/mc-ui/src/app.rs:1625 crates/mc-ui/src/service_impact.rs:175
+#: crates/mc-ui/src/app.rs:1652 crates/mc-ui/src/service_impact.rs:246
 msgid "Cancel"
 msgstr "Batal"
 
-#: crates/mc-ui/src/app.rs:1630
+#: crates/mc-ui/src/app.rs:1657
 msgid "OK"
 msgstr "OK"
 
-#: crates/mc-ui/src/app.rs:1653
+#: crates/mc-ui/src/app.rs:1680
 msgid "Applying language…"
 msgstr "Menerapkan bahasa…"
 
-#: crates/mc-ui/src/app.rs:1656
+#: crates/mc-ui/src/app.rs:1683
 msgid "The selected translation is unavailable; English is shown."
 msgstr "Terjemahan yang dipilih tidak tersedia; bahasa Inggris ditampilkan."
 
-#: crates/mc-ui/src/app.rs:1661
+#: crates/mc-ui/src/app.rs:1688
 msgid ""
 "A font for the selected language was not found. Some characters may be "
 "missing."
@@ -495,34 +497,34 @@ msgstr ""
 "Font untuk bahasa yang dipilih tidak ditemukan. Beberapa karakter mungkin "
 "tidak ditampilkan."
 
-#: crates/mc-ui/src/app.rs:1727
+#: crates/mc-ui/src/app.rs:1755
 msgid "File"
 msgstr "Berkas"
 
-#: crates/mc-ui/src/app.rs:1727
+#: crates/mc-ui/src/app.rs:1755
 msgid "Options"
 msgstr "Opsi"
 
-#: crates/mc-ui/src/app.rs:1727 crates/mc-ui/src/app.rs:3500
-#: crates/mc-ui/src/app.rs:3709 crates/mc-ui/src/win10/performance.rs:408
+#: crates/mc-ui/src/app.rs:1755 crates/mc-ui/src/app.rs:3892
+#: crates/mc-ui/src/app.rs:4101 crates/mc-ui/src/win10/performance.rs:409
 msgid "View"
 msgstr "Tampilan"
 
-#: crates/mc-ui/src/app.rs:1750
+#: crates/mc-ui/src/app.rs:1778
 msgid "Fewer details"
 msgstr "Lebih sedikit detail"
 
-#: crates/mc-ui/src/app.rs:1752
+#: crates/mc-ui/src/app.rs:1780
 msgid "More details"
 msgstr "Lebih banyak detail"
 
-#: crates/mc-ui/src/app.rs:1760 crates/mc-ui/src/app.rs:1826
+#: crates/mc-ui/src/app.rs:1788 crates/mc-ui/src/app.rs:1854
 #: crates/mc-ui/src/win10/details.rs:328
-#: crates/mc-ui/src/win10/processes.rs:824
+#: crates/mc-ui/src/win10/processes.rs:825
 msgid "End task"
 msgstr "Akhiri tugas"
 
-#: crates/mc-ui/src/app.rs:1873
+#: crates/mc-ui/src/app.rs:1900
 msgid ""
 "Without an installed service, the helper runs only until Task Manager "
 "closes. Install the service for persistent access across restarts."
@@ -531,39 +533,39 @@ msgstr ""
 "Manager ditutup. Instal layanan untuk mempertahankan akses setelah mulai "
 "ulang."
 
-#: crates/mc-ui/src/app.rs:1875
+#: crates/mc-ui/src/app.rs:1902
 msgid "Off"
 msgstr "Mati"
 
-#: crates/mc-ui/src/app.rs:1876
+#: crates/mc-ui/src/app.rs:1903
 msgid "Temporary"
 msgstr "Sementara"
 
-#: crates/mc-ui/src/app.rs:1877
+#: crates/mc-ui/src/app.rs:1904
 msgid "Persistent"
 msgstr "Persisten"
 
-#: crates/mc-ui/src/app.rs:1880
+#: crates/mc-ui/src/app.rs:1907
 msgid "Revoked"
 msgstr "Dicabut"
 
-#: crates/mc-ui/src/app.rs:1881
+#: crates/mc-ui/src/app.rs:1908
 msgid "Granted"
 msgstr "Diberikan"
 
-#: crates/mc-ui/src/app.rs:1882
+#: crates/mc-ui/src/app.rs:1909
 msgid "Unconfirmed"
 msgstr "Belum dikonfirmasi"
 
-#: crates/mc-ui/src/app.rs:1884
+#: crates/mc-ui/src/app.rs:1911
 msgid "Access"
 msgstr "Akses"
 
-#: crates/mc-ui/src/app.rs:1884
+#: crates/mc-ui/src/app.rs:1911
 msgid "Permanent grant"
 msgstr "Izin permanen"
 
-#: crates/mc-ui/src/app.rs:1886
+#: crates/mc-ui/src/app.rs:1913
 msgid ""
 "Without an installed helper, authorization runs administrator code embedded "
 "in this build. Installed-helper authorization does not fall back after "
@@ -573,32 +575,32 @@ msgstr ""
 "administrator yang tertanam dalam build ini. Otorisasi proses pembantu "
 "terinstal tidak beralih ke metode cadangan setelah ditolak."
 
-#: crates/mc-ui/src/app.rs:1887
+#: crates/mc-ui/src/app.rs:1914
 msgid "Retry hardware access…"
 msgstr "Coba akses perangkat keras lagi…"
 
-#: crates/mc-ui/src/app.rs:1890
+#: crates/mc-ui/src/app.rs:1917
 msgid "Revoke permanent access"
 msgstr "Cabut akses permanen"
 
-#: crates/mc-ui/src/app.rs:1893
+#: crates/mc-ui/src/app.rs:1920
 msgid "Cancel operation"
 msgstr "Batalkan operasi"
 
-#: crates/mc-ui/src/app.rs:1894
+#: crates/mc-ui/src/app.rs:1921
 msgid "Install service…"
 msgstr "Instal layanan…"
 
-#: crates/mc-ui/src/app.rs:3485 crates/mc-ui/src/dialogs.rs:222
+#: crates/mc-ui/src/app.rs:3877 crates/mc-ui/src/dialogs.rs:222
 #: crates/mc-ui/src/dialogs.rs:408 crates/mc-ui/src/smart.rs:387
 #: crates/mc-ui/src/smart.rs:409 crates/mc-ui/src/win10/details.rs:269
-#: crates/mc-ui/src/win10/processes.rs:82
-#: crates/mc-ui/src/win10/services.rs:230
+#: crates/mc-ui/src/win10/processes.rs:83
+#: crates/mc-ui/src/win10/services.rs:245
 msgid "Name"
 msgstr "Nama"
 
-#: crates/mc-ui/src/app.rs:3666 crates/mc-ui/src/app.rs:3671
-#: crates/mc-ui/src/app.rs:3680 crates/mc-ui/src/app.rs:3701
+#: crates/mc-ui/src/app.rs:4058 crates/mc-ui/src/app.rs:4063
+#: crates/mc-ui/src/app.rs:4072 crates/mc-ui/src/app.rs:4093
 #: crates/mc-ui/src/perf/cpu.rs:565 crates/mc-ui/src/perf/gpu.rs:586
 #: crates/mc-ui/src/perf/gpu.rs:1125
 msgid "Utilization"
@@ -608,7 +610,7 @@ msgstr "Pemanfaatan"
 msgid "Performance"
 msgstr "Performa"
 
-#: crates/mc-ui/src/cx.rs:68 crates/mc-ui/src/win10/services.rs:284
+#: crates/mc-ui/src/cx.rs:68 crates/mc-ui/src/win10/services.rs:299
 msgid "Details"
 msgstr "Detail"
 
@@ -629,11 +631,11 @@ msgstr "Status"
 msgid "The current state of the service"
 msgstr "Status layanan saat ini"
 
-#: crates/mc-ui/src/dialogs.rs:189 crates/mc-ui/src/service_impact.rs:130
+#: crates/mc-ui/src/dialogs.rs:189 crates/mc-ui/src/service_impact.rs:199
 msgid "Restart service"
 msgstr "Mulai ulang layanan"
 
-#: crates/mc-ui/src/dialogs.rs:196 crates/mc-ui/src/service_impact.rs:132
+#: crates/mc-ui/src/dialogs.rs:196 crates/mc-ui/src/service_impact.rs:201
 msgid "Stop service"
 msgstr "Hentikan layanan"
 
@@ -655,12 +657,12 @@ msgstr "Gagal"
 msgid "Stopped"
 msgstr "Berhenti"
 
-#: crates/mc-ui/src/dialogs.rs:232 crates/mc-ui/src/win10/services.rs:232
+#: crates/mc-ui/src/dialogs.rs:232 crates/mc-ui/src/win10/services.rs:247
 msgid "Description"
 msgstr "Deskripsi"
 
 #: crates/mc-ui/src/dialogs.rs:242 crates/mc-ui/src/win10/details.rs:271
-#: crates/mc-ui/src/win10/services.rs:233
+#: crates/mc-ui/src/win10/services.rs:248
 msgid "Status"
 msgstr "Status"
 
@@ -684,7 +686,7 @@ msgstr "ID Proses"
 msgid "User"
 msgstr "Pengguna"
 
-#: crates/mc-ui/src/dialogs.rs:280 crates/mc-ui/src/win10/services.rs:234
+#: crates/mc-ui/src/dialogs.rs:280 crates/mc-ui/src/win10/services.rs:249
 msgid "Group"
 msgstr "Grup"
 
@@ -731,7 +733,7 @@ msgstr "Grup kontrol"
 #: crates/mc-ui/src/dialogs.rs:404 crates/mc-ui/src/dialogs.rs:454
 #: crates/mc-ui/src/perf/memory.rs:82 crates/mc-ui/src/perf/memory.rs:317
 #: crates/mc-ui/src/perf/memory.rs:614 crates/mc-ui/src/perf/system.rs:167
-#: crates/mc-ui/src/win10/details.rs:274 crates/mc-ui/src/win10/processes.rs:85
+#: crates/mc-ui/src/win10/details.rs:274 crates/mc-ui/src/win10/processes.rs:86
 msgid "Memory"
 msgstr "Memori"
 
@@ -740,8 +742,8 @@ msgid "App ID"
 msgstr "ID Aplikasi"
 
 #: crates/mc-ui/src/dialogs.rs:409 crates/mc-ui/src/win10/details.rs:270
-#: crates/mc-ui/src/win10/processes.rs:83
-#: crates/mc-ui/src/win10/services.rs:231
+#: crates/mc-ui/src/win10/processes.rs:84
+#: crates/mc-ui/src/win10/services.rs:246
 msgid "PID"
 msgstr "PID"
 
@@ -761,11 +763,11 @@ msgstr "Penggunaan Sumber Daya"
 #: crates/mc-ui/src/dialogs.rs:452 crates/mc-ui/src/perf/cooling.rs:115
 #: crates/mc-ui/src/perf/cpu.rs:108 crates/mc-ui/src/perf/cpu.rs:340
 #: crates/mc-ui/src/perf/cpu.rs:639 crates/mc-ui/src/win10/details.rs:273
-#: crates/mc-ui/src/win10/processes.rs:84
+#: crates/mc-ui/src/win10/processes.rs:85
 msgid "CPU"
 msgstr "CPU"
 
-#: crates/mc-ui/src/dialogs.rs:457 crates/mc-ui/src/win10/processes.rs:86
+#: crates/mc-ui/src/dialogs.rs:457 crates/mc-ui/src/win10/processes.rs:87
 msgid "Swap"
 msgstr "Swap"
 
@@ -774,26 +776,26 @@ msgid "Drives"
 msgstr "Drive"
 
 #: crates/mc-ui/src/dialogs.rs:463 crates/mc-ui/src/perf/battery.rs:80
-#: crates/mc-ui/src/win10/processes.rs:88
+#: crates/mc-ui/src/win10/processes.rs:89
 msgid "Network"
 msgstr "Jaringan"
 
 #: crates/mc-ui/src/dialogs.rs:466 crates/mc-ui/src/perf/cooling.rs:110
-#: crates/mc-ui/src/win10/details.rs:275 crates/mc-ui/src/win10/processes.rs:89
+#: crates/mc-ui/src/win10/details.rs:275 crates/mc-ui/src/win10/processes.rs:90
 msgid "GPU"
 msgstr "GPU"
 
 #: crates/mc-ui/src/dialogs.rs:467 crates/mc-ui/src/win10/details.rs:276
-#: crates/mc-ui/src/win10/processes.rs:90
+#: crates/mc-ui/src/win10/processes.rs:91
 msgid "GPU engine"
 msgstr "Unit GPU"
 
-#: crates/mc-ui/src/dialogs.rs:477 crates/mc-ui/src/win10/processes.rs:91
+#: crates/mc-ui/src/dialogs.rs:477 crates/mc-ui/src/win10/processes.rs:92
 msgid "GPU Memory"
 msgstr "Memori GPU"
 
 #: crates/mc-ui/src/dialogs.rs:483 crates/mc-ui/src/perf/gpu.rs:603
-#: crates/mc-ui/src/win10/details.rs:277 crates/mc-ui/src/win10/processes.rs:92
+#: crates/mc-ui/src/win10/details.rs:277 crates/mc-ui/src/win10/processes.rs:93
 msgid "Dedicated GPU memory"
 msgstr "Memori GPU khusus"
 
@@ -887,11 +889,11 @@ msgstr ""
 "Muhammad Hasan Firdaus <hasanteam008@gmail.com>, \n"
 "Arif Budiman <arifpedia@gmail.com>"
 
-#: crates/mc-ui/src/dialogs.rs:597
+#: crates/mc-ui/src/dialogs.rs:602
 msgid "Based on Mission Center"
 msgstr "Berdasarkan Mission Center"
 
-#: crates/mc-ui/src/dialogs.rs:600
+#: crates/mc-ui/src/dialogs.rs:605
 msgid ""
 "Uses the Mission Center statistics backend (magpie) and code from the "
 "Mission Center project."
@@ -899,19 +901,19 @@ msgstr ""
 "Menggunakan backend statistik Mission Center (magpie) dan kode dari proyek "
 "Mission Center."
 
-#: crates/mc-ui/src/dialogs.rs:609
+#: crates/mc-ui/src/dialogs.rs:614
 msgid "Standing on the shoulders of giants"
 msgstr "Berdiri di atas bahu para raksasa"
 
-#: crates/mc-ui/src/dialogs.rs:614
+#: crates/mc-ui/src/dialogs.rs:619
 msgid "And many more... Thank you all!"
 msgstr "Dan masih banyak lagi... Terima kasih semuanya!"
 
-#: crates/mc-ui/src/dialogs.rs:632
+#: crates/mc-ui/src/dialogs.rs:637
 msgid "System Information"
 msgstr "Informasi sistem"
 
-#: crates/mc-ui/src/dialogs.rs:634
+#: crates/mc-ui/src/dialogs.rs:639
 msgid "Copy All"
 msgstr "Salin semua"
 
@@ -1487,7 +1489,7 @@ msgid "VRAM temperature"
 msgstr "Suhu VRAM"
 
 #: crates/mc-ui/src/perf/gpu.rs:608 crates/mc-ui/src/win10/details.rs:278
-#: crates/mc-ui/src/win10/processes.rs:93
+#: crates/mc-ui/src/win10/processes.rs:94
 msgid "Shared GPU memory"
 msgstr "Memori GPU bersama"
 
@@ -2241,7 +2243,7 @@ msgstr "Batas tinggi:"
 msgid "Critical limit:"
 msgstr "Batas kritis:"
 
-#: crates/mc-ui/src/service_impact.rs:107
+#: crates/mc-ui/src/service_impact.rs:155
 msgid ""
 "The service action was not acknowledged. Refresh the service state before "
 "trying again."
@@ -2249,15 +2251,19 @@ msgstr ""
 "Penerimaan permintaan tindakan layanan belum dikonfirmasi. Segarkan status "
 "layanan sebelum mencoba lagi."
 
-#: crates/mc-ui/src/service_impact.rs:135
+#: crates/mc-ui/src/service_impact.rs:179 crates/mc-ui/src/win10/details.rs:130
+msgid "Waiting"
+msgstr "Menunggu"
+
+#: crates/mc-ui/src/service_impact.rs:204
 msgid "Restart anyway"
 msgstr "Tetap mulai ulang"
 
-#: crates/mc-ui/src/service_impact.rs:137
+#: crates/mc-ui/src/service_impact.rs:206
 msgid "Stop anyway"
 msgstr "Tetap hentikan"
 
-#: crates/mc-ui/src/service_impact.rs:147
+#: crates/mc-ui/src/service_impact.rs:219
 msgid ""
 "Other services or applications may stop, and your desktop session may end. "
 "Unsaved work may be lost."
@@ -2265,23 +2271,23 @@ msgstr ""
 "Layanan atau aplikasi lain mungkin berhenti dan sesi desktop Anda mungkin "
 "berakhir. Pekerjaan yang belum disimpan dapat hilang."
 
-#: crates/mc-ui/src/service_impact.rs:150
+#: crates/mc-ui/src/service_impact.rs:222
 msgid "Checking service dependencies…"
 msgstr "Memeriksa dependensi layanan…"
 
-#: crates/mc-ui/src/service_impact.rs:154
+#: crates/mc-ui/src/service_impact.rs:226
 msgid "Potentially affected systemd units:"
 msgstr "Unit systemd yang mungkin terdampak:"
 
-#: crates/mc-ui/src/service_impact.rs:162
+#: crates/mc-ui/src/service_impact.rs:232
 msgid "Service dependency information is unavailable or incomplete."
 msgstr "Informasi dependensi layanan tidak tersedia atau tidak lengkap."
 
-#: crates/mc-ui/src/service_impact.rs:164
+#: crates/mc-ui/src/service_impact.rs:234
 msgid "No active stop-propagation dependencies were found."
 msgstr "Tidak ditemukan dependensi aktif yang meneruskan penghentian."
 
-#: crates/mc-ui/src/service_impact.rs:168
+#: crates/mc-ui/src/service_impact.rs:238
 msgid ""
 "This check cannot identify every affected application or predict whether a "
 "restart will succeed."
@@ -2289,13 +2295,13 @@ msgstr ""
 "Pemeriksaan ini tidak dapat mengidentifikasi semua aplikasi yang terdampak "
 "atau memprediksi apakah mulai ulang akan berhasil."
 
-#: crates/mc-ui/src/service_impact.rs:169
+#: crates/mc-ui/src/service_impact.rs:239
 msgid "If this service manages your desktop session, log out normally instead."
 msgstr ""
 "Jika layanan ini mengelola sesi desktop Anda, sebaiknya keluar dari sesi "
 "secara normal."
 
-#: crates/mc-ui/src/service_impact.rs:171
+#: crates/mc-ui/src/service_impact.rs:241
 msgid ""
 "Restarting a stopped service may start it and stop conflicting services."
 msgstr ""
@@ -2469,7 +2475,7 @@ msgid "Failed To Eject"
 msgstr "Gagal Mengeluarkan"
 
 #: crates/mc-ui/src/smart.rs:338 crates/mc-ui/src/win10/details.rs:331
-#: crates/mc-ui/src/win10/processes.rs:828
+#: crates/mc-ui/src/win10/processes.rs:829
 msgid "Kill"
 msgstr "Akhiri paksa"
 
@@ -2513,13 +2519,14 @@ msgstr "Sistem Windowing"
 msgid "Virtual Terminal"
 msgstr "Terminal Virtual"
 
+#: crates/mc-ui/src/win10/blocks.rs:96 crates/mc-ui/src/win10/blocks.rs:97
+#, rust-format
+msgid "{}/s"
+msgstr "{}/dtk"
+
 #: crates/mc-ui/src/win10/details.rs:129
 msgid "Sleeping"
 msgstr "Tidur"
-
-#: crates/mc-ui/src/win10/details.rs:130
-msgid "Waiting"
-msgstr "Menunggu"
 
 #: crates/mc-ui/src/win10/details.rs:131
 msgid "Suspended"
@@ -2557,36 +2564,36 @@ msgstr "Disalin"
 msgid "Click to copy"
 msgstr "Klik untuk menyalin"
 
-#: crates/mc-ui/src/win10/performance.rs:405
+#: crates/mc-ui/src/win10/performance.rs:406
 msgid "Graph summary view"
 msgstr "Tampilan ringkasan grafik"
 
-#: crates/mc-ui/src/win10/performance.rs:418
+#: crates/mc-ui/src/win10/performance.rs:419
 msgid "_Copy"
 msgstr "_Salin"
 
-#: crates/mc-ui/src/win10/performance.rs:1560
+#: crates/mc-ui/src/win10/performance.rs:1647
 msgid "Fans"
 msgstr "Kipas"
 
-#: crates/mc-ui/src/win10/performance.rs:1578
+#: crates/mc-ui/src/win10/performance.rs:1665
 msgid "Temperatures"
 msgstr "Suhu"
 
-#: crates/mc-ui/src/win10/performance.rs:2462
+#: crates/mc-ui/src/win10/performance.rs:2543
 msgid "More details…"
 msgstr "Detail lainnya…"
 
-#: crates/mc-ui/src/win10/performance.rs:2563
+#: crates/mc-ui/src/win10/performance.rs:2644
 msgid "Physical memory composition"
 msgstr "Komposisi memori fisik"
 
-#: crates/mc-ui/src/win10/performance.rs:2583
+#: crates/mc-ui/src/win10/performance.rs:2664
 msgid "Swap usage"
 msgstr "Penggunaan swap"
 
 #. / Network column: what the per-process values (TCP socket counters) include
-#: crates/mc-ui/src/win10/processes.rs:43
+#: crates/mc-ui/src/win10/processes.rs:44
 msgid ""
 "Per-process values count TCP traffic of your processes; UDP (such as QUIC) "
 "and other users' processes are not visible."
@@ -2595,7 +2602,7 @@ msgstr ""
 "dan proses pengguna lain tidak dapat diamati."
 
 #. / Network column while the kernel's socket statistics cannot be read
-#: crates/mc-ui/src/win10/processes.rs:47
+#: crates/mc-ui/src/win10/processes.rs:48
 msgid ""
 "Per-process network usage is unavailable: the kernel's socket statistics "
 "could not be read. The column total shows all network interfaces."
@@ -2603,7 +2610,7 @@ msgstr ""
 "Penggunaan jaringan per proses tidak tersedia: statistik soket kernel tidak "
 "dapat dibaca. Total kolom menampilkan semua antarmuka jaringan."
 
-#: crates/mc-ui/src/win10/processes.rs:50
+#: crates/mc-ui/src/win10/processes.rs:51
 msgid ""
 "Utilization is relative to the reported local link speed, not your Internet "
 "plan's speed."
@@ -2611,26 +2618,26 @@ msgstr ""
 "Penggunaan dihitung relatif terhadap kecepatan tautan lokal yang dilaporkan, "
 "bukan kecepatan paket Internet Anda."
 
-#: crates/mc-ui/src/win10/processes.rs:52
+#: crates/mc-ui/src/win10/processes.rs:53
 msgid "Link utilization is unavailable: no usable link speed data."
 msgstr ""
 "Penggunaan tautan tidak tersedia: tidak ada data kecepatan tautan yang dapat "
 "digunakan."
 
-#: crates/mc-ui/src/win10/processes.rs:87
+#: crates/mc-ui/src/win10/processes.rs:88
 msgid "Disk"
 msgstr "Disk"
 
-#: crates/mc-ui/src/win10/processes.rs:528
+#: crates/mc-ui/src/win10/processes.rs:529
 #, rust-format
 msgid "All network interfaces: {}"
 msgstr "Semua antarmuka jaringan: {}"
 
-#: crates/mc-ui/src/win10/processes.rs:833
+#: crates/mc-ui/src/win10/processes.rs:834
 msgid "Go to service"
 msgstr "Buka layanan"
 
-#: crates/mc-ui/src/win10/processes.rs:838
+#: crates/mc-ui/src/win10/processes.rs:839
 msgid "Properties"
 msgstr "Properti"
 
@@ -2638,19 +2645,19 @@ msgstr "Properti"
 msgid "Disabled"
 msgstr "Dinonaktifkan"
 
-#: crates/mc-ui/src/win10/services.rs:271
+#: crates/mc-ui/src/win10/services.rs:286
 msgid "Start"
 msgstr "Mulai"
 
-#: crates/mc-ui/src/win10/services.rs:274
+#: crates/mc-ui/src/win10/services.rs:289
 msgid "Stop"
 msgstr "Hentikan"
 
-#: crates/mc-ui/src/win10/services.rs:277
+#: crates/mc-ui/src/win10/services.rs:292
 msgid "Restart"
 msgstr "Mulai Ulang"
 
-#: crates/mc-ui/src/win10/services.rs:281
+#: crates/mc-ui/src/win10/services.rs:296
 msgid "Go to processes"
 msgstr "Buka proses"
 
